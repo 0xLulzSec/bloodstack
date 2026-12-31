@@ -33,7 +33,7 @@ Extract and harden the web-application core that every product needs, in product
 - [x] **Full-stack framework layer** — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
 - [x] **SSG layer** — static site generation
 - [x] **Crypto layer** — applied crypto tooling
-- [ ] Template engine (Jinja/Mustache-class), standalone
+- [x] Template engine (Jinja/Mustache-class), standalone — bloodstack-template
 - [ ] CSRF + session auth as a standalone package
 - [ ] OAuth2 / OIDC / SAML
 - [ ] GraphQL server + client
