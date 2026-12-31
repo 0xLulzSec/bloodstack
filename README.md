@@ -42,6 +42,32 @@ A web application, a media pipeline, an AI feature, a business integration, a de
 
 The phased plan lives in [ROADMAP.md](ROADMAP.md), with exit criteria for every phase.
 
+## Built to lead
+
+Bloodstack's target is unambiguous: **the strongest application stack
+available** — fastest under real workloads, safest by default, smallest
+to ship, and the best to build with. One language, one binary, every
+layer, with nothing left to stitch together.
+
+That target is pursued in the open, under rules that keep it honest:
+
+- **Performance** — throughput, tail latency, template rendering, build
+  time, and cold start, measured against comparable stacks running the
+  same workload on the same machine.
+- **Security** — safe defaults, declared capabilities, a minimal and
+  pinned dependency surface, and audit status stated plainly wherever
+  cryptography or TLS is involved.
+- **Developer experience** — time to first page, build and rebuild
+  time, error quality, and the real cost of upgrading as Blood moves.
+- **Footprint** — binary size, idle and loaded memory, and what must
+  exist on the target machine besides the binary itself.
+
+Every claim follows evidence: reproducible harnesses, published
+methodology and hardware, raw output committed to the repository, and
+**losses published alongside wins**. A metric is claimed only after it
+clears the exit criteria in [BENCHMARKS.md](BENCHMARKS.md); until then
+it is labeled a target, never presented as a result.
+
 ## Status, honestly
 
 Blood is early pre-alpha: it changes a lot and offers no backward compatibility before 1.0. Bloodstack inherits that reality, and labels everything accordingly:
