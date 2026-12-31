@@ -38,8 +38,7 @@ The phased plan for getting there lives in [ROADMAP.md](ROADMAP.md).
 | **astro-blood** | Astro rewritten in pure Blood: content-focused static site generation with components and islands | Static site generation |
 | **Blood Symphony** | Music composition and orchestration on top of Blood's `pkg/audio` synth/DSP basics: scores, instruments, rendering | DAW/sequencer/composition layer |
 | **vena-crypto** | Practical crypto tooling for the Vena ecosystem (standard AES-256-GCM plus a Blood-only format), served by the Vena binary itself | Applied crypto tooling |
-| **hentadidb-api** | Live scraper REST API in Blood with httpcloak FFI, Swagger docs, OpenAPI 3.1, Docker/PaaS deploy | Anti-bot HTTP client, scraper API pattern |
-| **nartodrama-api** | Live scraper REST API in Blood for a drama streaming catalog: listing, search, genres, detail/watch, upstream-block detection with partial fallback | Scraper API pattern, resilient upstream handling |
+| **API tooling** | Live scraper REST API pattern in Blood with httpcloak FFI, Swagger docs, OpenAPI 3.1, Docker/PaaS deploy, upstream-block detection with partial fallback | Anti-bot HTTP client, resilient scraper API pattern |
 
 Each project lives in its own repository and releases independently. This repository is the umbrella: ecosystem map, roadmap, standards, and contribution guide.
 

@@ -20,7 +20,7 @@ The gaps below were verified against the official `anomalyco/blood` repository t
 Establish Bloodstack as the named home of the application layer.
 
 - [x] Umbrella repository: ecosystem map, vision & mission, standards, contribution guide
-- [x] Ecosystem projects identified and mapped: Vena, astro-blood, Blood Symphony, vena-crypto, hentadidb-api, nartodrama-api
+- [x] Ecosystem projects identified and mapped: Vena, astro-blood, Blood Symphony, vena-crypto, API tooling
 - [x] Verified gap inventory against the official Blood repository tree
 - [ ] Logo and visual identity
 - [ ] Submit Bloodstack and each project to awesome-blood / HOL Blood Registry
@@ -45,7 +45,7 @@ Extract and harden the web-application core that every product needs, starting f
 The modern media stack and the AI runtime Blood does not ship yet.
 
 - [x] **Music composition** — Blood Symphony on top of `pkg/audio`
-- [x] **Scraper REST APIs** — hentadidb-api, nartodrama-api (httpcloak FFI, Swagger/OpenAPI, Docker/PaaS)
+- [x] **Scraper REST API pattern** — API tooling (httpcloak FFI, Swagger/OpenAPI, Docker/PaaS)
 - [ ] AVIF / HEIC decode + encode
 - [ ] MP3 / Opus / Vorbis / AAC / OGG codecs
 - [ ] MIDI read/write + playback
