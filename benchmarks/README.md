@@ -37,9 +37,10 @@ python3 bench_template.py        # needs Jinja2 installed
 
 ## Hashing (`hash/`)
 
-SHA-256 (64 KiB and 64 B inputs, deterministic byte pattern) and
-PBKDF2-HMAC-SHA256 (10,000 iterations, 32-byte output), with published
-test vectors checked before timing.
+SHA-256 (64 KiB, 64 B, and 32 B inputs, deterministic byte pattern),
+HMAC-SHA256 (32-byte key and data), PBKDF2-HMAC-SHA256 (10,000
+iterations, 32-byte output), and scrypt (n=1024, r=8, p=1, 32-byte
+output), with published test vectors checked before timing.
 
 - `bench_hash.py` — Python `hashlib` (OpenSSL).
 - `bench_hash.blood` — Blood; place as `main.blood` in a copy of the

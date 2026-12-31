@@ -116,7 +116,7 @@ Targets are ambitions with a plan, never presented as results.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Performance suite | 🔨 In progress | Template + hashing reproduced on a second machine 2026-12-31 (below); template rendering clears its exit criteria for the one measured workload defined below, hashing still loses at the measured sizes and says so. Own-workload p50/p95/p99 suite added 2026-12-31 (`bench/`); first run was contention-bound and is labeled as such, not claimed |
+| Performance suite | 🔨 In progress | Canonical rerun 2026-12-31 against the merged feature set (template/security 0.3.0, below): cached template rendering regressed and now loses to Jinja2 on the measured workload, so the earlier cached-render win claim is withdrawn for the current package; fresh parse+render still wins. Small-input hashing wins reproduce interleaved; large-input SHA-256 and PBKDF2 still lose and say so. Own-workload p50/p95/p99 suite added 2026-12-31 (`bench/`); first run was contention-bound and is labeled as such, not claimed |
 | Security properties | 🔨 In progress | Safe defaults shipped in the template and framework layers; automated property tests expanding |
 | Developer experience | 🔨 In progress | Quickstart published; clean-machine timing pending |
 | Footprint | 🗓️ Planned | Single-binary deploys shipped; measured table pending |
@@ -236,6 +236,11 @@ this table keeps showing the loss.
 
 ## Tuning round — 2026-12-31 (second machine)
 
+> Superseded by the canonical rerun below (merged feature set,
+> template/security 0.3.0): the provisional template ratios in this
+> section did not survive the merge and must not be quoted as current
+> results. Kept as the record of that round.
+
 Same dedicated machine and protocol as the second-machine run above
 (AMD EPYC, 4 vCPUs, `sha_ni` present, Blood 0.0.28 release builds,
 Python 3.13.5, Jinja2 3.1.6). This round chased the losses and the
@@ -304,6 +309,62 @@ Recorded from this round's profiling, not yet fixed:
 Each target gets the same treatment as this round: harness first,
 before/after numbers on a stated machine, tests green, losses
 published alongside wins.
+
+## Canonical rerun — 2026-12-31 (merged feature set, second machine)
+
+Raw output:
+[benchmarks/results-2026-12-31-canonical-rerun.md](benchmarks/results-2026-12-31-canonical-rerun.md).
+This rerun replaces the tuning round's provisional numbers: same
+dedicated machine (AMD EPYC, 4 vCPUs, 8 GiB RAM, `sha_ni` present,
+load average 0.02–0.15 before the run), Blood 0.0.28 release builds,
+template package 0.3.0 and security package 0.3.0 (the merged feature
+set; tests template 68/68, security 26/26), Python 3.13.5, Jinja2
+3.1.6, MarkupSafe 3.0.4. Seven interleaved rounds with a fresh
+comparator run in every round — no comparator median is carried over
+from an earlier run. Correctness byte-identical on both sides in
+every round: the full 2,922-byte template sample, and every SHA-256 /
+HMAC-SHA256 / PBKDF2 / scrypt output including test vectors. The hash
+harness was extended with SHA-256 32 B, HMAC-SHA256 32 B (32-byte key
+and data), and scrypt (n=1024, r=8, p=1, 32-byte output) so the
+tuning round's small-input claims could be checked the same way;
+the canonical metrics are unchanged.
+
+| Metric (median ns/op) | Blood | Comparator | Verdict (median per-round ratio) |
+|---|---:|---:|---|
+| Template cached render | 615,431 | Jinja2 135,536 | **Loss, 4.54×** |
+| Template fresh parse+render | 627,400 | Jinja2 1,049,736 | Win, 0.60× |
+| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× |
+| SHA-256, 64 B | 249 | hashlib 297 | Win, 0.84× |
+| SHA-256, 32 B | 126 | hashlib 277 | Win, 0.45× |
+| HMAC-SHA256, 32 B | 597 | hashlib 1,091 | Win, 0.55× |
+| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× |
+| scrypt, n=1024, r=8, p=1 | 1,051,239 | hashlib 1,381,596 | Win, 0.76× |
+
+Template: **the cached-render win claim is withdrawn for the current
+package.** Cached rendering regressed in the merged feature set —
+615,431 ns/render against 73,918 in the second-machine run and the
+provisional 22,071 in the tuning round, on the same workload and
+machine (the pre-merge binary still measures about 73k ns/render on
+this machine, so the regression is in the current template code, not
+the harness or the machine). The scoped 1.9× cached claim above
+described the package version measured then; it does not describe
+template 0.3.0 and must not be quoted for it. Fresh parse+render
+still wins on this workload, but by 0.60× per round (about 1.7×),
+not the earlier 0.07×. Profiling and fixing the merged-feature
+render regression, then rerunning this harness, is the next tuning
+target; no cached-render claim is made until that rerun wins.
+
+Hashing: the small-input wins reproduce interleaved against a fresh
+comparator, so they are published at their measured scope only — on
+this machine, Blood 0.0.28, security 0.3.0: SHA-256 at 64 B and 32 B,
+HMAC-SHA256 at 32 B, and scrypt at n=1024/r=8/p=1 measured ahead of
+Python `hashlib`. That is not a general "hashing is faster" claim.
+Large-input SHA-256 (64 KiB, 4.08× behind) and PBKDF2-HMAC-SHA256 at
+10k iterations (1.96× behind) still lose, for the structural reason
+already stated: OpenSSL runs SHA-NI hardware instructions, the Blood
+implementation is portable scalar code with no FFI. Until a pinned,
+documented standard-library or FFI crypto bridge ships, those rows
+keep showing the loss at its honest size.
 
 ## Own-workload tail latency — 2026-12-31
 
