@@ -32,13 +32,13 @@ core API, worked examples, and honest limits.
 
 | Package | Guide | Status | What it does |
 |---|---|---|---|
-| `bloodstack-template` | [Template guide](guides/template.md) | ✅ Shipped 0.1.0 | Jinja-class templates: autoescape, filters, loops, inheritance, includes |
-| `bloodstack-mail` | [Mail guide](guides/mail.md) | ✅ Shipped 0.1.0 | SMTP send with MIME, attachments, STARTTLS / implicit TLS |
-| `bloodstack-orm` | [ORM guide](guides/orm.md) | ✅ Shipped 0.1.0 | SQLite query builder, models, relations, schema, migrations |
-| `bloodstack-auth` | [Auth guide](guides/auth.md) | ✅ Shipped 0.1.0 | OAuth2 + PKCE, OIDC, signed session cookies, CSRF defense |
-| `bloodstack-queue` | [Queue guide](guides/queue.md) | ✅ Shipped 0.1.0 | Persistent job queue: WAL, lease/ack, retry, dead-lettering |
-| `bloodstack-i18n` | [i18n guide](guides/i18n.md) | ✅ Shipped 0.1.0 | Locale catalogs, fallback chain, plurals, number/date/currency formatting |
-| `blood-security` | [Security package guide](guides/security.md) | ✅ Shipped 0.1.0 | Password hashing, signed sessions, CSRF, rate limiting, security headers |
+| [`bloodstack-template`](https://github.com/0xLulzSec/bloodstack-template) | [Template guide](guides/template.md) | 📦 Published (pre-release) 0.3.0 public (0.4.0 local) | Jinja-class templates: autoescape, filters, loops, inheritance, includes |
+| [`bloodstack-mail`](https://github.com/0xLulzSec/bloodstack-mail) | [Mail guide](guides/mail.md) | 📦 Published (pre-release) 0.2.0 | SMTP/IMAP client, MIME, attachments, STARTTLS / implicit TLS |
+| [`bloodstack-orm`](https://github.com/0xLulzSec/bloodstack-orm) | [ORM guide](guides/orm.md) | 📦 Published (pre-release) 0.2.0 | SQLite query builder, models, relations, schema, migrations |
+| [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth) | [Auth guide](guides/auth.md) | 📦 Published (pre-release) 0.3.0 public (0.4.0 local) | OAuth2 + PKCE, OIDC, signed session cookies, CSRF defense |
+| [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue) | [Queue guide](guides/queue.md) | 📦 Published (pre-release) 0.3.0 public (0.4.0 local) | Persistent job queue: WAL, lease/ack, retry, dead-lettering; AMQP/Kafka codecs public, blocking clients local |
+| [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n) | [i18n guide](guides/i18n.md) | 📦 Published (pre-release) 0.2.0 | JSON + gettext catalogs, fallback chain, plurals, number/date/currency formatting |
+| [`blood-security`](https://github.com/0xLulzSec/blood-security) | [Security package guide](guides/security.md) | 📦 Published (pre-release) 0.3.0 public (0.4.0 local) | Argon2id by default, signed sessions, CSRF, rate limiting, security headers |
 
 ## How status labels work
 
@@ -47,13 +47,15 @@ no claim.
 
 | Label | Meaning |
 |---|---|
-| ✅ **Shipped** | Released, tested against a stated Blood version, documented |
-| 🔨 **In progress** | Being built now; usable parts are marked experimental |
+| ✅ **Shipped** | Public repo + green public CI on the tagged commit + git tag + published release + `SHA256SUMS` manifest — none yet ([gate](RELEASE-GATE.md)) |
+| 📦 **Published (pre-release)** | Verified public repository exists; gate not yet met (7 core verified; 26 listed/head-unverified — [FREEZE.md](FREEZE.md)) |
+| 🔨 **In progress** | Shipped gate not yet met, whatever the publication state (including a red result to chase); a verified public package is also 📦 Published, an unverified listing is labeled listed/head-unverified |
 | 🗓️ **Planned** | On the roadmap with a phase and exit criteria; not started |
 | ⚠️ **Experimental** | Works, but API or behavior may change without notice |
 
 Every guide states its package version, the Blood toolchain version
-it was tested against, its test count, and its limits. If a guide
+it was tested against, and its limits; guides pin no test count
+(suites grow — run `blood test --list` in the package). If a guide
 says a package is fast, the benchmark and its methodology are linked.
 If a package depends on FFI or an external service, that is stated up
 front with the pinned surface.
@@ -66,13 +68,22 @@ front with the pinned surface.
   these pages are written and kept true.
 - [Release standard](standards/release-standard.md) — semantic
   versioning, changelogs, checksums, tested-toolchain notes.
-- [Registry](REGISTRY.md) — the public listing of Bloodstack packages.
+- [Registry](REGISTRY.md) — registry rules, readiness, and
+  submission drafts; nothing is submitted or listed yet.
+- [Registry design](REGISTRY-DESIGN.md) — root-blocker exit design:
+  library format, per-package tag steps, bloodbank/blood.supply
+  sequencing, checksum/signature, pin migration, Shipped criteria,
+  and the single final-approval list (nothing executed yet).
 
 ## Project documents
 
 - [README](../README.md) — vision, mission, ecosystem map
 - [ROADMAP](../ROADMAP.md) — phases, ordering, exit criteria
 - [BENCHMARKS](../BENCHMARKS.md) — measured results, wins and losses
+- Shipped-gate prep (local notes, not yet landed; no public link) — local preparation
+  checklist: findings mapped to hunks and named negative tests,
+  generic-layer inventory, and the single final-approval list for
+  public CI, tags, and `SHA256SUMS` (nothing executed yet)
 - [SECURITY](../SECURITY.md) — disclosure policy and security standard
 - [CONTRIBUTING](../CONTRIBUTING.md) — from proposal to merged pull request
 

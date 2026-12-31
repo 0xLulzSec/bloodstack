@@ -100,33 +100,64 @@ Rules for a fair run:
 
 ### Honest methodology and known limitations (audit, 2026-12-31)
 
-What the current harnesses actually do, including the parts that
-weaken the numbers — read this before quoting any figure:
+What the harnesses that produced the published numbers actually did,
+including the parts that weaken those numbers — read this before
+quoting any figure. The harness flaws below were fixed 2026-12-31
+(new protocol bullet after them); every number published before that
+fix was measured under the old protocol and keeps these limitations
+and its preliminary label until a new-protocol canonical rerun
+replaces it.
 
-- **Warm-up and sample size (comparison harnesses, `benchmarks/`).**
+- **Warm-up and sample size (old protocol, published numbers).**
   Template: 200 cached / 50 fresh warm-up iterations, then 3,000
   cached / 1,000 fresh timed iterations per round, both sides.
-  Hashing: only the 64 KiB workload warms up (5 iterations); the
-  64 B / 32 B / HMAC / PBKDF2 / scrypt loops have **no warm-up**.
-  Iterations per round differ by side: Blood 200 / 20,000 / 20,000 /
+  Hashing: only the 64 KiB workload warmed up (5 iterations); the
+  64 B / 32 B / HMAC / PBKDF2 / scrypt loops had **no warm-up**.
+  Iterations per round differed by side: Blood 200 / 20,000 / 20,000 /
   20,000 / 20 / 20 vs Python 2,000 / 200,000 / 200,000 / 200,000 /
   200 / 200 (64 KiB / 64 B / 32 B / HMAC / PBKDF2 / scrypt) — the
-  comparator runs 10× the iterations, so each round's two means cover
-  different wall-clock windows and load drift does not hit both sides
-  equally inside a round. Seven interleaved rounds mitigate, not
-  eliminate, this.
-- **Statistic reported.** Each round is one in-process mean
-  (total time ÷ iterations); the published figure is the **median of
-  seven round means**, with the range and the median per-round ratio.
-  There is **no per-operation p50/p95/p99** in the comparison suite —
-  tail latency is only measured by the own-workload suite (`bench/`,
-  300 samples/workload/run, 200 for PBKDF2; at n=300 the p99 is the
-  3rd-worst sample and is unstable run to run).
-- **Clocks differ.** Blood harnesses time with `std.sys.Clock.wall()`
-  (wall clock, can step); Python uses `time.perf_counter_ns()`
-  (monotonic). A clock step inside a Blood round would corrupt that
-  round's mean. No CPU pinning or frequency-governor control is used
-  on either side.
+  comparator ran 10× the iterations, so each round's two means covered
+  different wall-clock windows and load drift did not hit both sides
+  equally inside a round. Seven interleaved rounds mitigated, not
+  eliminated, this.
+- **Statistic reported (old protocol).** Each round was one
+  in-process mean (total time ÷ iterations); the published figure is
+  the **median of seven round means**, with the range and the median
+  per-round ratio. There was **no per-operation p50/p95/p99** in the
+  comparison suite — tail latency was only measured by the
+  own-workload suite (`bench/`, then 300 samples/workload/run, 200
+  for PBKDF2; at n=300 the p99 is the 3rd-worst sample and is
+  unstable run to run).
+- **Clocks differed (old protocol).** Blood harnesses timed with
+  `std.sys.Clock.wall()` (wall clock, can step); Python used
+  `time.perf_counter_ns()` (monotonic). A clock step inside a Blood
+  round would corrupt that round's mean. No CPU pinning or
+  frequency-governor control is used on either side, then or now.
+- **New protocol (implemented 2026-12-31, no canonical numbers yet).**
+  `benchmarks/compare.py` now runs both sides under one enforced
+  protocol table: every workload warms up (template 200/50, SHA-256
+  64 KiB 20, small-input hash 2,000 ops, PBKDF2/scrypt 10), both
+  sides run the same 1,000 samples/round at the same batch size
+  (batch=100 for 64 B/32 B/HMAC, where a single op is ~100–600 ns;
+  batching smooths intra-batch tail latency and results must state
+  it), and each harness emits raw per-batch samples plus a `meta`
+  line the collector checks against the protocol — unequal warm-up,
+  iterations, batch, or clock refuses the run. The statistic is
+  per-op p50/p95 (nearest-rank, n=1,000, so p95 has 50 samples above
+  it; p99 has 10 and stays unstable — report with range, never as a
+  headline), median across seven interleaved rounds with alternating
+  side order, full ranges, and median per-round ratios. Clocks are
+  monotonic on both sides (Blood `std.perf.now_ns()`, Python
+  `time.perf_counter_ns()`); non-positive samples refuse the run.
+  The own-workload suite (`bench/`) moved to the same shape: 1,000
+  samples/workload/run, aligned warm-up, batch=100 for SHA-256 64 B,
+  monotonic clock. The new harness was verified locally on a shared
+  VM only (build, correctness, protocol, and checksum gates; output
+  to `/tmp`, **no numbers published or claimed**). It still needs a
+  canonical rerun on a quiet dedicated machine and second-machine
+  reproduction before any win clears the exit criteria; until then
+  every canonical figure — win or loss — stays preliminary and there is no headline
+  claim. Protocol detail: [benchmarks/README.md](benchmarks/README.md).
 - **Baseline fairness, template.** Cached mode is like-for-like
   (compile once, render many, autoescape on, byte-identical output).
   Fresh mode is **not** identical work: Blood builds a new engine and
@@ -155,17 +186,18 @@ weaken the numbers — read this before quoting any figure:
   from it is published or claimed**. Canonical figures come from the
   dedicated machine at load 0.02–0.15; anything measured above
   load ≈ CPU count should be treated as contention-bound.
-- **Exit criteria are not yet met for the canonical wins.** The
+- **Exit criteria are not yet met for the canonical figures.** The
   canonical reruns are one machine and one session each: template
   0.4.0 for the template rows (rerun after the regression fix) and
   security 0.3.0 for the hash rows. The second-machine reproduction
   below covered an earlier package version, so by the exit criteria
-  in the next section every canonical **win** (cached and fresh
-  template, SHA-256 64 B/32 B, HMAC-SHA256, scrypt) is
-  **preliminary**: measured, scoped, and labeled as such, not a
-  claimed headline. Losses need no such label — they are published
-  at face value. There is currently **no headline performance
-  claim** this project can honestly make; the strongest honest
+  in the next section every canonical figure — **wins** (cached
+  and fresh template, SHA-256 64 B/32 B, HMAC-SHA256, scrypt) and
+  **losses** (SHA-256 64 KiB 4.08×, PBKDF2-HMAC-SHA256 1.96×)
+  alike — is **preliminary**: measured, scoped, and labeled as
+  such, not a claimed headline. Losses carry the same preliminary
+  label as wins; neither is published as a settled figure. There
+  is currently **no headline performance claim** this project can honestly make; the strongest honest
   statement is the scoped table itself, losses included.
 - **Local versions versus the canonical versions.** The canonical
   template rows now describe local template 0.4.0 (public head
@@ -201,7 +233,7 @@ Targets are ambitions with a plan, never presented as results.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Performance suite | 🔨 In progress | Canonical rerun 2026-12-31: the template 0.3.0 cached-render regression (4.54× loss, deep-cloning the context and loop items every render) is fixed in template 0.4.0 — dedicated-machine rerun measures cached 12,738 ns vs Jinja2 136,025 ns (0.09×) and fresh 39,066 vs 1,067,127 (0.04×) on the stated workload, preliminary (single machine, exit criteria not yet cleared — see methodology limitations). The template ~6× tuning-round claim stays retired and must not be quoted. SHA-256 loses 4.08× at 64 KiB and wins 0.84× at 64 B, preliminary — not a general hashing win; PBKDF2 still loses and says so. Own-workload p50/p95/p99 suite added 2026-12-31 (`bench/`); first run was contention-bound and is labeled as such, not claimed |
+| Performance suite | 🔨 In progress | Canonical rerun 2026-12-31: the template 0.3.0 cached-render regression (4.54× loss, deep-cloning the context and loop items every render) is fixed in template 0.4.0 — dedicated-machine rerun measures cached 12,738 ns vs Jinja2 136,025 ns (0.09×) and fresh 39,277 (corrected median; preliminary, local template 0.4.0 without public SHA — not canonical) vs 1,067,127 (0.04×) on the stated workload, preliminary (single machine, exit criteria not yet cleared — see methodology limitations). The template ~6× tuning-round claim stays retired and must not be quoted. SHA-256 loses 4.08× at 64 KiB and wins 0.84× at 64 B, preliminary — not a general hashing win; PBKDF2 still loses and says so. Own-workload p50/p95/p99 suite added 2026-12-31 (`bench/`); first run was contention-bound and is labeled as such, not claimed |
 | Security properties | 🔨 In progress | Safe defaults present in the template and framework pre-release layers (no package is Shipped yet); automated property tests expanding |
 | Developer experience | 🔨 In progress | Quickstart published; clean-machine timing pending |
 | Footprint | 🗓️ Planned | Single-binary deploy shape exists in pre-release packages; no measured footprint table yet, and no Shipped artifact to measure |
@@ -229,12 +261,12 @@ benchmarked, do not quote hash numbers for it).
 | Metric (median ns/op) | Blood | Comparator | Verdict |
 |---|---:|---:|---|
 | Template cached render (466-byte source, 50-user context, 2,922-byte output) | 12,738 | Jinja2 136,025 | Win, 0.09× (preliminary) |
-| Template fresh parse+render (same workload) | 39,066 | Jinja2 1,067,127 | Win, 0.04× (preliminary) |
-| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× |
+| Template fresh parse+render (same workload) | 39,277 | Jinja2 1,067,127 | Win, 0.04× (preliminary) |
+| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× (preliminary) |
 | SHA-256, 64 B | 249 | hashlib 297 | Win, 0.84× (preliminary) |
 | SHA-256, 32 B | 126 | hashlib 277 | Win, 0.45× (preliminary) |
 | HMAC-SHA256, 32 B | 597 | hashlib 1,091 | Win, 0.55× (preliminary) |
-| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× |
+| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× (preliminary) |
 | scrypt, n=1024, r=8, p=1 | 1,051,239 | hashlib 1,381,596 | Win, 0.76× (preliminary) |
 
 ## Historical: first results — 2026-12-31 (superseded)
@@ -346,7 +378,7 @@ absorbs the pad states once, halving the blocks per iteration
 
 | Metric (median ns/op) | Blood before | Blood after | Comparator | Verdict |
 |---|---:|---:|---:|---|
-| PBKDF2-HMAC-SHA256, 10k iters | 11,144,467 | 5,500,552 | hashlib 1,227,348 | Loss, 4.48× per round |
+| PBKDF2-HMAC-SHA256, 10k iters | 11,144,467 | 5,500,552 | hashlib 1,228,364 | Loss, 4.48× per round |
 
 The remaining hash gap is structural, as on the first machine:
 OpenSSL uses SHA-NI hardware instructions; the Blood implementation
@@ -461,7 +493,7 @@ unchanged.
 | Metric (median ns/op) | Blood | Comparator | Verdict |
 |---|---:|---:|---|
 | Template cached render | 12,738 (12,340–13,576) | Jinja2 136,025 (134,076–136,580) | Win, 0.09× (preliminary) |
-| Template fresh parse+render | 39,066 (38,790–45,209) | Jinja2 1,067,127 (1,042,496–1,084,660) | Win, 0.04× (preliminary) |
+| Template fresh parse+render | 39,277 (38,790–45,209) | Jinja2 1,067,127 (1,042,496–1,084,660) | Win, 0.04× (preliminary) |
 
 Scoped to this template, context size, feature mix, versions, and
 machine; single-machine, so preliminary until reproduced on a
@@ -491,11 +523,11 @@ the canonical metrics are unchanged.
 |---|---:|---:|---|
 | Template cached render | 615,431 | Jinja2 135,536 | **Loss, 4.54×** |
 | Template fresh parse+render | 627,400 | Jinja2 1,049,736 | Win, 0.60× (preliminary) |
-| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× |
+| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× (preliminary) |
 | SHA-256, 64 B | 249 | hashlib 297 | Win, 0.84× (preliminary) |
 | SHA-256, 32 B | 126 | hashlib 277 | Win, 0.45× (preliminary) |
 | HMAC-SHA256, 32 B | 597 | hashlib 1,091 | Win, 0.55× (preliminary) |
-| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× |
+| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× (preliminary) |
 | scrypt, n=1024, r=8, p=1 | 1,051,239 | hashlib 1,381,596 | Win, 0.76× (preliminary) |
 
 Template: **the cached-render win claim is withdrawn for the current

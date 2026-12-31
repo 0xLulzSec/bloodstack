@@ -89,7 +89,11 @@ Jinja2 (ratio < 1 is a Blood win):
 | Metric | Blood median (range) | Jinja2 median (range) | Ratio |
 |---|---:|---:|---:|
 | Template cached render | 12,738 (12,340–13,576) | 136,025 (134,076–136,580) | 0.09 (win) |
-| Template fresh parse+render | 39,066 (38,790–45,209) | 1,067,127 (1,042,496–1,084,660) | 0.04 (win) |
+| Template fresh parse+render | 39,277 (38,790–45,209) | 1,067,127 (1,042,496–1,084,660) | 0.04 (win) |
+
+Correction (audit 2026-12-31): the fresh median is 39,277 (4th of
+7 sorted samples 38,790/38,883/39,066/39,277/40,262/40,953/45,209),
+not 39,066. Raw samples above are unchanged.
 
 Scoped to this template, context size, feature mix, versions, and
 machine. Single-machine result: preliminary until reproduced on a

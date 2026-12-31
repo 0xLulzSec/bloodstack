@@ -97,11 +97,11 @@ work"); small-input hash wins partly measure Python `hashlib` call
 overhead, not core speed (at 64 KiB Blood loses 4.08× to SHA-NI);
 and shared/loaded-VM numbers measure contention, not code — a
 2026-12-31 shared-VM check at load ~10–16 on 4 vCPUs inflated even
-the comparator ~10× and published nothing. The canonical wins are
+the comparator ~10× and published nothing. The canonical figures, wins and losses alike, are
 single-machine (template 0.4.0 for the template rows, security
 0.3.0 for the hash rows) and have not cleared the second-machine
-exit criterion, so every canonical win below — cached and fresh
-template included — is **preliminary** and there is **no headline
+exit criterion, so every canonical figure below — cached and fresh
+template and the losses included — is **preliminary** and there is **no headline
 performance claim**. The template figures describe local 0.4.0,
 not the public 0.3.0 head (whose cached render was a 4.54× loss);
 local security 0.4.0 figures are not canonical until rerun with
@@ -127,7 +127,7 @@ so. Targets are ambitions with a plan, never presented as results.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Performance suite | 🔨 In progress | Canonical rerun 2026-12-31: template 0.4.0 fixes the 0.3.0 cached-render regression (4.54× loss); dedicated rerun cached 12,738 ns vs Jinja2 136,025 (0.09×), fresh 39,066 vs 1,067,127 (0.04×), preliminary, stated workload only; ~6× claim retired; hash rows security 0.3.0; SHA-256 loses 4.08× at 64 KiB and wins 0.84× at 64 B, preliminary |
+| Performance suite | 🔨 In progress | Canonical rerun 2026-12-31: template 0.4.0 fixes the 0.3.0 cached-render regression (4.54× loss); dedicated rerun cached 12,738 ns vs Jinja2 136,025 (0.09×), fresh 39,277 vs 1,067,127 (0.04×), preliminary, stated workload only; ~6× claim retired; hash rows security 0.3.0; SHA-256 loses 4.08× at 64 KiB and wins 0.84× at 64 B, preliminary |
 | Security properties | 🔨 In progress | Safe defaults in the template and security pre-release packages; automated property tests expanding |
 | Developer experience | 🔨 In progress | Quickstart published; clean-machine timing pending |
 | Footprint | 🗓️ Planned | Single-binary deploy shape exists; measured table pending |
@@ -148,12 +148,12 @@ compile-once/render-many, fresh = parse+render every iteration.
 | Metric (median ns/op) | Blood | Comparator | Verdict |
 |---|---:|---:|---|
 | Template cached render | 12,738 | Jinja2 136,025 | Win, 0.09× (preliminary; about 10.7×, this workload only) |
-| Template fresh parse+render | 39,066 | Jinja2 1,067,127 | Win, 0.04× (preliminary; about 27×, this workload only) |
-| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× |
+| Template fresh parse+render | 39,277 | Jinja2 1,067,127 | Win, 0.04× (preliminary; about 27×, this workload only) |
+| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× (preliminary) |
 | SHA-256, 64 B | 249 | hashlib 297 | Win, 0.84× (preliminary) |
 | SHA-256, 32 B | 126 | hashlib 277 | Win, 0.45× (preliminary) |
 | HMAC-SHA256, 32 B | 597 | hashlib 1,091 | Win, 0.55× (preliminary) |
-| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× |
+| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× (preliminary) |
 | scrypt, n=1024, r=8, p=1 | 1,051,239 | hashlib 1,381,596 | Win, 0.76× (preliminary) |
 
 **Retired/withdrawn template claims:** the ~6× figure from the
@@ -165,7 +165,8 @@ cached-render loss was a deep-clone regression, fixed in 0.4.0
 retired figures for the current package.
 
 **Hashing, exactly:** SHA-256 loses 4.08× at 64 KiB and wins
-0.84× at 64 B, preliminary. The 64 B figure is a measured-scope
+0.84× at 64 B, both preliminary (losses included — no figure here
+is a settled or stack-wide result). The 64 B figure is a measured-scope
 small-input result on that machine/versions, partly Python call
 overhead on the comparator side, not a general
 "hashing is faster" claim. Large-input SHA-256 and PBKDF2 lose

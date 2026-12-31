@@ -46,14 +46,31 @@ SECURITY_DIR=$(CDPATH= cd -- "$SECURITY_DIR" && pwd)
 BUILD_DIR=$(mktemp -d)
 trap 'rm -rf "$BUILD_DIR"' EXIT INT TERM
 mkdir -p "$BUILD_DIR/bloodstack-template" "$BUILD_DIR/blood-security" "$BUILD_DIR/harness"
-cp "$TEMPLATE_DIR"/*.blood "$BUILD_DIR/bloodstack-template/"
-cp "$SECURITY_DIR"/*.blood "$BUILD_DIR/blood-security/"
+# Copy library modules only. Since the 0.4.0 packages, a blanket
+# *.blood copy also dragged in the nested workspace.blood (a second
+# workspace root inside a member), tests.blood / fuzz_tests.blood /
+# *_tests.blood (test-only modules the harness must not build).
+copy_package() {
+    src=$1; dst=$2
+    for f in "$src"/*.blood; do
+        case "$(basename -- "$f")" in
+            workspace.blood|tests.blood|fuzz_tests.blood|*_tests.blood) ;;
+            *) cp -- "$f" "$dst/" ;;
+        esac
+    done
+}
+copy_package "$TEMPLATE_DIR" "$BUILD_DIR/bloodstack-template"
+copy_package "$SECURITY_DIR" "$BUILD_DIR/blood-security"
 cp "$BENCH_DIR/harness/main.blood" "$BUILD_DIR/harness/main.blood"
 # In a workspace, `toolchain` is root-only: strip it from the copies
 # (workspace.blood below declares it); originals keep theirs.
-sed -i '/^[[:space:]]*toolchain:/d' \
-    "$BUILD_DIR/bloodstack-template/package.blood" \
-    "$BUILD_DIR/blood-security/package.blood"
+# Portable in-place edit (BSD sed -i needs an argument, GNU does not):
+# filter through a temp file instead.
+for pkg in "$BUILD_DIR/bloodstack-template/package.blood" \
+           "$BUILD_DIR/blood-security/package.blood"; do
+    grep -v '^[[:space:]]*toolchain:' "$pkg" > "$pkg.tmp" || true
+    mv -- "$pkg.tmp" "$pkg"
+done
 cat > "$BUILD_DIR/workspace.blood" <<'EOF'
 Workspace {
     toolchain: "0.0.28"
@@ -65,15 +82,15 @@ Package {
     name: "bloodstack_bench"
     version: "0.1.0"
     entry: "bloodstack_bench.main"
-    caps: [.Stdio, .Clock, .Random]
+    caps: [.Stdio]
     deps: [
-        Dep { name: "bloodstack_template", source: .Path { path: "../bloodstack-template" }, caps: [.Stdio] }
-        Dep { name: "blood_security", source: .Path { path: "../blood-security" }, caps: [.Stdio, .Random] }
+        Dep { name: "bloodstack_template", source: .Path { path: "../bloodstack-template" }, caps: [] }
+        Dep { name: "blood_security", source: .Path { path: "../blood-security" }, caps: [] }
     ]
 }
 EOF
 
-echo "blood: $($BLOOD --version)"
+echo "blood: $("$BLOOD" --version)"
 echo "template package: $TEMPLATE_DIR"
 echo "security package: $SECURITY_DIR"
 (cd "$BUILD_DIR/harness" && "$BLOOD" build --release -o "$BUILD_DIR/bench-bin")
@@ -82,6 +99,6 @@ python3 "$BENCH_DIR/collect.py" \
     --bin "$BUILD_DIR/bench-bin" \
     --runs "$RUNS" \
     --out "$OUT" \
-    --blood-version "$($BLOOD --version)" \
+    --blood-version "$("$BLOOD" --version)" \
     --template-dir "$TEMPLATE_DIR" \
     --security-dir "$SECURITY_DIR"

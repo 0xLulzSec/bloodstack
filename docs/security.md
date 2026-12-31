@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | ✅ Safe defaults shipped across the documented packages |
+| Status | 📦 Safe defaults in the documented pre-release packages; none meets the shipped gate yet ([gate](RELEASE-GATE.md)) |
 | Audit status | ⚠️ Unaudited — Blood's cryptography and TLS upstream, and Bloodstack packages, have had no independent security audit |
 | Policy | [SECURITY.md](../SECURITY.md) — disclosure route, supported versions, package standard |
 
@@ -56,9 +56,11 @@ deployment still owns.
 | [bloodstack-auth](guides/auth.md) | PKCE S256 only; HTTPS endpoints; JWT alg allowlist with fail-closed unsupported-alg errors; constant-time secret comparison; strict JSON and canonical base64url |
 | [bloodstack-queue](guides/queue.md) | WAL record checksums; torn-tail crash recovery to the last complete record; job ids never reused |
 | [bloodstack-i18n](guides/i18n.md) | Malformed catalogs return positioned errors, never panics; untranslated keys stay visible instead of rendering blank |
-| [blood-security](guides/security.md) | scrypt/PBKDF2/SHA-256/HMAC against published vectors; constant-time compare; fail-closed OS randomness; strict headers; hostile-hash DoS guard |
+| [blood-security](guides/security.md) | Argon2id/scrypt/PBKDF2/SHA-256/HMAC against published vectors; constant-time compare; fail-closed OS randomness; strict headers; hostile-hash DoS guard |
 
-Each guide states its test count and how to run the suite yourself.
+Each guide states how to run the suite yourself and pins no test
+count (suites grow; run `blood test --list` in the package for its
+current count).
 A property without a named test is a target, not a claim.
 
 ## Audit status, honestly
@@ -87,12 +89,19 @@ handling real users' data.
 - **ID-token verification covers HS256 and EdDSA only.** RS256 and
   ES256 tokens are refused with an explicit error, because the Blood
   standard library provides no RSA or ECDSA verification. Never work
-  around a refusal by trusting an unverified token. Detail:
-  [auth guide](guides/auth.md).
-- **Argon2id is not implemented yet.** It is the current OWASP first
-  choice for password hashing; scrypt with OWASP parameters is the
-  proven memory-hard option shipped today. Detail:
-  [security package guide](guides/security.md).
+  around a refusal by trusting an unverified token. ⚠️ **HS256 is
+  only safe with a privately held secret symmetric key:** an `oct`
+  key taken from a public JWKS is public, so anyone can forge HS256
+  tokens with it — never accept `oct` keys from a fetched/public
+  JWKS for ID-token verification, and prefer asymmetric EdDSA for
+  OIDC. This is a known open finding in the pre-release auth
+  package, not yet closed. Detail: [auth guide](guides/auth.md).
+- **Argon2id is the default password hash** in blood-security
+  (`m=19456 KiB, t=2, p=1`, OWASP parameters), with scrypt and
+  PBKDF2-HMAC-SHA256 still verifying and flagged for rehash. Detail:
+  [security package guide](guides/security.md). A per-package ASVS
+  L1/L2 checklist mapping is in [ASVS-AUDIT.md](ASVS-AUDIT.md); it is a
+  self-audit, not an independent audit or a certification.
 - **Constant-time is algorithmic.** Compare loops never exit early,
   but cycle-exact timing on every CPU is not promised.
 - **Pure-Blood hashing has no hardware acceleration.** Work factors
@@ -143,10 +152,12 @@ targets: [SECURITY.md](../SECURITY.md).
 ## Supported versions
 
 Blood and Bloodstack are pre-1.0, and support is deliberately
-narrow: the latest released version of each package, built and
-tested against the Blood toolchain version stated in its release
-notes. Older releases are not supported; security fixes land in a
-new release. Upgrade to the latest release.
+narrow. No Bloodstack package has a tagged release yet (see the
+[shipped gate](RELEASE-GATE.md)), so there is no released version
+to support today; once releases exist, support covers the latest
+released version of each package, built and tested against the
+Blood toolchain version stated in its release notes, and older
+releases are not supported.
 
 ## License
 

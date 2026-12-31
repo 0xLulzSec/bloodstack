@@ -37,42 +37,42 @@ WORKLOADS = {
                        "conditionals, upper/length filters, autoescaping; "
                        "2,922-byte output), render only",
         "unit": "renders",
-        "expected_samples": 300,
+        "expected_samples": 1000,
         "batch": 1,
-        "warmup_ops": 50,
+        "warmup_ops": 200,
     },
     "template_fresh_parse_render": {
         "description": "New engine, register base+page, render the same "
                        "50-user page, per op",
         "unit": "renders",
-        "expected_samples": 300,
+        "expected_samples": 1000,
         "batch": 1,
-        "warmup_ops": 20,
+        "warmup_ops": 50,
     },
     "sha256_64kib": {
         "description": "SHA-256 of a 64 KiB deterministic pattern (byte i = i % 251)",
         "unit": "hashes",
-        "expected_samples": 300,
+        "expected_samples": 1000,
         "batch": 1,
         "warmup_ops": 20,
         "payload_bytes": 65536,
     },
     "sha256_64b": {
         "description": "SHA-256 of a 64-byte deterministic pattern; timed in "
-                       "batches of 200 because a single op is ~1 us and clock "
-                       "overhead would dominate a per-op sample",
+                       "batches of 100 because a single op is ~100-600 ns and "
+                       "clock overhead would dominate a per-op sample",
         "unit": "hashes",
-        "expected_samples": 300,
-        "batch": 200,
+        "expected_samples": 1000,
+        "batch": 100,
         "warmup_ops": 2000,
         "payload_bytes": 64,
     },
     "pbkdf2_sha256_10k": {
         "description": "PBKDF2-HMAC-SHA256, 10,000 iterations, 32-byte output",
         "unit": "hashes",
-        "expected_samples": 200,
+        "expected_samples": 1000,
         "batch": 1,
-        "warmup_ops": 5,
+        "warmup_ops": 10,
     },
 }
 
@@ -97,7 +97,9 @@ def parse_run(stdout):
             if "=" in tok:
                 k, v = tok.split("=", 1)
                 fields[k] = v
-        if parts[0] == "correctness":
+        if parts[0] == "error":
+            raise SystemExit(f"harness reported an error, refusing timings: {line}")
+        elif parts[0] == "correctness":
             correctness.update(fields)
         elif parts[0] == "sample":
             name = fields["workload"]
@@ -107,7 +109,19 @@ def parse_run(stdout):
             batches.setdefault(name, batch)
             if batches[name] != batch:
                 raise SystemExit(f"inconsistent batch for {name}")
-            samples[name].append(int(fields["ns"]) / batch)  # ns per op
+            # A masked render/KDF error must never become a timing:
+            # the harness emits error lines, and checksum=0 (the old
+            # .Err(_) mask) is refused here as a second gate.
+            if int(fields.get("checksum", "0")) <= 0:
+                raise SystemExit(
+                    f"{name}: non-positive checksum {fields.get('checksum')!r} "
+                    "(masked error sample; refusing to publish timings)")
+            ns = int(fields["ns"])
+            if ns <= 0:
+                raise SystemExit(
+                    f"{name}: non-positive sample ns={ns} "
+                    "(monotonic clock must never go backwards or read zero)")
+            samples[name].append(ns / batch)  # ns per op
     for key, expected in EXPECTED_CORRECTNESS.items():
         got = correctness.get(key)
         if got != expected:
@@ -179,6 +193,15 @@ def package_version(path):
         return None
     m = re.search(r'version:\s*"([^"]+)"', text)
     t = re.search(r'toolchain:\s*"([^"]+)"', text)
+    if t is None:
+        # Since the workspace layout, toolchain is root-only and
+        # lives in workspace.blood, not package.blood (reading only
+        # package.blood recorded toolchain: null).
+        try:
+            with open(os.path.join(path, "workspace.blood")) as fh:
+                t = re.search(r'toolchain:\s*"([^"]+)"', fh.read())
+        except OSError:
+            pass
     return {
         "version": m.group(1) if m else None,
         "toolchain": t.group(1) if t else None,
@@ -241,9 +264,12 @@ def main():
             "aggregate": "median across runs; per-run stats and raw samples included",
             "percentile": "nearest-rank over per-op samples within one run",
             "throughput": "total ops / total measured time, warm-up excluded",
-            "timing": "in-process wall clock per batch; process start-up excluded; "
+            "timing": "in-process monotonic clock (std.perf.now_ns) per batch; process start-up excluded; "
                       "samples interleaved round-robin across workloads",
-            "batching_note": "batch=1 except sha256_64b (batch=200); batching "
+            "sample_note": "1000 samples/workload/run: p95 has 50 samples "
+                           "above it; p99 has 10 and stays unstable, "
+                           "report it with its range",
+            "batching_note": "batch=1 except sha256_64b (batch=100); batching "
                              "smooths intra-batch tail latency for that workload",
             "correctness": correctness,
         },

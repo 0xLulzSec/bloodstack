@@ -1,8 +1,14 @@
 # CI Evidence and the Shipped Gate
 
 Status labels in this repository follow evidence, not intention.
-This file defines the gate, records the evidence checked on
-2026-12-31, and gives the checklist that moves a package through it.
+The canonical gate definition is [RELEASE-GATE.md](RELEASE-GATE.md);
+this file records the evidence checked against it on 2026-12-31
+and gives the owner checklist. Counts in the dated private-run
+snapshot below describe that run only: suites have grown since,
+so do not quote those counts as current suite sizes (run
+`blood test --list` in a package for its current suite).
+
+Heads in the run tables below are historical run heads from the dated private run, not current verified heads (current core heads: ../BASELINE.json; non-core: null/unverified).
 
 ## The shipped gate
 
@@ -34,23 +40,35 @@ Until all six hold, the honest labels are:
 | Label | Meaning |
 |---|---|
 | 📦 **Published (pre-release)** | Public repository exists; the shipped gate is not yet fully met |
-| 🔨 **In progress** | Local only, or public with a red CI result to chase |
+| 🔨 **In progress** | Shipped gate not yet met, whatever the publication state (including a red result to chase); a verified public package is also 📦 Published, an unverified listing is labeled listed/head-unverified |
 | 🗓️ **Planned** | On the roadmap with a phase and exit criteria; not started |
 | ⚠️ **Experimental** | Works, but API or behavior may change without notice |
 | ✅ **Shipped** | Every gate item above holds and is publicly checkable |
 
 **As of 2026-12-31, no Bloodstack package meets the full gate, so
-none is labeled Shipped.** Fifteen packages are Published
-(pre-release); the rest are In progress. Three further repositories (`bloodstack-edge`, `bloodstack-sso`, `bloodstack-sync`) were created on 2026-12-31 but were still empty when checked, so they stay In progress until content lands. That is the accurate
-state, and the tables in [README.md](../README.md) and
-[ROADMAP.md](../ROADMAP.md) say so.
+none is labeled Shipped.** Seven core packages are verified Published (pre-release); 26 listed packages are head-unverified (docs/FREEZE.md); none is Shipped.
+(pre-release) — wave 3's eighteen landed 2026-12-31 — and the
+reference app is a public pre-release (gate not met). Public-CI
+update (audit 2026-12-31 18:49 WIB): 15 of 35 public repos carry
+`.github/workflows/ci.yml` — 13 pass, 2 fail
+(`bloodstack-deploy`, `bloodstack-release`) — and 20 have none.
+That dated snapshot supersedes "no public CI workflow yet"
+wording in the historical evidence below; item 2 (green CI on the
+exact tagged commit) stays open because no tags exist.
+and the tables in [README.md](../README.md), [STATE.md](../STATE.md),
+and [ROADMAP.md](../ROADMAP.md) say so. Prepared `ci.yml` files
+cover a fifteen-package CI-prep subset, and pinned wave-3 + umbrella prep files now
+exist locally in local CI-prep files (not yet landed; no public link) (18 packages +
+umbrella, installer checksum and action SHA pinned); none of them is
+landed in a package repository yet, so item 2 stays open.
 
 ## Evidence checked on 2026-12-31
 
 - Public repositories under `0xLulzSec` were enumerated and each
   `main` head verified against the local sync record. Heads match.
-- No package repository carries a `.github/workflows/` CI workflow
-  yet, so there is no public CI run to link. Item 2 is open for
+- Historical (superseded by the audit update above): at the time
+  of this evidence check no package repository carried a
+  `.github/workflows/` CI workflow. Item 2 is still open for
   every package.
 - No tag, release, or `SHA256SUMS` manifest was found in the
   package trees or sync records inspected. Items 3–5 are open for
@@ -78,25 +96,39 @@ state, and the tables in [README.md](../README.md) and
 package glob and have no result in it; their rows say so rather
 than borrowing a number.
 
+Head sync, 2026-12-31: the Public head column below is synced to
+[STATE.md](../STATE.md) / [README.md](../README.md) /
+[ROADMAP.md](../ROADMAP.md) / [RELEASE-GATE.md](RELEASE-GATE.md),
+which agreed with each other; this file was the one lagging for
+five packages. The private-CI results themselves were recorded
+against the older snapshot heads — `blood-security` `efedede`,
+`bloodstack-i18n` `11bce5f`, `bloodstack-mail` `0a47522`,
+`bloodstack-queue` `38a154f`, `bloodstack-template` `4459ad4`
+(template 0.2.0 then; 0.3.0 at the synced head) — and are **not**
+claimed for the synced heads. Each of the five needs a green rerun
+on its freeze head before any push, like every other package.
+
 | Package | Public head | Version (manifest) | Private CI |
 |---|---|---|---|
-| `blood-security` | `efedede` | 0.3.0 | not in run |
+| `blood-security` | `774e05d` | 0.3.0 | not in run |
 | `bloodstack-ai` | `f35ef6e` | 0.1.0 | PASS, 27 passed |
 | `bloodstack-auth` | `1b768ed` | 0.3.0 | PASS, 40 passed |
 | `bloodstack-dbtools` | `d1ae202` | 0.1.0 | **FAIL** (check + test), 3 passed before failure |
 | `bloodstack-deploy` | `0e18975` | 0.1.0 | PASS, 35 passed |
-| `bloodstack-i18n` | `11bce5f` | 0.2.0 | PASS, 33 passed |
-| `bloodstack-mail` | `0a47522` | 0.2.0 | **FAIL** (check + test), 0 passed |
+| `bloodstack-i18n` | `f9129f5` | 0.2.0 | PASS, 33 passed |
+| `bloodstack-mail` | `cc62a7f` | 0.2.0 | **FAIL** (check + test), 0 passed |
 | `bloodstack-orm` | `68b55f7` | 0.2.0 | **FAIL** (test), 30 passed before failure |
 | `bloodstack-otel` | `c0f3f5c` | 0.1.0 | PASS, 24 passed |
-| `bloodstack-queue` | `38a154f` | 0.3.0 | PASS, 30 passed |
+| `bloodstack-queue` | `ac8ad66` | 0.3.0 | PASS, 30 passed |
 | `bloodstack-realtime` | `a2b18a2` | 0.1.0 | PASS, 36 passed |
 | `bloodstack-release` | `4eeec86` | 0.1.0 | PASS, 24 passed |
 | `bloodstack-rpc` | `8248221` | 0.1.0 | **FAIL** (check + test), 38 passed before failure |
-| `bloodstack-template` | `4459ad4` | 0.2.0 | PASS, 46 passed |
+| `bloodstack-template` | `cdf8682` | 0.3.0 | PASS, 46 passed |
 | `bloodstack-workflow` | `2447883` | 0.1.0 | PASS, 22 passed |
 
-Local-only packages in the same run: PASS — `bloodstack-authz`
+Also in the same run (local-only then; published as public
+pre-releases later on 2026-12-31, so this list is the run's
+snapshot, not a current local-only list): PASS — `bloodstack-authz`
 (21), `bloodstack-crdt` (27), `bloodstack-edge` (11),
 `bloodstack-genui` (24), `bloodstack-grpc` (39),
 `bloodstack-image` (24), `bloodstack-payments` (24),
@@ -108,51 +140,54 @@ Local-only packages in the same run: PASS — `bloodstack-authz`
 manifest yet): `bloodstack-submissions`. Created after the run,
 no result yet: `bloodstack-reference-app`, `create-bloodstack`.
 
-Known documentation lag found while checking: the changelogs of
-`bloodstack-mail` and `bloodstack-queue` still top out at 0.1.0
-while their manifests say 0.2.0 / 0.3.0, and `bloodstack-otel`
-has no CHANGELOG yet. Each is a gate item 1 / 4 fix, tracked in
-the checklist below.
+Known documentation lag found while checking the public heads:
+the changelogs of `bloodstack-mail` and `bloodstack-queue`
+topped out at 0.1.0 while their public manifests said
+0.2.0 / 0.3.0, and `bloodstack-otel` had no CHANGELOG. Locally,
+all three now carry a `CHANGELOG.md` with an Unreleased section
+(checked 2026-12-31); that closes nothing by itself — the
+freeze-version entry with date and tested toolchain still has to
+land and agree with the release, per the checklist below.
 
 ## Public CI workflow template for packages
 
-Each package repository should carry this workflow (adapted only
-in the package name). Honest caveats, stated up front:
+The pinned template lives in local CI-prep files (not yet landed; no public link): one
+generated `ci.yml` per wave-3 package (18) plus the umbrella,
+regenerated from `ci-prep/generate.py` so the copies cannot drift
+by hand. Each package repository should carry its file as
+`.github/workflows/ci.yml`. Pins, all fail-closed:
 
-- The Blood installer step uses the same install script as the
-  README quickstart. It has **not yet been proven inside GitHub
-  Actions**; the first run in each repository is the proof, and a
-  red install step is a real result to fix, not to bypass.
+- `actions/checkout@11d5960a326750d5838078e36cf38b85af677262`
+  `# v4.4.0` (full SHA, never a movable tag),
+  `persist-credentials: false`, `permissions: contents: read`,
+  runner `ubuntu-24.04`.
+- Blood `0.0.28` exactly: the installer is downloaded from a pinned
+  `anomalyco/blood` commit, its SHA-256
+  (`2e2c0e901fda87443130bc45e69678974c581a466e645b441b3dc0d0dfe44ab8`)
+  is verified before it runs — no `curl … | sh` from a moving URL —
+  then `--version 0.0.28` and a `blood --version` check that fails
+  the run on any other version, before `blood check` / `blood test`.
+- A tag-only `release-gate` job: tag = manifest version, changelog
+  carries the version and the tested toolchain, the repo-file
+  `SHA256SUMS` verifies every tracked file except itself, and a
+  deterministic archive rebuilt from the tagged tree (`git archive`,
+  `.git` excluded, `SHA256SUMS` included, `gzip -n`) matches the
+  release-asset checksum file `<package>-vX.Y.Z.sha256` — see
+  RELEASE-GATE item 3 for the single definition.
+
+Honest caveats, stated up front (detail and provenance in
+local CI-prep files (not yet landed; no public link)):
+
+- The installer checksum and checkout SHA were quoted from public
+  sources on 2026-12-31 and must be recomputed/re-resolved from
+  upstream before landing; a wrong pin fails the run, it never
+  passes silently.
+- The Blood installer has **not yet been proven inside GitHub
+  Actions** for these repositories; the first run in each
+  repository is the proof, and a red install step is a real result
+  to fix, not to bypass.
 - Blood is pre-alpha (0.0.28 at this writing) with no compatibility
-  guarantee. Pin the toolchain version in the workflow and in the
-  changelog; an unpinned "latest" run proves nothing repeatable.
-- The workflow fails closed: install failure, `blood check`
-  failure, or `blood test` failure each fail the run. No step is
-  allowed to pass silently.
-
-```yaml
-name: CI
-on:
-  push:
-    branches: [main]
-    tags: ["v*"]
-  pull_request:
-permissions:
-  contents: read
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Blood (pinned)
-        run: |
-          curl -fsSL https://blood-lang.org/install.sh | sh
-          blood --version
-      - name: Check
-        run: blood check
-      - name: Test
-        run: blood test
-```
+  guarantee. An unpinned "latest" run proves nothing repeatable.
 
 Once a package's first green run exists on a tagged commit, link
 that run from the package README and from the umbrella status
@@ -166,17 +201,24 @@ in the hosting UI or an authenticated local checkout; they are
 deliberately not automated from the umbrella repository.
 
 - [ ] Chase every red private-CI result to green on Blood 0.0.28
-      (`bloodstack-dbtools`, `bloodstack-mail`, `bloodstack-orm`,
-      `bloodstack-rpc` first — they are public).
-- [ ] README with honest limits, CHANGELOG current with the
-      manifest version, tested toolchain stated
-      (`bloodstack-mail`, `bloodstack-queue`, `bloodstack-otel`
-      are the known fixes).
-- [ ] Add `.github/workflows/ci.yml` from the template above;
+      (all eight are public pre-releases now: `bloodstack-dbtools`,
+      `bloodstack-graphql`, `bloodstack-lint`, `bloodstack-mail`,
+      `bloodstack-orm`, `bloodstack-rpc`, `bloodstack-search`,
+      `bloodstack-ssh`), and get a first result for the two that
+      were not in the run (`blood-security`, `create-bloodstack`).
+      A dated private result, green or red, is not a current
+      suite verdict; rerun on the freeze head.
+- [ ] README with honest limits (including no pinned install
+      command naming a tag that does not exist yet), CHANGELOG
+      current with the freeze manifest version, tested toolchain
+      stated.
+- [ ] Add `.github/workflows/ci.yml` from local CI-prep files (not yet landed; no public link);
       confirm a green public run on `main`.
-- [ ] Generate `SHA256SUMS` over the release artifacts (or, for a
-      source-only release, over a deterministic source archive)
-      and commit it.
+- [ ] Generate the repo-file `SHA256SUMS` (every tracked file
+      except itself) and commit it before tagging; generate
+      `<package>-vX.Y.Z.sha256` over the release artifacts only
+      after the archive/SBOM exist, and attach it to the release
+      without committing it (RELEASE-GATE item 3).
 - [ ] Create tag `vX.Y.Z` on the exact commit the changelog
       describes.
 - [ ] Publish the release for that tag: changelog entry repeated,

@@ -6,8 +6,8 @@ namespace bloodstack_bench
 // package so collect.py can report p50/p95/p99 and throughput.
 // One "sample" line is emitted per timed batch:
 //   sample workload=<id> batch=<ops in batch> ns=<batch wall ns> checksum=<n>
-// batch is 1 except where a single op is ~1 us (sha256_64b), where the
-// clock overhead would dominate a per-op sample; there batch=200 and
+// batch is 1 except where a single op is ~100-600 ns (sha256_64b),
+// where clock overhead would dominate a per-op sample; there batch=100 and
 // collect.py divides. Batching smooths intra-batch tail latency, which
 // the results document states next to the numbers.
 //
@@ -42,9 +42,9 @@ fn make_ctx() -> Map<str, bloodstack_template.Value> {
     c
 }
 
-fn now_ns() -> i64 needs { std.sys.Clock } {
-    std.sys.Clock.wall().ns
-}
+// Monotonic perf clock, consistent with the comparison suite's
+// Python time.perf_counter_ns(); the wall clock can step mid-sample.
+fn now_ns() -> u64 { std.perf.now_ns() }
 
 fn fnv(s: str) -> u64 {
     let h: u64 = 0
@@ -55,6 +55,12 @@ fn fnv(s: str) -> u64 {
         i = i + 1
     }
     h
+}
+
+// pbkdf2_sha256 returns Result since security 0.4.0; unwrap for timing,
+// empty vec on error (collect.py correctness gate then refuses results).
+fn unwrap_bytes(r: Result<Vec<u8>, str>) -> Vec<u8> {
+    match r { .Ok(v) => v.clone(), .Err(_) => Vec.new<u8>() }
 }
 
 fn pattern(n: u64) -> Vec<u8> {
@@ -68,7 +74,7 @@ fn pattern(n: u64) -> Vec<u8> {
     data
 }
 
-pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     let c = make_ctx()
     let e = bloodstack_template.Engine.new()
     e.add("base", base_src())
@@ -84,18 +90,18 @@ pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
     std.sys.Stdio.write_out("correctness sha256_abc=${blood_security.sha256_hex("abc")}\n")?
     std.sys.Stdio.write_out("correctness sha256_empty=${blood_security.sha256_hex("")}\n")?
     std.sys.Stdio.write_out("correctness sha256_64k=${blood_security.hex_encode(blood_security.sha256(data64k))}\n")?
-    std.sys.Stdio.write_out("correctness pbkdf2_10k=${blood_security.hex_encode(blood_security.pbkdf2_sha256(pw, salt, 10000, 32))}\n")?
+    std.sys.Stdio.write_out("correctness pbkdf2_10k=${blood_security.hex_encode(unwrap_bytes(blood_security.pbkdf2_sha256(pw, salt, 10000, 32)))}\n")?
 
     // Warm-up every workload before any timing.
     let warm: u64 = 0
     loop {
-        if warm >= 50 { break }
+        if warm >= 200 { break }
         let r = e.render("page", c)
         warm = warm + 1
     }
     let warm2: u64 = 0
     loop {
-        if warm2 >= 20 { break }
+        if warm2 >= 50 { break }
         let e2 = bloodstack_template.Engine.new()
         e2.add("base", base_src())
         e2.add("page", page_src())
@@ -116,23 +122,28 @@ pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
     }
     let warm5: u64 = 0
     loop {
-        if warm5 >= 5 { break }
-        let dk = blood_security.pbkdf2_sha256(pw, salt, 10000, 32)
+        if warm5 >= 10 { break }
+        let dk = unwrap_bytes(blood_security.pbkdf2_sha256(pw, salt, 10000, 32))
         warm5 = warm5 + 1
     }
 
     // Samples are interleaved round-robin across workloads, so a
     // machine-load spike lands on every workload's tail rather than
     // on whichever workload happened to run during it.
-    // 300 rounds; pbkdf2 participates in the first 200.
+    // 1000 rounds, every workload in every round: at n=1000 the p95
+    // has 50 samples above it (p99 only 10, still unstable -- report
+    // p50/p95 as the headline, p99 with its range).
     let round: u64 = 0
     loop {
-        if round >= 300 { break }
+        if round >= 1000 { break }
 
         let ta0 = now_ns()
         let ra = e.render("page", c)
         let ta1 = now_ns()
         let chka = match ra { .Ok(v) => v.len(), .Err(_) => 0 }
+        if chka == 0 || ta1 <= ta0 {
+            std.sys.Stdio.write_out("error workload=template_cached_render render_failed_or_nonmonotonic\n")?
+        }
         std.sys.Stdio.write_out("sample workload=template_cached_render batch=1 ns=${ta1 - ta0} checksum=${chka}\n")?
 
         let tb0 = now_ns()
@@ -142,30 +153,42 @@ pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
         let rb = eb.render("page", c)
         let tb1 = now_ns()
         let chkb = match rb { .Ok(v) => v.len(), .Err(_) => 0 }
+        if chkb == 0 || tb1 <= tb0 {
+            std.sys.Stdio.write_out("error workload=template_fresh_parse_render render_failed_or_nonmonotonic\n")?
+        }
         std.sys.Stdio.write_out("sample workload=template_fresh_parse_render batch=1 ns=${tb1 - tb0} checksum=${chkb}\n")?
 
         let tc0 = now_ns()
         let dc = blood_security.sha256(data64k)
         let tc1 = now_ns()
-        std.sys.Stdio.write_out("sample workload=sha256_64kib batch=1 ns=${tc1 - tc0} checksum=${dc[0].to_u64()}\n")?
+        if dc.len() == 0 || tc1 <= tc0 {
+            std.sys.Stdio.write_out("error workload=sha256_64kib empty_or_nonmonotonic\n")?
+        }
+        std.sys.Stdio.write_out("sample workload=sha256_64kib batch=1 ns=${tc1 - tc0} checksum=${if dc.len() > 0 { dc[0].to_u64() + 1 } else { 0 }}\n")?
 
         let acc: u64 = 0
         let td0 = now_ns()
         let j: u64 = 0
         loop {
-            if j >= 200 { break }
+            if j >= 100 { break }
             let dd = blood_security.sha256(data64b)
             acc = acc + dd[0].to_u64()
             j = j + 1
         }
         let td1 = now_ns()
-        std.sys.Stdio.write_out("sample workload=sha256_64b batch=200 ns=${td1 - td0} checksum=${acc}\n")?
+        if td1 <= td0 {
+            std.sys.Stdio.write_out("error workload=sha256_64b nonmonotonic\n")?
+        }
+        std.sys.Stdio.write_out("sample workload=sha256_64b batch=100 ns=${td1 - td0} checksum=${acc + 1}\n")?
 
-        if round < 200 {
+        {
             let te0 = now_ns()
-            let dk = blood_security.pbkdf2_sha256(pw, salt, 10000, 32)
+            let dk = unwrap_bytes(blood_security.pbkdf2_sha256(pw, salt, 10000, 32))
             let te1 = now_ns()
-            std.sys.Stdio.write_out("sample workload=pbkdf2_sha256_10k batch=1 ns=${te1 - te0} checksum=${dk[0].to_u64()}\n")?
+            if dk.len() == 0 || te1 <= te0 {
+                std.sys.Stdio.write_out("error workload=pbkdf2_sha256_10k kdf_failed_or_nonmonotonic\n")?
+            }
+            std.sys.Stdio.write_out("sample workload=pbkdf2_sha256_10k batch=1 ns=${te1 - te0} checksum=${if dk.len() > 0 { dk[0].to_u64() + 1 } else { 0 }}\n")?
         }
 
         round = round + 1
