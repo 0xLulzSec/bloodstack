@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | 🔨 In progress — template rendering ✅ claimed with evidence for one measured workload only; hashing losses published; wider suite pending |
+| Status | 🔨 In progress — template ~6× claim retired; canonical template 0.4.0 cached render wins 0.09× (12,738 vs Jinja2 136,025 ns) and fresh wins 0.04×, both preliminary (single machine, exit criteria not yet cleared); SHA-256 (security 0.3.0) loses 4.08× at 64 KiB, wins 0.84× at 64 B preliminary (not a general win); wider suite pending |
 | Evidence | [BENCHMARKS.md](../BENCHMARKS.md), harnesses and raw output under [benchmarks/](../benchmarks/README.md) |
 | Rule | A metric is claimed only after it clears its exit criteria. Until then it is labeled a target, never presented as a result |
 
@@ -84,6 +84,30 @@ the single best run; correctness verified during the run — a fast
 wrong answer is a failed run; and the harness committed by whoever
 ran it, so anyone can challenge the setup and rerun it.
 
+Known limitations of the current suite (full audit in
+[BENCHMARKS.md](../BENCHMARKS.md)): comparison figures are the median
+of seven round **means**, not per-operation percentiles (no p95/p99
+on the comparison side; tail latency is own-workload only, n=300, so
+p99 is unstable); hash loops other than 64 KiB have no warm-up and
+the Python comparator runs 10× the iterations per round; Blood times
+with a wall clock, Python with a monotonic clock; fresh template
+mode is not identical work (Blood re-registers base+page, Jinja2
+recompiles only the page — conservative for Blood, still not "same
+work"); small-input hash wins partly measure Python `hashlib` call
+overhead, not core speed (at 64 KiB Blood loses 4.08× to SHA-NI);
+and shared/loaded-VM numbers measure contention, not code — a
+2026-12-31 shared-VM check at load ~10–16 on 4 vCPUs inflated even
+the comparator ~10× and published nothing. The canonical wins are
+single-machine (template 0.4.0 for the template rows, security
+0.3.0 for the hash rows) and have not cleared the second-machine
+exit criterion, so every canonical win below — cached and fresh
+template included — is **preliminary** and there is **no headline
+performance claim**. The template figures describe local 0.4.0,
+not the public 0.3.0 head (whose cached render was a 4.54× loss);
+local security 0.4.0 figures are not canonical until rerun with
+raw rounds and reproduced, so the hash rows still describe
+security 0.3.0.
+
 ## Exit criteria per metric
 
 A metric may be claimed publicly only when all of the following
@@ -103,82 +127,56 @@ so. Targets are ambitions with a plan, never presented as results.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Performance suite | 🔨 In progress | Template + hashing reproduced on a second machine 2026-12-31; template rendering clears its exit criteria for the measured workload below, hashing still loses at the measured sizes and says so |
-| Security properties | 🔨 In progress | Safe defaults shipped in the template and security packages; automated property tests expanding |
+| Performance suite | 🔨 In progress | Canonical rerun 2026-12-31: template 0.4.0 fixes the 0.3.0 cached-render regression (4.54× loss); dedicated rerun cached 12,738 ns vs Jinja2 136,025 (0.09×), fresh 39,066 vs 1,067,127 (0.04×), preliminary, stated workload only; ~6× claim retired; hash rows security 0.3.0; SHA-256 loses 4.08× at 64 KiB and wins 0.84× at 64 B, preliminary |
+| Security properties | 🔨 In progress | Safe defaults in the template and security pre-release packages; automated property tests expanding |
 | Developer experience | 🔨 In progress | Quickstart published; clean-machine timing pending |
-| Footprint | 🗓️ Planned | Single-binary deploys shipped; measured table pending |
+| Footprint | 🗓️ Planned | Single-binary deploy shape exists; measured table pending |
 
-## Results so far — 2026-12-31
+## Canonical results — 2026-12-31
 
-Full detail, harnesses, and raw output:
-[BENCHMARKS.md](../BENCHMARKS.md),
-[benchmarks/results-2026-12-31.md](../benchmarks/results-2026-12-31.md),
-[benchmarks/results-2026-12-31-machine2.md](../benchmarks/results-2026-12-31-machine2.md).
+One canonical figure per metric, from the dedicated-machine
+canonical rerun (AMD EPYC, 4 vCPUs, 8 GiB RAM; Blood 0.0.28
+release builds; template 0.4.0, security 0.3.0; Python 3.13.5,
+Jinja2 3.1.6; seven interleaved rounds, fresh comparator each
+round). Full detail, harnesses, and raw output:
+[BENCHMARKS.md](../BENCHMARKS.md) and
+[benchmarks/results-2026-12-31-template-fix.md](../benchmarks/results-2026-12-31-template-fix.md) (template) and [benchmarks/results-2026-12-31-canonical-rerun.md](../benchmarks/results-2026-12-31-canonical-rerun.md) (hash).
+Template workload: 466-byte base+page source, 50-user context,
+2,922-byte output, byte-identical both sides; cached =
+compile-once/render-many, fresh = parse+render every iteration.
 
-Template rendering — the exact measured workload, and the limit of
-the claim: identical base template (197 bytes) and page template
-(269 bytes; 466 bytes of source total), identical 50-user context,
-layout inheritance, a 50-item loop with `loop.index`, per-user
-conditionals, `upper`/`length` filters, and autoescaping;
-2,922-byte output, byte-identical on both sides. "Cached" is
-compile-once, render-many on both sides (Blood compiles on
-`Engine.add` registration; Jinja2 reuses its compiled template,
-autoescape on); "fresh" is parse/compile plus render every
-iteration. Blood 0.0.28 release builds against Jinja2 3.1.6
-(Python 3.12.3 on the first machine, 3.13.5 on the second), seven
-interleaved rounds per side, medians reported. First run on a
-shared Linux VM (AMD EPYC 9D25, 4 vCPUs), reproduced with the same
-verdict on a second, dedicated machine (AMD EPYC, 4 vCPUs, 7.8 GiB
-RAM, load average under 0.3):
-
-| Metric (median ns/op, second machine) | Blood | Jinja2 | Verdict |
+| Metric (median ns/op) | Blood | Comparator | Verdict |
 |---|---:|---:|---|
-| Template cached render | 73,918 | 140,012 | ✅ Win, 0.53× per round |
-| Template fresh parse+render | 78,127 | 1,105,138 | ✅ Win, 0.07× per round |
+| Template cached render | 12,738 | Jinja2 136,025 | Win, 0.09× (preliminary; about 10.7×, this workload only) |
+| Template fresh parse+render | 39,066 | Jinja2 1,067,127 | Win, 0.04× (preliminary; about 27×, this workload only) |
+| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× |
+| SHA-256, 64 B | 249 | hashlib 297 | Win, 0.84× (preliminary) |
+| SHA-256, 32 B | 126 | hashlib 277 | Win, 0.45× (preliminary) |
+| HMAC-SHA256, 32 B | 597 | hashlib 1,091 | Win, 0.55× (preliminary) |
+| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× |
+| scrypt, n=1024, r=8, p=1 | 1,051,239 | hashlib 1,381,596 | Win, 0.76× (preliminary) |
 
-Template rendering on that workload clears the performance exit
-criteria: harness and raw output committed, median of seven rounds,
-correctness checks pass, reproduced on a second machine with the
-same verdict. Scoped claim (second machine, versions and workload
-as above): the [template package](guides/template.md) measured
-about 1.9× faster cached (73,918 vs 140,012 ns/render median) and
-about 14× faster fresh (78,127 vs 1,105,138 ns/render median) than
-Jinja2 3.1.6 on that workload only — not a claim about other
-templates, context sizes, feature mixes, configurations, or
-machines. Historical scope: a canonical rerun against template
-0.3.0 on the second machine (seven interleaved rounds, fresh
-comparator each round) found cached rendering regressed to
-615,431 vs 135,536 ns/render median — a 4.54× loss — so the
-cached win claim is withdrawn for the current package and the
-1.9× figure must not be quoted for 0.3.0. Fresh parse+render
-still wins on that workload, about 1.7× (627,400 vs 1,049,736
-ns/render median), not the earlier 14×. Detail in BENCHMARKS.md.
-The first
-run had lost the cached case (2.04× slower) before the engine
-learned to compile each template once on registration; that loss,
-and the fix, are recorded in BENCHMARKS.md.
+**Retired/withdrawn template claims:** the ~6× figure from the
+provisional tuning round is retired (carried-over comparator
+median), and the earlier 1.9× cached / 14× fresh figures describe
+the package version measured then. Template 0.3.0's 4.54×
+cached-render loss was a deep-clone regression, fixed in 0.4.0
+(1,308 → 50 allocations per cached render). Do not quote the
+retired figures for the current package.
 
-Hashing: pure-Blood SHA-256 / PBKDF2-HMAC-SHA256 against Python
-`hashlib` (OpenSSL), outputs identical including test vectors:
+**Hashing, exactly:** SHA-256 loses 4.08× at 64 KiB and wins
+0.84× at 64 B, preliminary. The 64 B figure is a measured-scope
+small-input result on that machine/versions, partly Python call
+overhead on the comparator side, not a general
+"hashing is faster" claim. Large-input SHA-256 and PBKDF2 lose
+structurally: OpenSSL uses SHA-NI hardware instructions; the
+[security package](guides/security.md) implementation is
+portable scalar code with no FFI, until a pinned, documented
+standard-library or FFI crypto bridge ships.
 
-| Metric (median ns/op, second machine) | Blood | hashlib | Verdict |
-|---|---:|---:|---|
-| SHA-256, 64 KiB | 196,183 | 33,065 | ❌ Loss, 6.03× per round |
-| SHA-256, 64 B | 481 | 305 | ❌ Loss, 1.55× per round |
-| PBKDF2-HMAC-SHA256, 10k iterations | 5,500,552 | 1,227,348 | ❌ Loss, 4.48× per round |
-
-The PBKDF2 loss was chased before publishing: HMAC pad states are
-now absorbed once, halving its time (8.84× → 4.48×), with tests
-19/19 green and outputs unchanged; a later tuning round on the same
-second machine narrowed it further to about 1.96× (SHA-256 64 KiB
-to about 4.06×) — still losses, recorded with their scope in
-BENCHMARKS.md. The remaining gap is structural:
-OpenSSL uses SHA-NI hardware instructions; the
-[security package](guides/security.md) implementation is portable
-scalar code with no FFI. The honest options are a standard-library
-or FFI crypto bridge (pinned and documented, per the security
-standard) or accepting the portability trade-off — and until one
-ships, this table keeps showing the loss.
+Earlier first-run, second-machine, and tuning-round numbers are
+historical/provisional records in BENCHMARKS.md, labeled as such;
+they are not current results.
 
 ## How to rerun
 

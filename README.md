@@ -21,9 +21,9 @@
 
 ## What Bloodstack is
 
-[Blood](https://github.com/anomalyco/blood) is Anomaly's systems language: native code and WebAssembly from one codebase, with a remarkably complete first-party foundation — HTTP, SQL, native UI, image and audio basics, PDF, gRPC, and more across 95 first-party packages.
+[Blood](https://github.com/anomalyco/blood) is Anomaly's systems language: native code and WebAssembly from one codebase, with a remarkably complete first-party foundation — HTTP, SQL, native UI, image and audio basics, PDF, gRPC, and more across 95 first-party packages (count as scoped in December 2026; upstream moves fast).
 
-Bloodstack builds the layer above that foundation: the frameworks, integrations, media and AI tooling, and developer tools that real products need — written in pure Blood wherever possible, shipped as focused, independently released packages, and held to one public standard of quality and honesty.
+Bloodstack builds the layer above that foundation: the frameworks, integrations, media and AI tooling, and developer tools that real products need — written in pure Blood wherever possible, developed as focused, independently versioned packages, and held to one public standard of quality and honesty.
 
 This repository is the umbrella: vision, mission, roadmap, standards, and contribution guide for the whole ecosystem.
 
@@ -49,18 +49,22 @@ available** — fastest under real workloads, safest by default, smallest
 to ship, and the best to build with. One language, one binary, every
 layer, with nothing left to stitch together. That sentence is the
 target, not a measured result, and no stack-wide "fastest" claim is
-made. Current measured evidence is narrower, and mixed: on one
-stated template workload (466-byte base+page source, 50-user
-context, 2,922-byte output; compile-once cached render; median of
-seven interleaved rounds; Blood 0.0.28 vs Jinja2 3.1.6 on Python
-3.13.5, second machine) the earlier template package measured about
-1.9× faster cached and about 14× faster fresh — but a canonical
-rerun against template 0.3.0 found cached rendering regressed to a
-4.54× loss on that workload, so the cached win claim is withdrawn
-for the current package (fresh parse+render still wins, about
-1.7×). Pure-Blood SHA-256/PBKDF2 still loses to OpenSSL's SHA-NI
-path at the measured large-input sizes, gap narrowed but
-published. Detail and limits: [BENCHMARKS.md](BENCHMARKS.md).
+made. Current measured evidence is narrower, and mixed. The template
+~6× claim is retired: it came from a provisional tuning round
+whose comparator median was carried over, not rerun. Template
+0.3.0 then regressed to a 4.54× cached-render loss on the stated
+workload (466-byte base+page source, 50-user context, 2,922-byte
+output) by deep-cloning the context and loop items every render;
+template 0.4.0 fixes that, and the dedicated-machine canonical
+rerun (Blood 0.0.28 vs Jinja2 3.1.6 on Python 3.13.5, median of
+seven interleaved rounds) measures cached rendering at 12,738 ns
+vs Jinja2's 136,025 ns (0.09×) and fresh parse+render at 39,066
+vs 1,067,127 (0.04×), preliminary and scoped to that workload.
+Do not quote ~6×, 1.9× cached, or 14× fresh. SHA-256 loses
+4.08× at 64 KiB and wins 0.84× at 64 B, preliminary — that
+small-input figure is not a general hashing win, and large-input
+SHA-256/PBKDF2 still lose to OpenSSL's SHA-NI path. Detail and
+limits: [BENCHMARKS.md](BENCHMARKS.md).
 
 That target is pursued in the open, under rules that keep it honest:
 
@@ -89,63 +93,87 @@ Blood is early pre-alpha: it changes a lot and offers no backward compatibility 
 |---|---|
 | ✅ **Shipped** | Public repo **and** green public CI on the tagged commit **and** git tag **and** published release **and** `SHA256SUMS` checksums manifest — all publicly checkable |
 | 📦 **Published (pre-release)** | Public repository exists; the shipped gate is not yet fully met |
-| 🔨 **In progress** | Local only, or public with a red CI result to chase |
+| 🔨 **In progress** | Shipped gate not yet met — local only, or public pre-release with unfinished gate work (including a red result to chase); a public package is also 📦 Published |
 | 🗓️ **Planned** | On the roadmap with a phase and exit criteria; not started |
 | ⚠️ **Experimental** | Works, but API or behavior may change without notice |
 
-**As of 2026-12-31, no package meets the full shipped gate, so none is labeled Shipped.** Thirty-three packages are Published (pre-release) — the wave 3 set of eighteen landed in public repositories on 2026-12-31 — and the rest are In progress. No package repository carries a public CI workflow, tag, release, or checksums manifest yet. A pinned-toolchain `ci.yml` (`blood check` + `blood test`, tag-only release-gate job) is prepared for each of the first fifteen (wave 3 workflows still to prepare); landing workflow files through the automation connector was refused with 403 on 2026-12-31, so workflow landing, tag creation, and release publishing are owner actions with the exact pending tag list in [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md), the canonical gate definition. A private CI run on 2026-12-31 (Blood 0.0.28, `blood check` + `blood test`, 32 local packages: 23 pass, 8 fail, 1 skipped) is recorded there in full, failures included — it is engineering evidence, not public CI evidence, and satisfies no gate item by itself.
+Published describes publication state and In progress describes gate state; a public package with a red result or unfinished gate work is both. **As of 2026-12-31, no package meets the full shipped gate, so none is labeled Shipped.** Thirty-three packages are Published (pre-release) — the wave 3 set of eighteen landed in public repositories on 2026-12-31 — and the rest are In progress. No package repository carries a public CI workflow, tag, release, or checksums manifest yet. A pinned-toolchain `ci.yml` (`blood check` + `blood test`, tag-only release-gate job) is prepared for each of the first fifteen, and pinned wave-3 + umbrella prep files (installer checksum, action SHA) exist locally in [docs/ci-prep/](docs/ci-prep/README.md), not yet landed; landing workflow files through the automation connector was refused with 403 on 2026-12-31, so workflow landing, tag creation, and release publishing are owner actions with the exact pending tag list in [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md), the canonical gate definition. A private CI run on 2026-12-31 (Blood 0.0.28, `blood check` + `blood test`, 32 local packages: 23 pass, 8 fail, 1 skipped) is recorded there in full, failures included — it is engineering evidence, not public CI evidence, and satisfies no gate item by itself.
 
 No label, no claim. If a package says it is fast, the benchmark and its methodology are in the repository. If it depends on FFI or an external service, that is stated up front with the pinned version.
 
 ## Ecosystem map
 
-Public packages (head = verified `main` commit on 2026-12-31; CI column = the private 2026-12-31 run above — its counts are that dated run's counts, not current suite sizes; current listed counts for the seven core packages are in the subset table below):
+Public packages (head = verified `main` commit on 2026-12-31; CI column = pass/fail in the dated private 2026-12-31 run above, not a current suite size — suite sizes change as packages grow, so this table deliberately pins no test counts; run `blood test --list` in a package for its current suite, and see [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md) for that dated run's recorded counts):
 
 | Package | Status | Version | Head | Private CI | What it covers |
 |---|---|---|---|---|---|
 | [`blood-security`](https://github.com/0xLulzSec/blood-security) | 📦 Published (pre-release) | 0.3.0 | `774e05d` | not in run | **Argon2id password hashing by default** (RFC 9106 vectors; scrypt/PBKDF2 legacy verify), SHA-256/HMAC, CSRF, signed sessions, rate limiting, security headers, validation/encoding, KDF verification budgets |
-| [`bloodstack-ai`](https://github.com/0xLulzSec/bloodstack-ai) | 📦 Published (pre-release) | 0.1.0 | `f35ef6e` | PASS, 27 | Tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, eval harness |
-| [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth) | 📦 Published (pre-release) | 0.3.0 | `1b768ed` | PASS, 40 | Signed session cookies, CSRF, Origin/Fetch-Metadata checks, OAuth2 + PKCE, OIDC, ID-token verification, passkeys, SAML messages |
-| [`bloodstack-authz`](https://github.com/0xLulzSec/bloodstack-authz) | 📦 Published (pre-release) | 0.1.0 | `c894743` | PASS, 21 | Authorization policy engine: RBAC + ABAC, deny-overrides, obligations, explain traces |
-| [`bloodstack-crdt`](https://github.com/0xLulzSec/bloodstack-crdt) | 📦 Published (pre-release) | 0.1.0 | `71e02e3` | PASS, 27 | Conflict-free replicated data types: counters, LWW register, OR-set, RGA text |
+| [`bloodstack-ai`](https://github.com/0xLulzSec/bloodstack-ai) | 📦 Published (pre-release) | 0.1.0 | `f35ef6e` | PASS | Tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, eval harness |
+| [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth) | 📦 Published (pre-release) | 0.3.0 | `1b768ed` | PASS | Signed session cookies, CSRF, Origin/Fetch-Metadata checks, OAuth2 + PKCE, OIDC, ID-token verification, passkeys, SAML messages |
+| [`bloodstack-authz`](https://github.com/0xLulzSec/bloodstack-authz) | 📦 Published (pre-release) | 0.1.0 | `c894743` | PASS | Authorization policy engine: RBAC + ABAC, deny-overrides, obligations, explain traces |
+| [`bloodstack-crdt`](https://github.com/0xLulzSec/bloodstack-crdt) | 📦 Published (pre-release) | 0.1.0 | `71e02e3` | PASS | Conflict-free replicated data types: counters, LWW register, OR-set, RGA text |
 | [`bloodstack-dbtools`](https://github.com/0xLulzSec/bloodstack-dbtools) | 📦 Published (pre-release) | 0.1.0 | `d1ae202` | **FAIL** | Database snapshot, branch, and backup tooling: manifests, checksum-verified backup/restore, migration ledger, schema-dump diff |
-| [`bloodstack-deploy`](https://github.com/0xLulzSec/bloodstack-deploy) | 📦 Published (pre-release) | 0.1.0 | `0e18975` | PASS, 35 | Preview deploy tooling: preview environment naming, container image-config generation, healthchecks, rollback plans, manifest validation |
-| [`bloodstack-edge`](https://github.com/0xLulzSec/bloodstack-edge) | 📦 Published (pre-release) | 0.1.0 | `be1ba65` | PASS, 11 | Edge isolates: per-request contexts, capability grants, resource budgets |
-| [`bloodstack-genui`](https://github.com/0xLulzSec/bloodstack-genui) | 📦 Published (pre-release) | 0.1.0 | `dd78a14` | PASS, 24 | Declarative generative-UI spec, allowlist validation, safe HTML rendering |
+| [`bloodstack-deploy`](https://github.com/0xLulzSec/bloodstack-deploy) | 📦 Published (pre-release) | 0.1.0 | `0e18975` | PASS | Preview deploy tooling: preview environment naming, container image-config generation, healthchecks, rollback plans, manifest validation |
+| [`bloodstack-edge`](https://github.com/0xLulzSec/bloodstack-edge) | 📦 Published (pre-release) | 0.1.0 | `be1ba65` | PASS | Edge isolates: per-request contexts, capability grants, resource budgets |
+| [`bloodstack-genui`](https://github.com/0xLulzSec/bloodstack-genui) | 📦 Published (pre-release) | 0.1.0 | `dd78a14` | PASS | Declarative generative-UI spec, allowlist validation, safe HTML rendering |
 | [`bloodstack-graphql`](https://github.com/0xLulzSec/bloodstack-graphql) | 📦 Published (pre-release) | 0.1.0 | `ae16272` | **FAIL** | GraphQL parser, SDL schema, validation, execution, introspection, depth/complexity limits |
-| [`bloodstack-grpc`](https://github.com/0xLulzSec/bloodstack-grpc) | 📦 Published (pre-release) | 0.1.0 | `9641628` | PASS, 39 | Protocol Buffers wire format, `.proto` parsing, gRPC framing/status/metadata |
-| [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n) | 📦 Published (pre-release) | 0.2.0 | `f9129f5` | PASS, 33 | JSON + gettext catalogs, fallback chain, plural rules, interpolation, number/date/time/currency formatting |
-| [`bloodstack-image`](https://github.com/0xLulzSec/bloodstack-image) | 📦 Published (pre-release) | 0.1.0 | `5172c3d` | PASS, 24 | Image processing on one RGBA core: PNG/BMP/PPM, resize, blur, grayscale |
+| [`bloodstack-grpc`](https://github.com/0xLulzSec/bloodstack-grpc) | 📦 Published (pre-release) | 0.1.0 | `9641628` | PASS | Protocol Buffers wire format, `.proto` parsing, gRPC framing/status/metadata |
+| [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n) | 📦 Published (pre-release) | 0.2.0 | `f9129f5` | PASS | JSON + gettext catalogs, fallback chain, plural rules, interpolation, number/date/time/currency formatting |
+| [`bloodstack-image`](https://github.com/0xLulzSec/bloodstack-image) | 📦 Published (pre-release) | 0.1.0 | `5172c3d` | PASS | Image processing on one RGBA core: PNG/BMP/PPM, resize, blur, grayscale |
 | [`bloodstack-lint`](https://github.com/0xLulzSec/bloodstack-lint) | 📦 Published (pre-release) | 0.1.0 | `77fe344` | **FAIL** | Linter and formatter for Blood source |
 | [`bloodstack-mail`](https://github.com/0xLulzSec/bloodstack-mail) | 📦 Published (pre-release) | 0.2.0 | `cc62a7f` | **FAIL** | SMTP send + IMAP read, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN/LOGIN |
 | [`bloodstack-orm`](https://github.com/0xLulzSec/bloodstack-orm) | 📦 Published (pre-release) | 0.2.0 | `68b55f7` | **FAIL** (test) | SQLite query builder + model layer, schema builder, migrations, relations, transactions; bound parameters only |
-| [`bloodstack-otel`](https://github.com/0xLulzSec/bloodstack-otel) | 📦 Published (pre-release) | 0.1.0 | `c0f3f5c` | PASS, 24 | Traces/spans, metrics, structured logs, export payload builders, context propagation |
-| [`bloodstack-payments`](https://github.com/0xLulzSec/bloodstack-payments) | 📦 Published (pre-release) | 0.1.0 | `0695fc1` | PASS, 24 | Provider-agnostic payment core: money, checkout lifecycle, webhook verification, idempotency, refund ledger |
-| [`bloodstack-pdf`](https://github.com/0xLulzSec/bloodstack-pdf) | 📦 Published (pre-release) | 0.1.0 | `a91c4d6` | PASS, 18 | PDF writer and basic parser, core fonts, JPEG embed |
-| [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue) | 📦 Published (pre-release) | 0.3.0 | `ac8ad66` | PASS, 30 | Persistent WAL job queue: lease/ack, backoff retry, dead-lettering, delayed jobs, worker loop, Kafka/AMQP wire codecs |
-| [`bloodstack-realtime`](https://github.com/0xLulzSec/bloodstack-realtime) | 📦 Published (pre-release) | 0.1.0 | `a2b18a2` | PASS, 36 | Rooms, presence, pub/sub core, heartbeat, bounded outboxes, backpressure, frame codec; transport-agnostic |
-| [`bloodstack-release`](https://github.com/0xLulzSec/bloodstack-release) | 📦 Published (pre-release) | 0.1.0 | `4eeec86` | PASS, 24 | Checksum manifests, software bills of materials, provenance attestations, semver/changelog tooling |
+| [`bloodstack-otel`](https://github.com/0xLulzSec/bloodstack-otel) | 📦 Published (pre-release) | 0.1.0 | `c0f3f5c` | PASS | Traces/spans, metrics, structured logs, export payload builders, context propagation |
+| [`bloodstack-payments`](https://github.com/0xLulzSec/bloodstack-payments) | 📦 Published (pre-release) | 0.1.0 | `0695fc1` | PASS | Provider-agnostic payment core: money, checkout lifecycle, webhook verification, idempotency, refund ledger |
+| [`bloodstack-pdf`](https://github.com/0xLulzSec/bloodstack-pdf) | 📦 Published (pre-release) | 0.1.0 | `a91c4d6` | PASS | PDF writer and basic parser, core fonts, JPEG embed |
+| [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue) | 📦 Published (pre-release) | 0.3.0 | `ac8ad66` | PASS | Persistent WAL job queue: lease/ack, backoff retry, dead-lettering, delayed jobs, worker loop, Kafka/AMQP wire codecs (public 0.3.0; blocking TCP clients are local 0.4.0, not yet public) |
+| [`bloodstack-realtime`](https://github.com/0xLulzSec/bloodstack-realtime) | 📦 Published (pre-release) | 0.1.0 | `a2b18a2` | PASS | Rooms, presence, pub/sub core, heartbeat, bounded outboxes, backpressure, frame codec; transport-agnostic |
+| [`bloodstack-release`](https://github.com/0xLulzSec/bloodstack-release) | 📦 Published (pre-release) | 0.1.0 | `4eeec86` | PASS | Checksum manifests, software bills of materials, provenance attestations, semver/changelog tooling |
 | [`bloodstack-rpc`](https://github.com/0xLulzSec/bloodstack-rpc) | 📦 Published (pre-release) | 0.1.0 | `8248221` | **FAIL** | Typed server functions: procedure registry, input/output schemas, runtime validation, auth requirements, generated client stubs |
 | [`bloodstack-search`](https://github.com/0xLulzSec/bloodstack-search) | 📦 Published (pre-release) | 0.1.0 | `af0cdfc` | **FAIL** | Full-text search: inverted index, BM25 ranking, prefix/fuzzy, facets |
 | [`bloodstack-ssh`](https://github.com/0xLulzSec/bloodstack-ssh) | 📦 Published (pre-release) | 0.1.0 | `61fa350` | **FAIL** | SSH protocol building blocks: wire codecs, KEX negotiation, known_hosts verdicts, fingerprints |
-| [`bloodstack-sso`](https://github.com/0xLulzSec/bloodstack-sso) | 📦 Published (pre-release) | 0.1.0 | `48cfd7e` | PASS, 21 | SCIM 2.0 provisioning + SAML 2.0 Web Browser SSO messages, fail-closed verification |
-| [`bloodstack-storage`](https://github.com/0xLulzSec/bloodstack-storage) | 📦 Published (pre-release) | 0.1.0 | `7b6a725` | PASS, 19 | Object storage: SigV4 signing, presigned URLs, traversal-safe local driver |
-| [`bloodstack-sync`](https://github.com/0xLulzSec/bloodstack-sync) | 📦 Published (pre-release) | 0.1.0 | `3d9cfb3` | PASS, 25 | Local-first sync engine: op-log, vector/Lamport clocks, LWW + tombstones, offline outbox |
-| [`bloodstack-template`](https://github.com/0xLulzSec/bloodstack-template) | 📦 Published (pre-release) | 0.3.0 | `cdf8682` | PASS, 46 | Templates with autoescape, filters, loops, inheritance, includes |
-| [`bloodstack-test`](https://github.com/0xLulzSec/bloodstack-test) | 📦 Published (pre-release) | 0.1.0 | `b87208b` | PASS, 33 | Testing framework: assertions, mocks/spies, snapshots, property tests with shrinking |
-| [`bloodstack-wasm`](https://github.com/0xLulzSec/bloodstack-wasm) | 📦 Published (pre-release) | 0.1.0 | `ed1c78f` | PASS, 20 | Capability-based sandbox policy for WebAssembly guests, deny-wins, audit |
-| [`bloodstack-workflow`](https://github.com/0xLulzSec/bloodstack-workflow) | 📦 Published (pre-release) | 0.1.0 | `2447883` | PASS, 22 | Durable workflow engine: ordered steps, append-only event log with replay, backoff retries, saga compensation, timers, signals |
+| [`bloodstack-sso`](https://github.com/0xLulzSec/bloodstack-sso) | 📦 Published (pre-release) | 0.1.0 | `48cfd7e` | PASS | SCIM 2.0 provisioning + SAML 2.0 Web Browser SSO messages, fail-closed verification |
+| [`bloodstack-storage`](https://github.com/0xLulzSec/bloodstack-storage) | 📦 Published (pre-release) | 0.1.0 | `7b6a725` | PASS | Object storage: SigV4 signing, presigned URLs, traversal-safe local driver |
+| [`bloodstack-sync`](https://github.com/0xLulzSec/bloodstack-sync) | 📦 Published (pre-release) | 0.1.0 | `3d9cfb3` | PASS | Local-first sync engine: op-log, vector/Lamport clocks, LWW + tombstones, offline outbox |
+| [`bloodstack-template`](https://github.com/0xLulzSec/bloodstack-template) | 📦 Published (pre-release) | 0.3.0 | `cdf8682` | PASS | Templates with autoescape, filters, loops, inheritance, includes |
+| [`bloodstack-test`](https://github.com/0xLulzSec/bloodstack-test) | 📦 Published (pre-release) | 0.1.0 | `b87208b` | PASS | Testing framework: assertions, mocks/spies, snapshots, property tests with shrinking |
+| [`bloodstack-wasm`](https://github.com/0xLulzSec/bloodstack-wasm) | 📦 Published (pre-release) | 0.1.0 | `ed1c78f` | PASS | Capability-based sandbox policy for WebAssembly guests, deny-wins, audit |
+| [`bloodstack-workflow`](https://github.com/0xLulzSec/bloodstack-workflow) | 📦 Published (pre-release) | 0.1.0 | `2447883` | PASS | Durable workflow engine: ordered steps, append-only event log with replay, backoff retries, saga compensation, timers, signals |
 | [`create-bloodstack`](https://github.com/0xLulzSec/create-bloodstack) | 📦 Published (pre-release) | 0.1.0 | `c2299b9` | not in run | Project scaffolding CLI: minimal/api/full templates, traversal guard, dry-run |
 
-Generic layers (gate evidence not recorded in this table, so no Shipped label):
+**Codec ≠ client.** A wire codec only encodes/decodes bytes; a
+client also opens transport and runs the session. By that test:
+`bloodstack-grpc` is protobuf/gRPC framing codecs, not a network
+client/server; `bloodstack-ssh` is wire/KEX codecs and opens no
+sockets; `bloodstack-realtime` is a transport-agnostic core plus
+WebSocket frame codec (caller owns sockets); `bloodstack-storage`
+builds signed requests (caller owns HTTP transport/retries);
+`bloodstack-otel` builds export payloads (no network client);
+`bloodstack-ai` is a tool-protocol client core with caller-supplied
+transport; `bloodstack-graphql` parses/validates/executes with no
+network I/O; `bloodstack-payments` is a no-network core (no real
+charges). Real network clients today: `bloodstack-mail`
+(SMTP/IMAP) and, locally ahead of the public 0.3.0,
+`bloodstack-queue` 0.4.0 (blocking AMQP/Kafka TCP clients on its
+codecs). Local versions ahead of public heads (auth/security/queue/template
+0.4.0 local vs 0.3.0 public; authz/rpc 0.2.0 local vs 0.1.0
+public, checked against the local manifests on 2026-12-31) are
+labeled local wherever cited, and no tag exists for either the
+public or the local version yet.
+
+Generic layers (not counted in the thirty-three above; repository
+identity and gate evidence for these layers are not recorded in
+this table, so this table claims neither Published nor Shipped
+for them — see the inventory in
+[docs/SHIPPED-GATE-PREP.md](docs/SHIPPED-GATE-PREP.md)):
 
 | Layer | Status | What it covers |
 |---|---|---|
-| Full-stack framework | 📦 Published (pre-release) | File routing + codegen, SSR/SSG, typed API routes with OpenAPI, SQLite/Postgres, auth + CSRF + rate limiting, persistent queues, channels/LiveView/cluster, HTTP/2 with in-binary TLS 1.3, JS/TS client |
-| Static site generation | 📦 Published (pre-release) | Content-focused SSG with components and islands |
-| Audio | 📦 Published (pre-release) | Music composition and orchestration on Blood's synth/DSP basics |
-| Crypto tooling | 📦 Published (pre-release) | Applied crypto utilities; see Security below for audit status |
-| API tooling | 📦 Published (pre-release) | Live REST API pattern: Swagger docs, OpenAPI 3.1, Docker/PaaS deploy |
+| Full-stack framework | 🔨 In progress (identity/gate evidence not recorded here) | File routing + codegen, SSR/SSG, typed API routes with OpenAPI, SQLite/Postgres, auth + CSRF + rate limiting, persistent queues, channels/LiveView/cluster, HTTP/2 with in-binary TLS 1.3, JS/TS client |
+| Static site generation | 🔨 In progress (identity/gate evidence not recorded here) | Content-focused SSG with components and islands |
+| Audio | 🔨 In progress (identity/gate evidence not recorded here) | Music composition and orchestration on Blood's synth/DSP basics |
+| Crypto tooling | 🔨 In progress (identity/gate evidence not recorded here) | Applied crypto utilities; see Security below for audit status |
+| API tooling | 🔨 In progress (identity/gate evidence not recorded here) | Live REST API pattern: Swagger docs, OpenAPI 3.1, Docker/PaaS deploy |
 
 Local only, not yet public — ⚠️ Experimental where the private run passed, 🔨 In progress where it failed or has not run (see [STATE.md](STATE.md) for the per-package label table):
 
@@ -153,39 +181,32 @@ Local only, not yet public — ⚠️ Experimental where the private run passed,
 |---|---|---|---|
 | `bloodstack-reference-app` | 0.1.0 | not in run | Reference end-to-end application composed from the packages above |
 
+Internal support directories, not packages and not counted above:
+`bloodstack-ci` (private CI runner), `bloodstack-submissions`
+(registry submission preparation, not submitted), and
+`bloodstack-tuning` (benchmark loop state).
+
 Still planned: media codecs beyond image (MP3/Opus/AAC, MIDI, MP4/WebM), speech recognition, text-to-speech, inference engine, office documents, browser automation, debugger, registry publishing. Detail, ordering, and exit criteria: [ROADMAP.md](ROADMAP.md).
 
-### Core-package test counts (subset, not an ecosystem total)
+### Test suites (no pinned counts here)
 
-Counted 2026-12-31 by running `blood test --list` in each package
-(the `listed=` figure) and cross-checked against `grep -c '^test '`
-over the package's `.blood` files; the two agreed for every row.
-This is a seven-package subset. It is not summed into an ecosystem
-total anywhere: other packages have their own suites, counted in
-their own repositories, and adding subset and dated-run figures
-together would double-count.
-
-| Package | Version (local) | Tests listed |
-|---|---|---:|
-| `bloodstack-auth` | 0.4.0 | 73 |
-| `blood-security` | 0.4.0 | 34 |
-| `bloodstack-template` | 0.3.0 | 71 |
-| `bloodstack-queue` | 0.4.0 | 61 |
-| `bloodstack-mail` | 0.2.0 | 60 |
-| `bloodstack-orm` | 0.2.0 | 60 |
-| `bloodstack-i18n` | 0.2.0 | 64 |
-| **Subset subtotal (these seven only)** | | **423** |
-
-Each suite includes a deterministic parser fuzz harness
-(`fuzz_tests.blood`: fixed seed corpus, fixed-seed LCG, bounded
-iterations, crashes fail) and resource-budget tests: KDF parameter
-caps in `blood-security`, frame/message caps in `bloodstack-queue`
-and `bloodstack-mail`, source/output caps in
+Every package carries its own `blood test` suite in its repository.
+This umbrella deliberately does **not** pin per-package or total
+test counts: suites grow between snapshots, and a pinned count goes
+stale silently. For a current count, run `blood test --list` in the
+package itself; for a dated result, see the private 2026-12-31 run
+recorded in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md), whose counts
+describe that run only and must not be quoted as current suite
+sizes. The core packages' suites include deterministic parser fuzz
+harnesses (`fuzz_tests.blood`: fixed seed corpus, fixed-seed LCG,
+bounded iterations, crashes fail), resource-budget tests (KDF
+parameter caps in `blood-security`, frame/message caps in
+`bloodstack-queue` and `bloodstack-mail`, source/output caps in
 `bloodstack-template`, catalog/expression caps in
-`bloodstack-i18n`, and limit/offset/identifier caps in
-`bloodstack-orm`. `bloodstack-auth` additionally carries
-fail-closed negative tests for WebAuthn (tampered assertion, wrong
-origin/RP hash, expired ceremony, replay counter), OIDC (bad
+`bloodstack-i18n`, limit/offset/identifier caps in
+`bloodstack-orm`), and, in `bloodstack-auth`, fail-closed negative
+tests for WebAuthn (tampered assertion, wrong origin/RP hash,
+expired ceremony, replay counter), OIDC (bad
 issuer/audience/expiry/nonce), and SAML (unsigned, wrong audience,
 expired).
 
@@ -194,7 +215,7 @@ expired).
 - **Tests are required, not aspirational.** Every package carries a `blood test` suite in-repo, and the shipped gate requires green public CI on the tagged commit — a private run, however green, does not count. Current results, failures included: [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md).
 - **Versions mean something.** Semantic versioning, a changelog per release, and the exact Blood toolchain version each release was built and tested against — critical while Blood is pre-alpha.
 - **Benchmarks are reproducible.** Performance claims publish methodology, hardware, and the metrics we lose, not only the wins.
-- **Listings are public.** Packages are submitted to [awesome-blood](https://github.com/hashgraph-online/awesome-blood) and scanned by the HOL Blood Registry, so status is visible outside our own repositories.
+- **Listings are not claimed before they exist.** No Bloodstack package or this umbrella has been submitted to [awesome-blood](https://github.com/hashgraph-online/awesome-blood) / the HOL Blood Registry, bloodbank, or blood.supply yet, and none is listed or scanned there on our behalf. Submission drafts and the registry rules are prepared in [docs/REGISTRY.md](docs/REGISTRY.md); submission waits on release tags and an explicit maintainer go-ahead, in that order.
 - **No silent substitution.** Pure Blood first. Every FFI bridge or external service is named, pinned to an exact version, and designed to be replaceable.
 
 ## Security
@@ -205,7 +226,7 @@ Safety is a design constraint, not a footnote:
 - **No silent FFI.** Native bridges are documented, version-pinned, and isolated behind a Blood API, so a bridge can be audited or swapped without rewriting callers.
 - **Audit honesty.** Blood's own cryptography and TLS are **unaudited upstream**, and Bloodstack says so wherever they are used. Standard algorithms only; no home-grown cryptography presented as safe.
 - **Release integrity.** The shipped gate requires a `SHA256SUMS` checksums manifest attached to the release and committed in the repository; no package has one yet, which is one reason none is labeled Shipped. Signed releases are on the roadmap as the registry phase lands.
-- **Responsible disclosure.** Found a vulnerability? Do not open a public issue. Report it privately under the [security policy](SECURITY.md), which states supported versions, the disclosure window, and the security standard every package meets. Reporters are credited and fixes publish with advisories and changelogs.
+- **Responsible disclosure.** Found a vulnerability? Do not open a public issue. Report it privately under the [security policy](SECURITY.md), which states supported versions, the disclosure window, and the security standard every package is held to (gate-verified per package before any ✅ Shipped label). Reporters are credited, and fixes are intended to publish with advisories and changelogs once releases exist.
 - **Safe defaults.** Autoescaping in templates, CSRF protection and rate limiting in the framework layer, secrets kept out of repositories and logs.
 
 ## Quickstart
@@ -219,7 +240,7 @@ blood test
 blood run
 ```
 
-Then pick a layer from the ecosystem map and follow its package documentation. Pin your Blood toolchain version — pre-alpha means the ground moves, and every Bloodstack release tells you exactly which version it stands on.
+Then pick a layer from the ecosystem map and follow its package documentation. No Bloodstack package has a release tag yet, so there is no pinned `blood pkg add github:…@vX.Y.Z` install to copy today — any such command in a package README names a tag that does not exist yet and will only work once that tag is created at the shipped gate. Until then, vendor the package or use it as a path dependency, as the [getting-started guide](docs/getting-started.md) shows. Pin your Blood toolchain version — pre-alpha means the ground moves, and every Bloodstack release will state exactly which version it stands on.
 
 > **Pre-alpha warning:** Blood will change a lot before 1.0, with no backward-compatibility guarantee, and its cryptography and TLS are unaudited. Bloodstack inherits those caveats. Evaluate accordingly, pin versions, and read each package's stated limitations.
 
