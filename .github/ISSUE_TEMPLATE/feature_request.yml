@@ -1,0 +1,75 @@
+name: Feature request
+description: Propose a package, capability, document, or standard change
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bloodstack grows by phased roadmap with exit criteria — see
+        [ROADMAP.md](https://github.com/0xLulzSec/bloodstack/blob/main/ROADMAP.md). A proposal that names its phase,
+        its pure-Blood versus FFI split, and how success is proven is far
+        easier to accept than a wish. Planned means scoped and not
+        started; nothing here is promised until it ships.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of proposal
+      options:
+        - New package
+        - Capability in an existing package
+        - Documentation
+        - Standard or governance change
+        - Benchmark or evidence
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What real product or workflow is blocked today, and for whom? Concrete examples beat general claims.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should exist, its API or document surface, and what is explicitly out of scope.
+    validations:
+      required: true
+  - type: dropdown
+    id: implementation
+    attributes:
+      label: Implementation split
+      description: Pure Blood is the default. FFI or an external service must be named, pinned, and replaceable.
+      options:
+        - Pure Blood
+        - Pure Blood with a pinned FFI bridge
+        - External service integration
+        - Not applicable (documentation or standard)
+        - Unknown yet
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches, including doing nothing, and why this proposal wins or loses against each.
+    validations:
+      required: false
+  - type: textarea
+    id: proof
+    attributes:
+      label: How success is proven
+      description: Tests, benchmark methodology, or exit criteria that would show this works — including metrics it might lose.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked ROADMAP.md and existing issues for overlap.
+          required: true
+        - label: I understand a proposal is not a commitment; status stays "planned" until it ships.
+          required: true

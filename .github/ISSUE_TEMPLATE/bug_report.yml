@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a defect in a Bloodstack package, document, or standard
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check first: security vulnerabilities
+        do **not** belong in a public issue — see
+        [SECURITY.md](https://github.com/0xLulzSec/bloodstack/blob/main/SECURITY.md) for private reporting.
+  - type: input
+    id: package
+    attributes:
+      label: Package and version
+      description: Exact package name and released version, or "umbrella" for this repository's documents and standards.
+      placeholder: "example-package 0.2.1"
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: Blood toolchain version
+      description: Output of `blood --version`. Blood is pre-alpha, so the exact version matters.
+      placeholder: "blood 0.0.x"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: A clear description of the defect and the behavior you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Smallest code, configuration, and steps that trigger the defect. Redact secrets and private data.
+      placeholder: |
+        1. ...
+        2. ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Error output, logs, or test results. Paste text rather than screenshots where possible.
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, architecture, and deployment shape (native binary, WASM, container) where relevant.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not already reported.
+          required: true
+        - label: This is not a security vulnerability (those are reported privately per SECURITY.md).
+          required: true
+        - label: I redacted credentials, tokens, and private data from this report.
+          required: true

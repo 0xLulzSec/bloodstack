@@ -115,7 +115,7 @@ Safety is a design constraint, not a footnote:
 - **No silent FFI.** Native bridges are documented, version-pinned, and isolated behind a Blood API, so a bridge can be audited or swapped without rewriting callers.
 - **Audit honesty.** Blood's own cryptography and TLS are **unaudited upstream**, and Bloodstack says so wherever they are used. Standard algorithms only; no home-grown cryptography presented as safe.
 - **Release integrity.** Releases publish checksums; signed releases are on the roadmap as the registry phase lands.
-- **Responsible disclosure.** Found a vulnerability? Open a private security advisory on the affected repository, or contact the maintainers before public disclosure. We credit reporters and publish fixes with changelogs.
+- **Responsible disclosure.** Found a vulnerability? Do not open a public issue. Report it privately under the [security policy](SECURITY.md), which states supported versions, the disclosure window, and the security standard every package meets. Reporters are credited and fixes publish with advisories and changelogs.
 - **Safe defaults.** Autoescaping in templates, CSRF protection and rate limiting in the framework layer, secrets kept out of repositories and logs.
 
 ## Quickstart
@@ -133,9 +133,17 @@ Then pick a layer from the ecosystem map and follow its package documentation. P
 
 > **Pre-alpha warning:** Blood will change a lot before 1.0, with no backward-compatibility guarantee, and its cryptography and TLS are unaudited. Bloodstack inherits those caveats. Evaluate accordingly, pin versions, and read each package's stated limitations.
 
-## Contributing
+## Contributing and governance
 
-Code, documentation, benchmarks, and new packages from the roadmap are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the standards every contribution is held to.
+Code, documentation, benchmarks, and new packages from the roadmap are all welcome. One public standard governs the ecosystem:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — workflow from proposal to merged pull request
+- [docs/standards/](docs/standards/README.md) — package, documentation, and release standards
+- [SECURITY.md](SECURITY.md) — responsible disclosure, supported versions, security requirements
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — conduct in every project space
+- [BENCHMARKS.md](BENCHMARKS.md) — what is measured and the bar for claiming a metric
+
+Issue and pull request templates in `.github/` ask for the evidence review needs: exact versions, a minimal reproduction or proposal, and the standards checklist.
 
 ## Sponsors
 
