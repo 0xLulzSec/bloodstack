@@ -1,0 +1,229 @@
+# ORM Guide — bloodstack-orm
+
+| | |
+|---|---|
+| Status | ✅ Shipped 0.1.0 (SQLite; other backends are 🗓️ Planned) |
+| Blood toolchain | 0.0.28 |
+| Tests | Suite in the package repository (`blood test`): parameterization, injection rejection, every builder, schema, migrations, transactions, models, relations |
+| Capabilities | `.Stdio` |
+| Dependencies | None. Pure Blood, no FFI |
+| Repository | <https://github.com/0xLulzSec/bloodstack-orm> |
+
+A SQLite query builder and model layer in pure Blood — schema
+builder, migrations, relations, and transactions included. One Blood
+package, no dependencies.
+
+## Security model first
+
+Values are **never interpolated into SQL text**. Every value travels
+in `Query.params` and is bound by the driver to a `?` placeholder:
+
+```blood
+let q = select("users").where_eq("name", text("x'; DROP TABLE users; --")).build()
+// q.sql    == SELECT * FROM "users" WHERE "name" = ?
+// q.params == [Text("x'; DROP TABLE users; --")]
+```
+
+Identifiers cannot be bound as parameters in SQLite, so table and
+column names are validated against `[A-Za-z_][A-Za-z0-9_]*`
+(optionally `table.column`) and double-quoted; anything else is an
+error. Operators, sort directions, aggregate functions, join kinds,
+and referential actions are allow-listed. There is deliberately no
+raw-fragment API. Updates and deletes refuse to build without a
+`WHERE` clause unless you explicitly call `allow_all_rows()`.
+
+## Install
+
+```bash
+blood pkg add bloodstack_orm
+```
+
+Or vendor the package and add it as a path dependency in
+`package.blood`, granting the `.Stdio` capability it declares.
+
+## Execution: bring a driver
+
+Blood's standard library has no SQLite driver, so this package
+generates SQL plus bound parameters and hands both to a driver
+through `Connection`. A native adapter implements two operations:
+
+- `execute(query)` — prepare `query.sql`, bind `query.params` in
+  order to the `?` placeholders (`query.bind_plan()` lists them, for
+  example `["1:TEXT", "2:INTEGER"]`), step, report rows affected and
+  last insert rowid.
+- `query(query)` — same binding, then read each row into a `Row`.
+
+The adapter must never format a parameter into the SQL text.
+
+A recording driver ships in the package so the whole stack runs and
+is testable today: it records every query and returns queued
+results and rows, with `fail_next(message)` for error injection.
+
+```blood
+let conn = Connection.recording()
+conn.queue_result(1, 42)              // rows affected, last insert id
+let result = conn.execute(query)      // Result<ExecResult, str>
+let rows = conn.query(select_query)   // Result<Vec<Row>, str>
+let one = conn.query_one(select_query)
+let n = conn.query_int(count_query)
+```
+
+State this plainly in your own project docs: the query, model,
+schema, and migration layers are shipped and tested; the native
+SQLite adapter behind `Connection` is the piece your deployment
+supplies.
+
+## Query builder
+
+Builders are fluent and move-based: each call returns the builder.
+
+```blood
+let q = select("posts")
+    .column("posts.id").column("users.name")
+    .join("users", "users.id", "posts.user_id")
+    .where_op("posts.age", ">=", int(18))
+    .where_in("posts.id", ids)
+    .where_like("posts.title", "%blood%")
+    .order_by("posts.id", "desc")
+    .paginate(2, 25)
+    .build()   // Result<Query, str>
+```
+
+Select supports `columns`, `distinct`,
+`aggregate("COUNT"|"SUM"|"AVG"|"MIN"|"MAX", column, alias)`,
+`join` / `left_join`, `where_eq`, `or_where_eq`, `where_op`,
+`or_where_op`, `where_null`, `where_not_null`, `where_in`,
+`where_not_in` (an empty set becomes `1 = 0`, never invalid
+`IN ()`), `where_between`, and `where_like`. Booleans bind as
+integers, as SQLite expects.
+
+## Models
+
+```blood
+let users = Model.new("users", "id")
+    .column("name", true)       // fillable
+    .column("email", true)
+    .column("age", true)
+    .column("admin", false)     // not fillable
+    .with_timestamps()          // created_at / updated_at
+
+let ana = users.new_record()
+ana.set("name", text("Ana"))
+users.save_at(mut conn, mut ana, "2026-12-31T12:00:00Z")
+// INSERT ... ; ana.int("id") now holds the driver's last insert id
+
+ana.set("name", text("Ana Maria"))
+users.save_at(mut conn, mut ana, "2026-12-31T13:00:00Z")
+// UPDATE only the dirty columns, WHERE "id" = ?
+
+let found = users.find(mut conn, int(42))   // Result<Option<Record>, str>
+let everyone = users.all(mut conn)
+users.destroy(mut conn, mut ana)
+```
+
+Mass assignment is guarded: `users.fill(mut record, input_map)`
+accepts only fillable columns and never the primary key;
+`record.set(...)` is the explicit trusted path. Records track dirty
+columns; unchanged assignments do not dirty a column, and saving an
+unchanged persisted record is an error rather than a no-op write.
+`insert_query` / `update_query` / `delete_query` / `find_query` /
+`where_query` expose the generated `Query` without executing it —
+assert on the SQL and parameters in your tests.
+
+## Relations
+
+```blood
+let posts   = has_many("users", "posts", "user_id", "id")
+let author  = belongs_to("posts", "users", "user_id", "id")
+let profile = has_one("users", "profiles", "user_id", "id")
+let tags    = many_to_many("posts", "tags", "post_tags", "post_id", "tag_id", "id")
+
+posts.query_for(int(42))        // SELECT * FROM "posts" WHERE "user_id" = ?
+tags.query_for(int(5))          // join through the pivot table
+tags.attach_query(int(5), int(9))
+tags.detach_query(int(5), int(9))
+
+// Eager loading: one IN query for many parents, then group in memory.
+let eager = posts.eager_query(user_ids)
+let groups = group_rows_by(rows, "user_id")   // Map<str, Vec<Row>>
+```
+
+## Schema and migrations
+
+```blood
+let create_posts = create_table("posts")
+    .column(id_column("id").autoincrement())
+    .column(int_column("user_id").not_null().references("users", "id", "CASCADE"))
+    .column(text_column("title").not_null().default_text("untitled"))
+    .column(bool_column("published").default_bool(false))
+    .column(timestamp_column("created_at").default_current_timestamp())
+    .build(true)   // CREATE TABLE IF NOT EXISTS ...
+
+create_index("idx_users_email", "users", email_col, true, true)
+add_column("users", text_column("bio"))
+rename_column("users", "bio", "about")
+drop_column("users", "about")
+rename_table("users", "people")
+drop_table("people", true)
+```
+
+Column helpers: `id_column`, `int_column`, `text_column`,
+`real_column`, `blob_column`, `bool_column`, `timestamp_column`,
+with `primary_key()`, `autoincrement()`, `not_null()`, `unique()`,
+`default_int()`, `default_float()`, `default_bool()`,
+`default_text()` (quotes doubled, the SQLite escaping rule), and
+`default_current_timestamp()`.
+
+```blood
+let migrator = Migrator.new()
+    .add(Migration.new(1, "create_users").add_up(create_users).add_down(drop_users))
+    .add(Migration.new(2, "create_posts").add_up(create_posts).add_down(drop_posts))
+
+let applied_now = migrator.apply(mut conn, already_applied_versions)
+let rolled_back = migrator.rollback_last(mut conn, applied_versions)
+```
+
+Each migration runs in its own transaction together with its
+`schema_migrations` record; a failure rolls that migration back and
+stops the run. Duplicate versions are rejected before anything
+executes.
+
+## Transactions
+
+```blood
+conn.begin()
+conn.execute(query_a)
+conn.begin()        // nested: SAVEPOINT
+conn.execute(query_b)
+conn.rollback()     // rolls back to the savepoint only
+conn.commit()
+
+conn.run_in_transaction(batch)   // BEGIN, all queries, COMMIT;
+                                 // first failure rolls everything back
+```
+
+## Verify it yourself
+
+```bash
+blood test    # parameterization, injection rejection, builders,
+              # schema, migrations, savepoints, models, relations
+blood run     # the example program
+```
+
+## Honest limits
+
+- SQLite dialect only. Backends beyond SQLite are 🗓️ Planned; do not
+  assume generated SQL runs unchanged on another database.
+- No SQLite driver ships in the package, because Blood's standard
+  library has none. The recording driver proves the layers above
+  `Connection`; a production deployment supplies a native adapter
+  that binds parameters exactly as documented.
+- No raw-fragment API, by design. A query shape the builder cannot
+  express is a feature request, not a string to concatenate.
+- ⚠️ Blood is pre-alpha; this package's API may change with the
+  language. Pin the package and toolchain versions together.
+
+## License
+
+MIT. Back to the [documentation index](../README.md) or
+[getting started](../getting-started.md).
