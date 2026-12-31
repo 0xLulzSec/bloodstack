@@ -49,8 +49,14 @@ let out = bloodstack_template.render("Hi {{ name }}!", context)
 ```
 
 Register templates once at startup and render many times: the
-compile-on-add design is where the speed comes from. Measured
-evidence is in the [benchmark guide](../benchmarks.md).
+compile-on-add design is what the cached-render benchmark measures.
+Scoped evidence: on the benchmark workload (466-byte base+page
+source, 50-user context, 2,922-byte output; median of seven
+interleaved rounds; Blood 0.0.28 vs Jinja2 3.1.6, reproduced on two
+machines) cached render measured about 1.9× faster and fresh
+parse+render about 14× faster than Jinja2 3.1.6 on the second
+machine. That describes that workload only; see the
+[benchmark guide](../benchmarks.md) for method and limits.
 
 ## Context values
 

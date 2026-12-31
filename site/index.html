@@ -146,8 +146,12 @@ is claimed only after it clears its exit criteria; until then it is labeled a ta
 Full detail: <a href="https://github.com/0xLulzSec/bloodstack/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>.</p>
 <h3>Second machine — 2026-12-31</h3>
 <p class="muted">Dedicated Linux machine (AMD EPYC, 4 vCPUs, 7.8 GiB RAM, <code>sha_ni</code> present),
-Blood 0.0.28 release builds, Python 3.13.5, Jinja2 3.1.6. Seven interleaved rounds, correctness
-samples byte-identical on both sides.</p>
+Blood 0.0.28 release builds, Python 3.13.5, Jinja2 3.1.6 (autoescape on). Seven interleaved rounds,
+medians below, correctness samples byte-identical on both sides. Template workload: 197-byte base +
+269-byte page template (466 bytes of source), layout inheritance, 50-user loop with conditionals,
+filters and autoescaping, 2,922-byte output. Cached = compile-once on registration / compiled
+template reused; fresh = parse+render every iteration. First run was on a shared AMD EPYC 9D25 VM
+(Python 3.12.3) with the same verdict; ratios below are the second machine's.</p>
 <table>
 <tr><th>Metric (median ns/op)</th><th>Blood</th><th>Comparator</th><th>Verdict</th></tr>
 <tr><td>Template cached render</td><td>73,918</td><td>Jinja2 140,012</td><td class="win">Win, 0.53× per round</td></tr>
@@ -156,13 +160,17 @@ samples byte-identical on both sides.</p>
 <tr><td>SHA-256, 64 B</td><td>481</td><td>hashlib 305</td><td class="loss">Loss, 1.55× per round</td></tr>
 <tr><td>PBKDF2-HMAC-SHA256, 10k iters (after tuning)</td><td>5,500,552</td><td>hashlib 1,227,348</td><td class="loss">Loss, 4.48× per round</td></tr>
 </table>
-<p>Template rendering clears the performance exit criteria: harness and raw output committed,
-median of seven rounds, correctness checks pass, reproduced on a second machine with the same
-verdict — about 1.9× faster cached and about 14× faster fresh than Jinja2 on this workload.</p>
+<p>Template rendering on that workload clears the performance exit criteria: harness and raw output
+committed, median of seven rounds, correctness checks pass, reproduced on a second machine with the
+same verdict. Scoped claim: about 1.9× faster cached and about 14× faster fresh than Jinja2 3.1.6
+on that 466-byte-source, 50-user, 2,922-byte-output workload, on that machine and those versions —
+not a general claim about other templates, sizes, feature mixes, or machines, and not a stack-wide
+"fastest" claim.</p>
 <p>The hashing loss is structural, with evidence: the comparator uses SHA-NI hardware
 instructions; the Blood implementation is portable scalar code with no FFI. Constant-factor
 tuning cannot close a hardware gap. Until a standard-library or pinned FFI crypto bridge ships,
-this table keeps showing the loss.</p>
+this table keeps showing the loss. A later tuning round on the same machine narrowed PBKDF2 to
+about 1.96× and SHA-256 64 KiB to about 4.06× — still losses; see BENCHMARKS.md for scope.</p>
 <table>
 <tr><th>Area</th><th>Status</th></tr>
 <tr><td>Performance suite</td><td>🔨 In progress — template + hashing reproduced on a second machine 2026-12-31</td></tr>

@@ -2,14 +2,16 @@
 
 | | |
 |---|---|
-| Status | 🔨 In progress — template rendering ✅ claimed with evidence; hashing losses published; wider suite pending |
+| Status | 🔨 In progress — template rendering ✅ claimed with evidence for one measured workload only; hashing losses published; wider suite pending |
 | Evidence | [BENCHMARKS.md](../BENCHMARKS.md), harnesses and raw output under [benchmarks/](../benchmarks/README.md) |
 | Rule | A metric is claimed only after it clears its exit criteria. Until then it is labeled a target, never presented as a result |
 
 Bloodstack's target is unambiguous: the strongest application stack
 available — fastest under real workloads, safest by default,
-smallest to ship, and the best to build with. Leadership is a target
-with evidence, not a slogan. This guide explains what is measured,
+smallest to ship, and the best to build with. That is a target, not
+a measured result; no stack-wide "fastest" claim is made, and every
+number below is scoped to its stated workload, versions, and
+machines. Leadership is a target with evidence, not a slogan. This guide explains what is measured,
 how a result earns the right to be claimed, and where the numbers
 stand today — wins and losses alike.
 
@@ -101,7 +103,7 @@ so. Targets are ambitions with a plan, never presented as results.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Performance suite | 🔨 In progress | Template + hashing reproduced on a second machine 2026-12-31; template rendering clears its exit criteria, hashing still loses and says so |
+| Performance suite | 🔨 In progress | Template + hashing reproduced on a second machine 2026-12-31; template rendering clears its exit criteria for the measured workload below, hashing still loses at the measured sizes and says so |
 | Security properties | 🔨 In progress | Safe defaults shipped in the template and security packages; automated property tests expanding |
 | Developer experience | 🔨 In progress | Quickstart published; clean-machine timing pending |
 | Footprint | 🗓️ Planned | Single-binary deploys shipped; measured table pending |
@@ -113,24 +115,39 @@ Full detail, harnesses, and raw output:
 [benchmarks/results-2026-12-31.md](../benchmarks/results-2026-12-31.md),
 [benchmarks/results-2026-12-31-machine2.md](../benchmarks/results-2026-12-31-machine2.md).
 
-Template rendering: identical base/page templates and 50-user
-context (layout inheritance, loop, conditionals, filters,
-autoescaping; 2,922-byte output), Blood 0.0.28 release builds against
-Jinja2 3.1.6, seven interleaved rounds per side, correctness sample
-byte-identical on both sides. First run on a shared Linux VM (AMD
-EPYC 9D25, 4 vCPUs), reproduced on a second, dedicated machine (AMD
-EPYC, 4 vCPUs, 7.8 GiB RAM, load average under 0.3):
+Template rendering — the exact measured workload, and the limit of
+the claim: identical base template (197 bytes) and page template
+(269 bytes; 466 bytes of source total), identical 50-user context,
+layout inheritance, a 50-item loop with `loop.index`, per-user
+conditionals, `upper`/`length` filters, and autoescaping;
+2,922-byte output, byte-identical on both sides. "Cached" is
+compile-once, render-many on both sides (Blood compiles on
+`Engine.add` registration; Jinja2 reuses its compiled template,
+autoescape on); "fresh" is parse/compile plus render every
+iteration. Blood 0.0.28 release builds against Jinja2 3.1.6
+(Python 3.12.3 on the first machine, 3.13.5 on the second), seven
+interleaved rounds per side, medians reported. First run on a
+shared Linux VM (AMD EPYC 9D25, 4 vCPUs), reproduced with the same
+verdict on a second, dedicated machine (AMD EPYC, 4 vCPUs, 7.8 GiB
+RAM, load average under 0.3):
 
 | Metric (median ns/op, second machine) | Blood | Jinja2 | Verdict |
 |---|---:|---:|---|
 | Template cached render | 73,918 | 140,012 | ✅ Win, 0.53× per round |
 | Template fresh parse+render | 78,127 | 1,105,138 | ✅ Win, 0.07× per round |
 
-Template rendering clears the performance exit criteria: harness and
-raw output committed, median of seven rounds, correctness checks
-pass, reproduced on a second machine with the same verdict. On this
-workload the [template package](guides/template.md) renders about
-1.9× faster cached and about 14× faster fresh than Jinja2. The first
+Template rendering on that workload clears the performance exit
+criteria: harness and raw output committed, median of seven rounds,
+correctness checks pass, reproduced on a second machine with the
+same verdict. Scoped claim (second machine, versions and workload
+as above): the [template package](guides/template.md) measured
+about 1.9× faster cached (73,918 vs 140,012 ns/render median) and
+about 14× faster fresh (78,127 vs 1,105,138 ns/render median) than
+Jinja2 3.1.6 on that workload only — not a claim about other
+templates, context sizes, feature mixes, configurations, or
+machines. A later tuning round measured larger ratios on one
+machine; those stay provisional in BENCHMARKS.md until rerun
+interleaved against the comparator and reproduced. The first
 run had lost the cached case (2.04× slower) before the engine
 learned to compile each template once on registration; that loss,
 and the fix, are recorded in BENCHMARKS.md.
@@ -146,7 +163,10 @@ Hashing: pure-Blood SHA-256 / PBKDF2-HMAC-SHA256 against Python
 
 The PBKDF2 loss was chased before publishing: HMAC pad states are
 now absorbed once, halving its time (8.84× → 4.48×), with tests
-19/19 green and outputs unchanged. The remaining gap is structural:
+19/19 green and outputs unchanged; a later tuning round on the same
+second machine narrowed it further to about 1.96× (SHA-256 64 KiB
+to about 4.06×) — still losses, recorded with their scope in
+BENCHMARKS.md. The remaining gap is structural:
 OpenSSL uses SHA-NI hardware instructions; the
 [security package](guides/security.md) implementation is portable
 scalar code with no FFI. The honest options are a standard-library
