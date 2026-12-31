@@ -87,7 +87,7 @@ No label, no claim. If a package says it is fast, the benchmark and its methodol
 |---|---|---|
 | Full-stack framework | ✅ Shipped | File routing + codegen, SSR/SSG, typed API routes with OpenAPI, SQLite/Postgres, auth + CSRF + rate limiting, persistent queues, channels/LiveView/cluster, HTTP/2 with in-binary TLS 1.3, JS/TS client |
 | Static site generation | ✅ Shipped | Content-focused SSG with components and islands |
-| Template engine | ✅ Shipped | Jinja-class templates: autoescape, filters, loops, inheritance, includes |
+| Template engine | ✅ Shipped | Templates with autoescape, filters, loops, inheritance, includes |
 | Audio | ✅ Shipped | Music composition and orchestration on Blood's synth/DSP basics |
 | Crypto tooling | ✅ Shipped | Applied crypto utilities; see Security below for audit status |
 | API tooling | ✅ Shipped | Live REST API pattern: Swagger docs, OpenAPI 3.1, Docker/PaaS deploy |

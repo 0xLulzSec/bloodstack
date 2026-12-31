@@ -94,7 +94,7 @@ The integrations real products bill, notify, and localize with.
 - [x] ✅ Queues: persistent job queue — [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue): WAL persistence, lease / ack, exponential-backoff retry, dead-lettering, delayed jobs, worker loop
 - [ ] 🗓️ Queues: Kafka / AMQP clients
 - [ ] 🗓️ MySQL / MongoDB / Elasticsearch clients
-- [ ] 🗓️ Payments (Stripe-class)
+- [ ] 🗓️ Payments (hosted checkout, subscriptions, webhooks)
 - [x] ✅ i18n / locale — [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n): JSON catalogs, fallback chain, plural rules, interpolation, number / date / time / currency formatting (`id-ID`, `en-US`, generic rules for other locales)
 - [ ] 🗓️ gettext catalogs
 - [ ] 🗓️ SSH / FTP / LDAP / WebRTC
@@ -108,7 +108,7 @@ The integrations real products bill, notify, and localize with.
 
 Make Blood pleasant to develop in, and Bloodstack packages trivial to publish, verify, and discover.
 
-- [ ] 🗓️ Browser automation (CDP / Playwright-class)
+- [ ] 🗓️ Browser automation (CDP-class protocol client)
 - [ ] 🗓️ Debugger (DAP; LSP exists upstream)
 - [ ] 🗓️ VS Code extension
 - [ ] 🗓️ Disassembler / decompiler frontend on upstream `binfmt`
@@ -118,6 +118,53 @@ Make Blood pleasant to develop in, and Bloodstack packages trivial to publish, v
 - [ ] 🗓️ Prebuilt multi-platform binaries for Bloodstack packages
 
 **Exit criteria:** a contributor can publish a package, a user can verify its signature and checksum, install it with declared capabilities, and debug it in their editor — without leaving Blood tooling.
+
+---
+
+## Most-advanced target — feature matrix
+
+Scoped from a December 2026 survey of modern stack categories (full-stack
+frameworks, edge/serverless, databases, auth, durable workflows, realtime,
+AI integration, observability, registries, local-first sync, deployment).
+The frontier is a composition, not a single product. Bloodstack's target is
+to cover every row below in pure Blood, in one binary, with honest status.
+
+| Capability | Table stakes | Most-advanced differentiator | Bloodstack status |
+|---|---|---|---|
+| Rendering | SSR + SSG + CSR per route, streaming | Islands / partial hydration, resumability, HTML-over-wire mode, compiler auto-memoization | 🔨 SSR/SSG + islands shipped; per-route modes, streaming, resumability planned |
+| API / types | Typed RPC / server functions + runtime validation, OpenAPI export | End-to-end types database → UI, generated clients, contract tests | 🔨 Typed API + OpenAPI shipped; generated clients planned |
+| Data | Relational database, migrations, pooling, backups / PITR | Branching / preview databases, row-level tenant isolation, logical-replication sync, vector search | 🔨 SQLite ORM + migrations shipped; Postgres backend, branching, sync planned |
+| Auth | OAuth / OIDC, magic link, MFA, sessions | Passkey-first, organizations / RBAC / ABAC, SAML / SCIM, audit logs, ASVS L2 | 🔨 OAuth2 + PKCE, OIDC, sessions, CSRF shipped; passkeys, SAML / SCIM planned |
+| Async | Queue, cron, retries, dead-letter | Durable execution, sagas, human-in-the-loop waits, workflow versioning / replay UI | 🔨 Persistent queue shipped; durable workflows planned |
+| Realtime | WebSockets / SSE, presence | Rooms / CRDT collaboration, local-first offline writes, stateful edge objects | 🔨 Channels / LiveView shipped; CRDT + local-first planned |
+| AI | Streaming chat, tool calling, structured output | Tool-protocol client + server, agent loop with approval, evals, model gateway, generative UI | 🗓️ Planned (Phase 2) |
+| Edge / deploy | Preview deploys, CDN, TLS, rollback | Isolate + container hybrid, multi-region, self-host parity, GitOps | 🔨 Single-binary + container deploy shipped; previews, edge planned |
+| Observability | Traces / logs / metrics, error tracking | SLOs, real-user monitoring, LLM evals / cost, audit trail | 🗓️ Planned |
+| Security / supply chain | Strong password hashing, CSP, rate limits, dependency audit | Provenance / trusted publishing, SBOM, sandboxing, ASVS attestation | 🔨 Security layer shipped; Argon2id, provenance, SBOM planned |
+| Developer experience | Hot reload, lint / format, test runner, docs | One-command dev (database + queue + mail seeded), agent-friendly docs, codemods, latency simulator | 🔨 Test + docs standards shipped; one-command dev planned |
+
+### Priority order
+
+**P0 — core.** Runtime + router + rendering modes, typed server functions,
+relational data + ORM + migrations, auth (passkey + OAuth + magic link,
+organizations), deploy previews + container self-host, traces / logs /
+metrics + error tracking, ASVS L1 controls, Argon2id password hashing.
+
+**P1 — product depth.** Durable workflows + transactional outbox, realtime
+rooms / presence, file storage / CDN, admin / CRUD generation, AI layer
+(streaming, tools, tool protocol, human approval), database branching,
+rate limiting / billing hooks.
+
+**P2 — frontier.** Local-first sync, edge isolates + stateful edge objects,
+SAML / SCIM / audit logs, evals + model gateway, WASM plugin sandbox,
+multi-region read replicas.
+
+**P3 — research edge.** CRDT collaboration, generative UI, component-model
+plugins, formal verification of authorization, own realistic-workload
+benchmark suite with p99 reporting (see BENCHMARKS.md).
+
+Priority order refines the phases above; it does not replace them. An item
+moves to ✅ only with tests, documentation, and a stated toolchain version.
 
 ---
 
