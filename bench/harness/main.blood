@@ -1,0 +1,175 @@
+namespace bloodstack_bench
+
+// Bloodstack own-workload benchmark harness (no comparison side).
+//
+// Measures per-sample latency for the template package and the security
+// package so collect.py can report p50/p95/p99 and throughput.
+// One "sample" line is emitted per timed batch:
+//   sample workload=<id> batch=<ops in batch> ns=<batch wall ns> checksum=<n>
+// batch is 1 except where a single op is ~1 us (sha256_64b), where the
+// clock overhead would dominate a per-op sample; there batch=200 and
+// collect.py divides. Batching smooths intra-batch tail latency, which
+// the results document states next to the numbers.
+//
+// Correctness lines are printed before any timing; collect.py refuses
+// to publish numbers if they do not match the known-good values.
+
+fn base_src() -> str {
+    "<html><head><title>{% block title %}Default{% endblock %}</title></head><body><nav>{{ site | upper }}</nav>{% block content %}{% endblock %}<footer>{{ users | length }} users</footer></body></html>".clone()
+}
+
+fn page_src() -> str {
+    "{% extends \"base\" %}{% block title %}{{ title }}{% endblock %}{% block content %}<h1>{{ title | upper }}</h1><ul>{% for u in users %}<li>{{ loop.index }}. {{ u.name }} - {{ u.role }}{% if u.admin %} (admin){% endif %} [{{ u.score }}]</li>{% endfor %}</ul>{% endblock %}".clone()
+}
+
+fn make_ctx() -> Map<str, bloodstack_template.Value> {
+    let users = Vec.new<bloodstack_template.Value>()
+    let i: u64 = 0
+    loop {
+        if i >= 50 { break }
+        let m = Map.new<str, bloodstack_template.Value>()
+        m.insert("name", bloodstack_template.text("User ${i} <tag> & Co"))
+        m.insert("role", bloodstack_template.text(if i % 3 == 0 { "editor" } else { "viewer" }))
+        m.insert("admin", bloodstack_template.boolean(i % 10 == 0))
+        m.insert("score", bloodstack_template.int((100 - i).to_i64()))
+        users.push(.Map(m))
+        i = i + 1
+    }
+    let c = bloodstack_template.ctx()
+    c.insert("site", bloodstack_template.text("bloodstack"))
+    c.insert("title", bloodstack_template.text("Team & Roles"))
+    c.insert("users", bloodstack_template.list(users))
+    c
+}
+
+fn now_ns() -> i64 needs { std.sys.Clock } {
+    std.sys.Clock.wall().ns
+}
+
+fn fnv(s: str) -> u64 {
+    let h: u64 = 0
+    let i: u64 = 0
+    loop {
+        if i >= s.len() { break }
+        h = (h * 31 + s.byte(i).to_u64()) % 1000000007
+        i = i + 1
+    }
+    h
+}
+
+fn pattern(n: u64) -> Vec<u8> {
+    let data = Vec.new<u8>()
+    let i: u64 = 0
+    loop {
+        if i >= n { break }
+        data.push((i % 251).to_u8())
+        i = i + 1
+    }
+    data
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
+    let c = make_ctx()
+    let e = bloodstack_template.Engine.new()
+    e.add("base", base_src())
+    e.add("page", page_src())
+    let sample = match e.render("page", c) { .Ok(v) => v, .Err(m) => "ERR:${m}" }
+
+    let data64k = pattern(65536)
+    let data64b = pattern(64)
+    let pw = blood_security.bytes_of("correct horse battery staple")
+    let salt = blood_security.bytes_of("0123456789abcdef")
+
+    std.sys.Stdio.write_out("correctness template_sample_len=${sample.len()} template_sample_fnv=${fnv(sample)}\n")?
+    std.sys.Stdio.write_out("correctness sha256_abc=${blood_security.sha256_hex("abc")}\n")?
+    std.sys.Stdio.write_out("correctness sha256_empty=${blood_security.sha256_hex("")}\n")?
+    std.sys.Stdio.write_out("correctness sha256_64k=${blood_security.hex_encode(blood_security.sha256(data64k))}\n")?
+    std.sys.Stdio.write_out("correctness pbkdf2_10k=${blood_security.hex_encode(blood_security.pbkdf2_sha256(pw, salt, 10000, 32))}\n")?
+
+    // Warm-up every workload before any timing.
+    let warm: u64 = 0
+    loop {
+        if warm >= 50 { break }
+        let r = e.render("page", c)
+        warm = warm + 1
+    }
+    let warm2: u64 = 0
+    loop {
+        if warm2 >= 20 { break }
+        let e2 = bloodstack_template.Engine.new()
+        e2.add("base", base_src())
+        e2.add("page", page_src())
+        let r = e2.render("page", c)
+        warm2 = warm2 + 1
+    }
+    let warm3: u64 = 0
+    loop {
+        if warm3 >= 20 { break }
+        let d = blood_security.sha256(data64k)
+        warm3 = warm3 + 1
+    }
+    let warm4: u64 = 0
+    loop {
+        if warm4 >= 2000 { break }
+        let d = blood_security.sha256(data64b)
+        warm4 = warm4 + 1
+    }
+    let warm5: u64 = 0
+    loop {
+        if warm5 >= 5 { break }
+        let dk = blood_security.pbkdf2_sha256(pw, salt, 10000, 32)
+        warm5 = warm5 + 1
+    }
+
+    // Samples are interleaved round-robin across workloads, so a
+    // machine-load spike lands on every workload's tail rather than
+    // on whichever workload happened to run during it.
+    // 300 rounds; pbkdf2 participates in the first 200.
+    let round: u64 = 0
+    loop {
+        if round >= 300 { break }
+
+        let ta0 = now_ns()
+        let ra = e.render("page", c)
+        let ta1 = now_ns()
+        let chka = match ra { .Ok(v) => v.len(), .Err(_) => 0 }
+        std.sys.Stdio.write_out("sample workload=template_cached_render batch=1 ns=${ta1 - ta0} checksum=${chka}\n")?
+
+        let tb0 = now_ns()
+        let eb = bloodstack_template.Engine.new()
+        eb.add("base", base_src())
+        eb.add("page", page_src())
+        let rb = eb.render("page", c)
+        let tb1 = now_ns()
+        let chkb = match rb { .Ok(v) => v.len(), .Err(_) => 0 }
+        std.sys.Stdio.write_out("sample workload=template_fresh_parse_render batch=1 ns=${tb1 - tb0} checksum=${chkb}\n")?
+
+        let tc0 = now_ns()
+        let dc = blood_security.sha256(data64k)
+        let tc1 = now_ns()
+        std.sys.Stdio.write_out("sample workload=sha256_64kib batch=1 ns=${tc1 - tc0} checksum=${dc[0].to_u64()}\n")?
+
+        let acc: u64 = 0
+        let td0 = now_ns()
+        let j: u64 = 0
+        loop {
+            if j >= 200 { break }
+            let dd = blood_security.sha256(data64b)
+            acc = acc + dd[0].to_u64()
+            j = j + 1
+        }
+        let td1 = now_ns()
+        std.sys.Stdio.write_out("sample workload=sha256_64b batch=200 ns=${td1 - td0} checksum=${acc}\n")?
+
+        if round < 200 {
+            let te0 = now_ns()
+            let dk = blood_security.pbkdf2_sha256(pw, salt, 10000, 32)
+            let te1 = now_ns()
+            std.sys.Stdio.write_out("sample workload=pbkdf2_sha256_10k batch=1 ns=${te1 - te0} checksum=${dk[0].to_u64()}\n")?
+        }
+
+        round = round + 1
+    }
+
+    std.sys.Stdio.write_out("done\n")?
+}

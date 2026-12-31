@@ -1,7 +1,11 @@
 # Benchmarks
 
-Bloodstack is built to lead: faster, safer, smaller, and easier to build
-with than comparable application stacks — and to prove it in public.
+Bloodstack's target is to lead comparable application stacks on speed,
+safety, size, and ease of building — and to prove any such claim in
+public, workload by workload. That is a target, not a measured result:
+no stack-wide "fastest" claim is made here. The only performance claims
+below are the specific measured workloads stated next to each number,
+with the losses kept in the same tables.
 
 Leadership is a target with evidence, not a slogan. This document defines
 what we measure, how we measure it, and the bar each metric must clear
@@ -112,7 +116,7 @@ Targets are ambitions with a plan, never presented as results.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Performance suite | 🔨 In progress | Template + hashing reproduced on a second machine 2026-12-31 (below); template rendering clears its exit criteria, hashing still loses and says so |
+| Performance suite | 🔨 In progress | Template + hashing reproduced on a second machine 2026-12-31 (below); template rendering clears its exit criteria for the one measured workload defined below, hashing still loses at the measured sizes and says so. Own-workload p50/p95/p99 suite added 2026-12-31 (`bench/`); first run was contention-bound and is labeled as such, not claimed |
 | Security properties | 🔨 In progress | Safe defaults shipped in the template and framework layers; automated property tests expanding |
 | Developer experience | 🔨 In progress | Quickstart published; clean-machine timing pending |
 | Footprint | 🗓️ Planned | Single-binary deploys shipped; measured table pending |
@@ -131,9 +135,22 @@ first, in-process timing, correctness sample byte-identical on both
 sides. Machine load varied during the run, so read the per-round ratios
 alongside the medians.
 
-Template rendering: identical base/page templates and 50-user context
-(layout inheritance, loop, conditionals, filters, autoescaping;
-2,922-byte output) in the Blood template package and in Jinja2.
+Template rendering — the exact measured workload, and the limit of
+every template claim in this document: identical base template
+(197 bytes) and page template (269 bytes; 466 bytes of source total)
+and an identical 50-user context on both sides. The page extends the
+base layout, applies `upper`/`length` filters, loops over the 50 users
+with `loop.index`, a per-user conditional, and autoescaped fields;
+output is 2,922 bytes, byte-identical on both sides. "Cached" means
+compile-once, render-many on both sides: Blood compiles each template
+once on `Engine.add` registration and reuses the node tree, Jinja2
+reuses its compiled template object (autoescape on). "Fresh" means
+parse/compile plus render on every iteration: Blood builds a new
+engine and registers both templates each time; Jinja2 calls
+`from_string` for the page each time with the base template served
+from its loader. Ratios from this workload describe this template,
+this context size, and these feature paths only — not template
+rendering in general, and not other template sizes or feature mixes.
 
 | Metric (median ns/render) | Blood before tuning | Blood after tuning | Jinja2 | Verdict |
 |---|---:|---:|---:|---|
@@ -145,7 +162,10 @@ source on every render. It now compiles each template once on
 registration into a node tree with pre-parsed expressions and renders
 by walking the tree (package tests 18/18 green before and after, output
 unchanged). Cached rendering improved about 5× and moved ahead of
-Jinja2 on this workload.
+Jinja2 3.1.6 on this workload, on this first machine (median
+278,222 vs 665,798 ns/render, about 2.4× by median; fresh about
+20× by median). Those first-machine ratios are not the headline
+claim; the second-machine reproduction below is.
 
 Hashing: pure-Blood SHA-256 / PBKDF2-HMAC-SHA256 against Python
 `hashlib` (OpenSSL), outputs identical including test vectors.
@@ -183,11 +203,20 @@ correctness samples byte-identical on both sides.
 | SHA-256, 64 B | 481 | hashlib 305 | Loss, 1.55× per round |
 | PBKDF2-HMAC-SHA256, 10k iters | 11,144,467 | hashlib 1,260,397 | Loss, 8.84× per round |
 
-Template rendering now clears the performance exit criteria: harness
-and raw output committed, median of seven rounds, correctness checks
-pass, reproduced on a second machine with the same verdict. On this
-workload the Blood template package renders about 1.9× faster cached
-and about 14× faster fresh than Jinja2.
+Template rendering on the workload defined above now clears the
+performance exit criteria: harness and raw output committed, median
+of seven interleaved rounds, correctness checks pass, and the same
+win/loss verdict reproduced on a second machine (the ratios differ
+by machine; the verdict did not). Scoped claim, second machine only
+(dedicated AMD EPYC, 4 vCPUs, 7.8 GiB RAM, load under 0.3; Blood
+0.0.28 release build; Python 3.13.5, Jinja2 3.1.6, autoescape on):
+for the 466-byte base+page source, 50-user context, 2,922-byte
+output workload, median cached compile-once render was 73,918 vs
+140,012 ns/render — about 1.9× faster than Jinja2 3.1.6 on that
+workload — and median fresh parse+render was 78,127 vs 1,105,138
+ns/render, about 14× faster on that workload. No claim is made for
+other templates, context sizes, feature mixes, Jinja2 versions or
+configurations, or machines.
 
 The PBKDF2 loss was chased on this machine before publishing: HMAC
 pad blocks were re-hashed every iteration. The security package now
@@ -204,6 +233,127 @@ is portable scalar code with no FFI. The honest options are a
 standard-library or FFI crypto bridge (pinned and documented, per our
 rules) or accepting the portability trade-off — and until one ships,
 this table keeps showing the loss.
+
+## Tuning round — 2026-12-31 (second machine)
+
+Same dedicated machine and protocol as the second-machine run above
+(AMD EPYC, 4 vCPUs, `sha_ni` present, Blood 0.0.28 release builds,
+Python 3.13.5, Jinja2 3.1.6). This round chased the losses and the
+template gap with constant-factor work only: no safety feature was
+disabled, no benchmark input was special-cased, and correctness
+samples stayed byte-identical on both sides. Package tests were green
+throughout the round (security 22/22, template 46/46 at bench time;
+26/26 and 68/68 at publish time after concurrent feature work merged
+into both packages, so the template numbers below are provisional
+until the harness is rerun against the merged feature set).
+
+Template rendering, same 466-byte base+page, 50-user, 2,922-byte
+output workload as above, cached = compile-once on registration.
+These tuning-round ratios are provisional and are not the headline
+claim: they come from this one machine, the Jinja2 column repeats
+the previous run's medians exactly rather than a fresh interleaved
+comparator run in this round, and (as noted above) the harness must
+be rerun against the merged feature set and reproduced on a second
+machine before any larger ratio replaces the scoped 1.9× cached /
+14× fresh second-machine claim above:
+
+| Metric (median ns/render) | Blood before | Blood after | Jinja2 | Verdict |
+|---|---:|---:|---:|---|
+| Cached template render | 70,207 | 22,071 | 140,012 | Provisional, this workload/machine only: ratio of medians about 6.3× vs the Jinja2 median above |
+| Fresh parse + render | 74,995 | 28,339 | 1,105,138 | Provisional, this workload/machine only: ratio of medians about 39× vs the Jinja2 median above |
+
+Hashing and key derivation against Python `hashlib`:
+
+| Metric (median ns/op) | Blood before | Blood after | hashlib | Verdict |
+|---|---:|---:|---:|---|
+| SHA-256, 64 KiB | 194,579 | 124,628 | 30,648 | Loss, 6.33× → 4.06× |
+| PBKDF2-HMAC-SHA256, 10k iterations | 5,891,024 | 2,401,137 | 1,227,593 | Loss, 4.86× → 1.96× |
+| SHA-256, 32 B | — | ~150 | 228 | Win |
+| HMAC-SHA256, 32 B | — | ~577 | 1,010 | Win |
+| scrypt, n=1024 | — | ~1,017,000 | 1,368,134 | Win |
+
+Small-input hashing flipped from loss to win at the measured sizes
+only: at 32 B the per-call overhead dominates, and the tuned Blood
+path measured ahead of the comparator there, as did HMAC-SHA256 at
+32 B and scrypt at n=1024, on this machine in this round (values
+marked ~ are approximate). That is not a general "hashing is faster"
+claim. The two remaining losses are large-input SHA-256 (64 KiB,
+still about 4.06× behind) and PBKDF2-HMAC-SHA256 at 10k iterations
+built on it (gap narrowed across rounds, 8.84× → 4.48× → 1.96×,
+still a loss). That gap is
+structural, with evidence from this round: the scalar compression
+loop measures about 6.07 cycles per byte, which is the practical
+floor for portable scalar code, while the comparator runs SHA-NI
+hardware instructions. Closing the rest needs a standard-library or
+FFI crypto bridge (pinned and documented, per our rules) or accepting
+the portability trade-off — and until one ships, this table keeps
+showing the loss at its honest size.
+
+### Next tuning targets
+
+Recorded from this round's profiling, not yet fixed:
+
+- **Internationalization catalog lookup** clones the catalog on the
+  hot path; removing the clone is an estimated 42× opportunity on
+  that operation.
+- **ORM row grouping** (`group_rows_by`) is O(n²) in the number of
+  rows; a hash-indexed grouping pass removes the quadratic term.
+- **Queue operations** scan linearly, O(n) per operation; an indexed
+  structure removes the scan from the hot path.
+
+Each target gets the same treatment as this round: harness first,
+before/after numbers on a stated machine, tests green, losses
+published alongside wins.
+
+## Own-workload tail latency — 2026-12-31
+
+Suite: [bench/](bench/README.md) — harness
+([bench/harness/main.blood](bench/harness/main.blood)), reproducible
+runner ([bench/run.sh](bench/run.sh)), collector
+([bench/collect.py](bench/collect.py)), raw samples and environment
+([bench/results.json](bench/results.json)). This suite has no
+comparison side; it tracks Bloodstack's own template and security
+workloads so tail-latency and throughput regressions are visible run
+over run, using the same workload definitions as above.
+
+Method: Blood 0.0.28 release build, template package 0.2.0, security
+package 0.2.0, shared Linux VM (AMD EPYC 9D25, 4 vCPUs, 7.8 GiB RAM).
+Three runs; 300 samples per workload per run (200 for PBKDF2),
+samples interleaved round-robin across workloads, warm-up excluded,
+in-process wall-clock timing, nearest-rank percentiles, throughput =
+total ops ÷ total measured time. Correctness gates (template sample
+length/checksum, SHA-256 and PBKDF2 known values) passed before any
+timing was accepted. `sha256_64b` is timed in batches of 200 because a
+single op is ~1 µs; batching smooths its intra-batch tail, so its
+p95/p99 are lower bounds. Every other workload is per-op samples.
+Values below are the median across the three runs.
+
+| Workload | p50 ns/op | p95 ns/op | p99 ns/op | Throughput ops/sec |
+|---|---:|---:|---:|---:|
+| Template cached render (50-user page) | 106,179 | 185,158 | 1,798,329 | 2,710 |
+| Template fresh parse + render | 113,130 | 275,564 | 24,134,849 | 1,158 |
+| SHA-256, 64 KiB | 297,556 | 2,294,484 | 8,652,364 | 980 (61.2 MiB/sec) |
+| SHA-256, 64 B (batch=200) | 634 | 2,057 | 19,098 | 495,280 |
+| PBKDF2-HMAC-SHA256, 10k iterations | 20,113,995 | 99,312,689 | 165,722,500 | 26 |
+
+Read this run honestly: **the tail numbers measure machine contention
+more than code.** Load average was 12.2 before and 16.8 after on a
+4-vCPU shared VM — several times oversubscribed — and it shows. The
+p50s were stable across runs (cached render 101,392–107,381 ns;
+SHA-256 64 KiB 296,385–300,170 ns; SHA-256 64 B 624–635 ns; PBKDF2
+the exception at 15.6–25.6 ms), while p99 ranges spanned one to two
+orders of magnitude (cached render 761,623–67,142,231 ns; fresh parse
+9,641,639–56,017,976 ns) and throughput swung with it (cached render
+577–7,999 ops/sec). A p99 of 24 ms for a ~0.11 ms median render is a
+scheduling pause, not template work.
+
+So this first run proves the suite end to end — harness, correctness
+gates, percentiles, throughput, raw samples, reproducible script — and
+gives a stable p50 baseline on this machine. It does **not** clear
+the performance exit criteria for tail latency: that needs a rerun on
+a quiet machine and reproduction on a second machine, after which
+this section's table gets replaced with those numbers and the ranges
+to match. Until then, no p95/p99 claim is made from this run.
 
 ## Challenging a result
 
