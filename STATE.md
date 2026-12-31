@@ -1,252 +1,116 @@
 # Bloodstack — State
 
-Consolidated tracking file for every wave, package, and blocker.
-[ROADMAP.md](ROADMAP.md) is the plan; this file is the snapshot of where
-things actually stand. Nothing is claimed here before it is proven.
+Consolidated tracking file for every package and blocker.
+[ROADMAP.md](ROADMAP.md) is the plan; this file is the snapshot of
+where things actually stand. Labels follow evidence:
+**✅ Shipped** only when the full gate in
+[docs/RELEASE-GATE.md](docs/RELEASE-GATE.md) holds (tag matching the
+manifest version, green public CI on the tagged commit,
+`SHA256SUMS` checksums manifest, honest README, changelog and
+release in agreement); **🔨 In progress** for public pre-releases
+and local work with a red result to chase; **⚠️ Experimental** for
+local 0.1.0 packages whose API may change without notice;
+**🗓️ Planned** for roadmap items with no package yet.
 
-**Shipped gate (2026-12-31):** a package is **✅ Shipped** only with
-public repository + green public CI on the tagged commit + git tag +
-published release + `SHA256SUMS` checksums manifest, all publicly
-checkable. Full definition, evidence, and owner checklist:
-[docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md). **No package meets the
-full gate yet, so none is labeled Shipped** — earlier "shipped"
-wording in the wave notes below is superseded by this gate: read it
-as Published (pre-release) for public packages and In progress for
-local ones. No package repository carries a public CI workflow,
-tag, release, or checksums manifest yet.
+- **Snapshot:** 2026-12-31, Blood toolchain 0.0.28 (pre-alpha, no
+  compatibility guarantee; upstream cryptography and TLS unaudited).
+- **Shipped:** none yet. Fifteen packages are public pre-releases
+  (🔨 In progress); the rest are local ⚠️ Experimental or
+  🔨 In progress. Prepared `ci.yml` workflows and the exact
+  pending tag list are recorded in
+  [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md); landing workflow
+  files and creating tags are owner actions (connector identity
+  refused with 403 on workflow files, verified 2026-12-31).
 
-- **Snapshot:** 2026-12-31 ~13:40 WIB (06:40 UTC), taken mid-swarm —
-  new package directories were still appearing while this was written,
-  so in-flight rows may already be stale. Re-verify before acting.
-- **Umbrella:** `0xLulzSec/bloodstack`, branch `main`, head before
-  this sync `21cf3bd0d19c` (benchmark tuning round; the prior
-  "Wave 2 shipped" label at `a0db76088680` is superseded by the
-  gate above). This sync is the commit that follows it.
-- **Public packages (15), heads verified 2026-12-31:**
-  `blood-security` 0.3.0 `efedede`, `bloodstack-ai` 0.1.0 `f35ef6e`,
-  `bloodstack-auth` 0.3.0 `1b768ed`, `bloodstack-dbtools` 0.1.0
-  `d1ae202`, `bloodstack-deploy` 0.1.0 `0e18975`,
-  `bloodstack-i18n` 0.2.0 `11bce5f`, `bloodstack-mail` 0.2.0
-  `0a47522`, `bloodstack-orm` 0.2.0 `68b55f7`, `bloodstack-otel`
-  0.1.0 `c0f3f5c`, `bloodstack-queue` 0.3.0 `38a154f`,
-  `bloodstack-realtime` 0.1.0 `a2b18a2`, `bloodstack-release`
-  0.1.0 `4eeec86`, `bloodstack-rpc` 0.1.0 `8248221`,
-  `bloodstack-template` 0.2.0 `4459ad4`, `bloodstack-workflow`
-  0.1.0 `2447883`. All 📦 Published (pre-release). Repositories for
-  `bloodstack-edge`, `bloodstack-sso`, and `bloodstack-sync` were
-  created 2026-12-31 but were empty when checked (409, no commits);
-  they remain 🔨 In progress until content lands.
-- **Private CI evidence:** run 2026-12-31T06:16:12Z on a dedicated
-  machine, Blood 0.0.28, `blood check` + `blood test`, 32 local
-  packages: 23 pass, 8 fail, 1 skipped. Public-package failures to
-  chase first: `bloodstack-dbtools`, `bloodstack-mail`,
-  `bloodstack-orm` (test), `bloodstack-rpc`. Local failures:
-  `bloodstack-graphql`, `bloodstack-lint`, `bloodstack-search`,
-  `bloodstack-ssh`. Private evidence satisfies no gate item; the
-  umbrella documentation-integrity workflow
-  (`.github/workflows/ci.yml`) is prepared locally but the snapshot
-  integration cannot write workflow files (403, 2026-12-31), so it
-  awaits an owner push; a package workflow template is
-  in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md), unproven in public
-  CI until its first green run.
-- **Toolchain:** Blood 0.0.28 (pre-alpha, no compatibility guarantee;
-  upstream cryptography and TLS unaudited — stated in every README).
-- **Labels:** ✅ shipped (full gate) · 📦 published (pre-release,
-  public, gate incomplete) · 🔨 in progress (local, or red CI) ·
-  🗓️ planned (roadmap only) · ⚠️ blocker / caveat.
+## Public packages — 🔨 In progress (pre-release)
 
-## Waves
+Head = verified `main` commit on 2026-12-31. Private CI = the
+2026-12-31 private run recorded in
+[docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md); it is not public CI
+evidence and satisfies no gate item by itself.
 
-### Wave 0 — Umbrella foundation ✅ (Phase 0, mostly)
+| Package | Label | Version | Head | Private CI | Pending tag |
+|---|---|---|---|---|---|
+| `blood-security` | 🔨 In progress | 0.3.0 | `774e05d` | not in run | `v0.3.0` |
+| `bloodstack-ai` | 🔨 In progress | 0.1.0 | `f35ef6e` | PASS, 27 | `v0.1.0` |
+| `bloodstack-auth` | 🔨 In progress | 0.3.0 | `1b768ed` | PASS, 40 | `v0.3.0` |
+| `bloodstack-dbtools` | 🔨 In progress | 0.1.0 | `d1ae202` | FAIL | `v0.1.0` |
+| `bloodstack-deploy` | 🔨 In progress | 0.1.0 | `0e18975` | PASS, 35 | `v0.1.0` |
+| `bloodstack-i18n` | 🔨 In progress | 0.2.0 | `f9129f5` | PASS, 33 | `v0.2.0` |
+| `bloodstack-mail` | 🔨 In progress | 0.2.0 | `cc62a7f` | FAIL | `v0.2.0` |
+| `bloodstack-orm` | 🔨 In progress | 0.2.0 | `68b55f7` | FAIL (test) | `v0.2.0` |
+| `bloodstack-otel` | 🔨 In progress | 0.1.0 | `c0f3f5c` | PASS, 24 | `v0.1.0` |
+| `bloodstack-queue` | 🔨 In progress | 0.3.0 | `ac8ad66` | PASS, 30 | `v0.3.0` |
+| `bloodstack-realtime` | 🔨 In progress | 0.1.0 | `a2b18a2` | PASS, 36 | `v0.1.0` |
+| `bloodstack-release` | 🔨 In progress | 0.1.0 | `4eeec86` | PASS, 24 | `v0.1.0` |
+| `bloodstack-rpc` | 🔨 In progress | 0.1.0 | `8248221` | FAIL | `v0.1.0` |
+| `bloodstack-template` | 🔨 In progress | 0.3.0 | `cdf8682` | PASS, 46 | `v0.3.0` |
+| `bloodstack-workflow` | 🔨 In progress | 0.1.0 | `2447883` | PASS, 22 | `v0.1.0` |
 
-Umbrella repo with vision/mission, ecosystem map, logo/identity,
-standards (`docs/standards/`), contribution + security + conduct docs,
-issue/PR templates, docs site content (`docs/`: getting started, one
-guide per shipped package, security and benchmark guides), registry
-readiness (`docs/REGISTRY.md`), ASVS self-audit (`docs/ASVS-AUDIT.md`),
-and reproducible benchmarks (`BENCHMARKS.md`, `benchmarks/`, `bench/`).
+## Local packages — ⚠️ Experimental / 🔨 In progress
 
-Open from Phase 0: awesome-blood / HOL submission not yet made
-(registry doc is preparation only, awaiting explicit go-ahead);
-sponsor links not yet live.
+Local only, version 0.1.0 each. ⚠️ Experimental where the private
+run passed; 🔨 In progress where it failed or has not run yet.
 
-### Wave 1 — Core packages ✅ (Phase 1 / Phase 3 core)
-
-Seven packages public under `0xLulzSec`, each with README, CHANGELOG,
-MIT license, and `blood test` suite, all on toolchain 0.0.28:
-
-| Package | Version | Covers |
+| Package | Label | Private CI |
 |---|---|---|
-| `bloodstack-template` | 0.1.0 | Template engine: autoescape, filters, loops, inheritance, includes |
-| `blood-security` | 0.2.0 | scrypt/PBKDF2 hashing, SHA-256/HMAC, CSRF, signed sessions, rate limiting, headers, validation/encoding |
-| `bloodstack-auth` | 0.2.0 | Signed session cookies, synchronizer + double-submit CSRF, Origin/Fetch-Metadata, OAuth2 code + PKCE (S256), OIDC discovery, ID-token verification (HS256/EdDSA) |
-| `bloodstack-orm` | 0.2.0 | SQLite query builder + model layer, schema builder, migrations, relations, transactions; bound parameters only |
-| `bloodstack-mail` | 0.1.0 | SMTP send: text + HTML, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN/LOGIN |
-| `bloodstack-queue` | 0.2.0 | Persistent WAL job queue: lease/ack, exponential-backoff retry, dead-lettering, delayed jobs, worker loop |
-| `bloodstack-i18n` | 0.2.0 | JSON catalogs, fallback chain, plural rules, interpolation, number/date/time/currency formatting (`id-ID`, `en-US`) |
+| `bloodstack-authz` | ⚠️ Experimental | PASS, 21 |
+| `bloodstack-crdt` | ⚠️ Experimental | PASS, 27 |
+| `bloodstack-edge` | ⚠️ Experimental | PASS, 11 |
+| `bloodstack-genui` | ⚠️ Experimental | PASS, 24 |
+| `bloodstack-graphql` | 🔨 In progress | FAIL |
+| `bloodstack-grpc` | ⚠️ Experimental | PASS, 39 |
+| `bloodstack-image` | ⚠️ Experimental | PASS, 24 |
+| `bloodstack-lint` | 🔨 In progress | FAIL |
+| `bloodstack-payments` | ⚠️ Experimental | PASS, 24 |
+| `bloodstack-pdf` | ⚠️ Experimental | PASS, 18 |
+| `bloodstack-reference-app` | 🔨 In progress | not in run |
+| `bloodstack-search` | 🔨 In progress | FAIL |
+| `bloodstack-ssh` | 🔨 In progress | FAIL |
+| `bloodstack-sso` | ⚠️ Experimental | PASS, 21 |
+| `bloodstack-storage` | ⚠️ Experimental | PASS, 19 |
+| `bloodstack-sync` | ⚠️ Experimental | PASS, 25 |
+| `bloodstack-test` | ⚠️ Experimental | PASS, 33 |
+| `bloodstack-wasm` | ⚠️ Experimental | PASS, 20 |
+| `create-bloodstack` | 🔨 In progress | not in run |
 
-Pre-existing layers the roadmap counts as shipped: full-stack
-framework (Vena: file routing/codegen, SSR/SSG, typed API + OpenAPI,
-SQLite/Postgres, auth/CSRF/rate-limit, queues, channels/LiveView,
-HTTP/2 + in-binary TLS 1.3), static site generation (astro-blood),
-crypto tooling (vena-crypto; unaudited, standard AES-256-GCM plus a
-Blood-only format), audio (blood-symphony), API tooling pattern.
+Internal support directories, not packages: `bloodstack-ci`
+(private CI runner), `bloodstack-tuning` (benchmark loop state),
+`bloodstack-submissions` (registry submission preparation,
+awaiting explicit go-ahead) — all 🔨 In progress.
 
-### Wave 2 — Deepening the shipped seven 🔨
+## Planned — 🗓️
 
-Local work expanding Wave 1 packages beyond their last public sync;
-present on disk, **not yet verified public** at snapshot:
+No package yet: media codecs beyond image (MP3/Opus/AAC, MIDI,
+MP4/WebM), camera/microphone capture, speech recognition,
+text-to-speech, inference engine, MySQL/MongoDB/Elasticsearch
+clients, office documents, browser automation, debugger, editor
+support, game engine, registry publishing flow with signed
+releases, package discovery portal, prebuilt multi-platform
+binaries, ORM backends beyond SQLite. Phases and exit criteria:
+[ROADMAP.md](ROADMAP.md).
 
-- `bloodstack-auth`: `webauthn.blood` (passkeys, EdDSA) and
-  `saml.blood` (SAML AuthnRequest generation) added locally —
-  roadmap still lists SAML as planned; passkeys were P0.
-- `bloodstack-mail`: `imap.blood` (IMAP read) + mock IMAP fixture —
-  roadmap still lists IMAP as planned.
-- `bloodstack-queue`: `kafka.blood`, `amqp.blood`, `wire.blood` +
-  wire tests — roadmap still lists Kafka/AMQP as planned.
-- `bloodstack-i18n`: `gettext.blood` (PO/MO catalogs) + fixtures —
-  roadmap still lists gettext as planned. (This one has a public
-  sync record; verify head before marking shipped.)
-- `blood-security`: `argon2.blood` added locally — Argon2id was the
-  P0 password-hashing gap.
-- `bloodstack-orm`: vendored SQLite (`vendor/sqlite3.c/.h`),
-  `sqlite.blood` + tests; Postgres/`pg` backend still 🗓️ planned.
+## Blockers
 
-Until each is pushed, tested on the stated toolchain, and its
-changelog/README updated, ROADMAP.md correctly keeps them planned.
-
-### Wave 3 — Gap swarm: new packages 🔨 (local only at snapshot)
-
-New 0.1.0 packages scaffolded in the 2026-12-31 swarm, each a local
-directory with `package.blood` (toolchain 0.0.28) and core modules.
-None had a public sync record at snapshot, and most still lack
-README/CHANGELOG — by the standard above, none is shipped yet:
-
-| Package | Scope (from manifest) | Tests file |
-|---|---|---|
-| `bloodstack-ai` | MCP JSON-RPC client core, schema pinning/validation, tool-call approval gate, provider-agnostic chat types, eval harness | yes |
-| `bloodstack-authz` | Authorization (RBAC/ABAC-class) | — |
-| `bloodstack-dbtools` | Database tooling (backup/PITR-class) | — |
-| `bloodstack-deploy` | Preview deploy: Dockerfile/OCI generation, preview env naming, healthchecks, rollback plans, manifest validation | — |
-| `bloodstack-edge` | Edge isolates: per-request contexts, capability grants, resource budgets, wasm32 mapping | yes |
-| `bloodstack-genui` | Declarative generative-UI spec, allowlist validation, safe HTML rendering | — |
-| `bloodstack-grpc` | gRPC layer | — |
-| `bloodstack-image` | Image codecs (AVIF/HEIC-class gap) | — |
-| `bloodstack-lint` | Lint / DX tooling | — |
-| `bloodstack-otel` | Traces/spans, metrics, structured logs, OTLP JSON export, W3C propagation | yes |
-| `bloodstack-payments` | Payments (hosted checkout/subscriptions/webhooks) — directory only at snapshot | — |
-| `bloodstack-pdf` | PDF rendering | — |
-| `bloodstack-realtime` | Rooms, presence, pub/sub, heartbeat, backpressure, RFC 6455 frame codec | — |
-| `bloodstack-release` | Checksums manifests, CycloneDX/SPDX SBOM, SLSA-style provenance + DSSE, semver/changelog tooling | yes |
-| `bloodstack-rpc` | Typed server functions: procedure registry, schema validation, JSON codec, error envelope, auth hook, generated Blood/JS client stubs | — |
-| `bloodstack-search` | Search layer | — |
-| `bloodstack-sso` | SCIM 2.0 provisioning + SAML 2.0 Web Browser SSO messages | — |
-| `bloodstack-sync` | Local-first sync / CRDT-class | yes |
-| `bloodstack-workflow` | Durable workflows: steps, event-log replay, retries, saga compensation, timers, signals | yes |
-
-These map to the roadmap's most-advanced matrix (AI, observability,
-edge/deploy, durable workflows, realtime, supply chain, DX) and its
-P0–P2 priorities. Exit bar per package, unchanged: public repo,
-README with honest limits, CHANGELOG stating toolchain, passing
-`blood test`, then roadmap row flips to ✅.
-
-### Continuous tuning 🔨
-
-`bloodstack-tuning` tracks the benchmark loop (cron
-`bloodstack-continuous-tuning`, baseline 2026-12-31, second machine:
-AMD EPYC 4 vCPU, Blood 0.0.28). Baseline honestly recorded:
-template render **wins** vs Jinja2 (cached 0.53×, fresh parse+render
-0.07× per round); SHA-256 and PBKDF2 **lose** vs hashlib (64 KiB
-6.03×, 64 B 1.55×, PBKDF2-10k 4.48× after pad-state tuning).
-No tuning run recorded yet (`last_run: null`).
-
-## Package inventory (snapshot)
-
-Sync head = last confirmed public snapshot push for that directory;
-`—` means no confirmed public push from this workspace.
-
-| Directory | Version | Last public sync | README / CHANGELOG / test files |
-|---|---|---|---|
-| astro-blood | — | — | Y / Y / 0 at root |
-| blood-framework (Vena) | — | `prisma-ui/vena@1e51140` ⚠️ see blockers | Y / Y / 0 at root |
-| blood-security | 0.2.0 | `0xLulzSec/blood-security@acdfb49` | Y / Y / 1 |
-| blood-symphony | — | — | Y / — / 0 at root |
-| bloodstack (umbrella) | — | `0xLulzSec/bloodstack@ab182b5` + docs `1521e88` | Y / — / 0 |
-| bloodstack-ai | 0.1.0 | — | — / — / 1 |
-| bloodstack-auth | 0.2.0 | `0xLulzSec/bloodstack-auth@1077fe0` | Y / Y / 1 |
-| bloodstack-authz | 0.1.0 | — | — / — / 0 |
-| bloodstack-dbtools | 0.1.0 | — | — / — / 0 |
-| bloodstack-deploy | 0.1.0 | — | — / — / 0 |
-| bloodstack-edge | 0.1.0 | — | — / — / 1 |
-| bloodstack-genui | 0.1.0 | — | — / — / 0 |
-| bloodstack-grpc | 0.1.0 | — | — / — / 0 |
-| bloodstack-i18n | 0.2.0 | `0xLulzSec/bloodstack-i18n@11bce5f` | Y / Y / 2 |
-| bloodstack-image | 0.1.0 | — | — / — / 0 |
-| bloodstack-lint | 0.1.0 | — | — / — / 0 |
-| bloodstack-mail | 0.1.0 | `0xLulzSec/bloodstack-mail@1383650` | Y / Y / 1 |
-| bloodstack-orm | 0.2.0 | `0xLulzSec/bloodstack-orm@3c4fcfd` | Y / Y / 2 |
-| bloodstack-otel | 0.1.0 | — | — / — / 1 |
-| bloodstack-payments | — | — | — / — / 0 |
-| bloodstack-pdf | 0.1.0 | — | — / — / 0 |
-| bloodstack-queue | 0.2.0 | `0xLulzSec/bloodstack-queue@38a154f` | Y / Y / 2 |
-| bloodstack-realtime | 0.1.0 | — | — / — / 0 |
-| bloodstack-release | 0.1.0 | — | — / — / 1 |
-| bloodstack-rpc | 0.1.0 | — | — / — / 0 |
-| bloodstack-search | 0.1.0 | — | — / — / 0 |
-| bloodstack-sso | 0.1.0 | — | — / — / 0 |
-| bloodstack-sync | 0.1.0 | — | — / — / 1 |
-| bloodstack-template | 0.1.0 | `0xLulzSec/bloodstack-template@1c36829` | Y / Y / 1 |
-| bloodstack-tuning | — | — | state file only |
-| bloodstack-workflow | 0.1.0 | — | — / — / 1 |
-| vena-crypto | 0.1.0 | — | Y / — / 1 |
-
-## Blockers and open risks
-
-1. **Blood is pre-alpha (0.0.28).** No backward-compatibility
-   guarantee before 1.0; every release must state its tested
-   toolchain. Upstream crypto/TLS is **unaudited**, and so is every
-   Bloodstack package — `docs/ASVS-AUDIT.md` is a self-audit mapping,
-   not a certification. Nothing may be described as production-ready
-   on that axis.
-2. **Wave 3 is not shipped.** 19 new packages exist locally; most
-   lack README/CHANGELOG and several lack test files. Each needs
-   repo creation, tests green on 0.0.28, docs, and a public push
-   before any roadmap row moves. Concurrent swarm writes also mean
-   this snapshot ages in minutes.
-3. **Wave 2 divergence.** Auth/mail/queue/security/orm local trees
-   are ahead of their public sync heads (WebAuthn, SAML, IMAP,
-   Kafka/AMQP, Argon2, vendored SQLite). Umbrella docs guides lag
-   shipped code in places (versions, test counts, planned-vs-shipped
-   features — itemized in `docs/ASVS-AUDIT.md`).
-4. **Coordinated releases not done.** Semver + changelog +
-   tested-toolchain note + checksums + stable tags for every
-   package (Phase 1 exit criterion) — tags are also what
-   bloodbank/blood.supply index, so registry listing waits on them.
-5. **Registry submission pending owner go-ahead.**
-   `docs/REGISTRY.md` is preparation only: no awesome-blood/HOL PR,
-   no blood.supply submission, no sponsor links live yet. The
-   awesome-blood flow also needs the repo owner to star the catalog
-   and scanner repos — an owner action, never done silently.
-6. **Known performance losses.** SHA-256/PBKDF2 trail hashlib by
-   1.55×–6.03× (see tuning baseline); template rendering leads.
-   Losses stay published alongside wins per BENCHMARKS.md.
-7. **Vena provenance caveat.** The local sync record for
-   `blood-framework` points at `prisma-ui/vena@1e51140`; that
-   account later returned 404 and work was re-pushed under
-   `0xLulzSec`. Verify the canonical remote head before the next
-   Vena push; do not trust the stale record.
-8. **Roadmap remainders still planned** (no local package yet):
-   media codecs beyond image (MP3/Opus/AAC, MIDI, MP4/WebM),
-   camera/mic capture, speech recognition, TTS, ONNX/inference,
-   MySQL/MongoDB/Elasticsearch clients, SSH/FTP/LDAP/WebRTC,
-   Bluetooth/USB/serial, DOCX/XLSX/PPTX, browser automation (CDP),
-   debugger (DAP), VS Code extension, game engine/ECS, registry
-   publishing flow + discovery portal, prebuilt multi-platform
-   binaries, ORM Postgres backend.
+1. **Workflow landing + tags are owner actions.** Prepared
+   `ci.yml` files for the fifteen public packages and this
+   umbrella were refused through the connector (403, workflow
+   permission). Until they land and run green, and until tags,
+   releases, and `SHA256SUMS` exist, nothing is ✅ Shipped.
+2. **Red private-CI results** on public packages
+   (`bloodstack-dbtools`, `bloodstack-mail`, `bloodstack-orm`,
+   `bloodstack-rpc`) and local packages (`bloodstack-graphql`,
+   `bloodstack-lint`, `bloodstack-search`, `bloodstack-ssh`)
+   stay 🔨 In progress until green on Blood 0.0.28.
+3. **Blood is pre-alpha (0.0.28).** Every release states its
+   tested toolchain; cryptography and TLS are unaudited and
+   every README says so.
+4. **Registry submission** waits on explicit owner go-ahead and
+   on tags, which registry indexing uses.
 
 ## How to update this file
 
-On every wave landing: move the package row from 🔨 to ✅ with its
-public head, flip the matching ROADMAP.md checkbox in the same
-commit, and refresh the snapshot line. If a claim here cannot be
-re-verified, downgrade it — honest status is the standard.
+On every gate landing: flip the package row to ✅ Shipped with
+tag, release, and CI links in the same commit as the README row.
+If a claim here cannot be re-verified, downgrade it — honest
+status is the standard.
