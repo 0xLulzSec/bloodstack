@@ -121,6 +121,21 @@ Make Blood pleasant to develop in, and Bloodstack packages trivial to publish, v
 
 ---
 
+## Wave 2 — shipped packages ✅
+
+Eight further packages shipped as public repositories, each in pure Blood with its own tests and documentation:
+
+- [x] ✅ [`bloodstack-rpc`](https://github.com/0xLulzSec/bloodstack-rpc) ([`8248221`](https://github.com/0xLulzSec/bloodstack-rpc/commit/8248221)) — typed server functions: procedure registry with input/output schemas, runtime validation, auth requirements, and generated typed client stubs from the same registry
+- [x] ✅ [`bloodstack-otel`](https://github.com/0xLulzSec/bloodstack-otel) ([`c0f3f5c`](https://github.com/0xLulzSec/bloodstack-otel/commit/c0f3f5c)) — observability: traces/spans, metrics, and structured logs with export payload builders and context propagation; deterministic, caller-supplied time and transport
+- [x] ✅ [`bloodstack-realtime`](https://github.com/0xLulzSec/bloodstack-realtime) ([`a2b18a2`](https://github.com/0xLulzSec/bloodstack-realtime/commit/a2b18a2)) — realtime rooms, presence, and pub/sub core with heartbeat, bounded per-connection outboxes, backpressure policies, and a frame codec; transport-agnostic
+- [x] ✅ [`bloodstack-ai`](https://github.com/0xLulzSec/bloodstack-ai) ([`f35ef6e`](https://github.com/0xLulzSec/bloodstack-ai/commit/f35ef6e)) — AI layer: tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, and an eval harness
+- [x] ✅ [`bloodstack-workflow`](https://github.com/0xLulzSec/bloodstack-workflow) ([`2447883`](https://github.com/0xLulzSec/bloodstack-workflow/commit/2447883)) — durable workflow engine: ordered steps, append-only event log with replay, exponential-backoff retries, saga compensation, timers, and signals
+- [x] ✅ [`bloodstack-dbtools`](https://github.com/0xLulzSec/bloodstack-dbtools) ([`d1ae202`](https://github.com/0xLulzSec/bloodstack-dbtools/commit/d1ae202)) — database snapshot, branch, and backup tooling: file-copy branching with manifests, checksum-verified backup/restore, migration ledger with drift detection, schema-dump diff
+- [x] ✅ [`bloodstack-deploy`](https://github.com/0xLulzSec/bloodstack-deploy) ([`0e18975`](https://github.com/0xLulzSec/bloodstack-deploy/commit/0e18975)) — preview deploy tooling: preview environment naming, container image-config generation, healthchecks, rollback plans, and deploy manifest validation
+- [x] ✅ [`bloodstack-release`](https://github.com/0xLulzSec/bloodstack-release) ([`4eeec86`](https://github.com/0xLulzSec/bloodstack-release/commit/4eeec86)) — release and supply-chain tooling: checksum manifests, software bills of materials, provenance attestations, and semantic-version / changelog tooling
+
+---
+
 ## Most-advanced target — feature matrix
 
 Scoped from a December 2026 survey of modern stack categories (full-stack
@@ -132,15 +147,15 @@ to cover every row below in pure Blood, in one binary, with honest status.
 | Capability | Table stakes | Most-advanced differentiator | Bloodstack status |
 |---|---|---|---|
 | Rendering | SSR + SSG + CSR per route, streaming | Islands / partial hydration, resumability, HTML-over-wire mode, compiler auto-memoization | 🔨 SSR/SSG + islands shipped; per-route modes, streaming, resumability planned |
-| API / types | Typed RPC / server functions + runtime validation, OpenAPI export | End-to-end types database → UI, generated clients, contract tests | 🔨 Typed API + OpenAPI shipped; generated clients planned |
-| Data | Relational database, migrations, pooling, backups / PITR | Branching / preview databases, row-level tenant isolation, logical-replication sync, vector search | 🔨 SQLite ORM + migrations shipped; Postgres backend, branching, sync planned |
+| API / types | Typed RPC / server functions + runtime validation, OpenAPI export | End-to-end types database → UI, generated clients, contract tests | ✅ Typed API + OpenAPI and typed server functions with generated client stubs shipped |
+| Data | Relational database, migrations, pooling, backups / PITR | Branching / preview databases, row-level tenant isolation, logical-replication sync, vector search | 🔨 SQLite ORM + migrations and database snapshot/branch/backup tooling shipped; Postgres backend, sync planned |
 | Auth | OAuth / OIDC, magic link, MFA, sessions | Passkey-first, organizations / RBAC / ABAC, SAML / SCIM, audit logs, ASVS L2 | 🔨 OAuth2 + PKCE, OIDC, sessions, CSRF shipped; passkeys, SAML / SCIM planned |
-| Async | Queue, cron, retries, dead-letter | Durable execution, sagas, human-in-the-loop waits, workflow versioning / replay UI | 🔨 Persistent queue shipped; durable workflows planned |
-| Realtime | WebSockets / SSE, presence | Rooms / CRDT collaboration, local-first offline writes, stateful edge objects | 🔨 Channels / LiveView shipped; CRDT + local-first planned |
-| AI | Streaming chat, tool calling, structured output | Tool-protocol client + server, agent loop with approval, evals, model gateway, generative UI | 🗓️ Planned (Phase 2) |
-| Edge / deploy | Preview deploys, CDN, TLS, rollback | Isolate + container hybrid, multi-region, self-host parity, GitOps | 🔨 Single-binary + container deploy shipped; previews, edge planned |
-| Observability | Traces / logs / metrics, error tracking | SLOs, real-user monitoring, LLM evals / cost, audit trail | 🗓️ Planned |
-| Security / supply chain | Strong password hashing, CSP, rate limits, dependency audit | Provenance / trusted publishing, SBOM, sandboxing, ASVS attestation | 🔨 Security layer shipped; Argon2id, provenance, SBOM planned |
+| Async | Queue, cron, retries, dead-letter | Durable execution, sagas, human-in-the-loop waits, workflow versioning / replay UI | ✅ Persistent queue and durable workflow engine (event log, replay, saga compensation, timers, signals) shipped |
+| Realtime | WebSockets / SSE, presence | Rooms / CRDT collaboration, local-first offline writes, stateful edge objects | 🔨 Channels / LiveView and realtime rooms/presence/pub-sub shipped; CRDT + local-first planned |
+| AI | Streaming chat, tool calling, structured output | Tool-protocol client + server, agent loop with approval, evals, model gateway, generative UI | 🔨 Tool-protocol client core, schema pinning, tool-call approval gate, chat types, and eval harness shipped; streaming, gateway, generative UI planned |
+| Edge / deploy | Preview deploys, CDN, TLS, rollback | Isolate + container hybrid, multi-region, self-host parity, GitOps | 🔨 Single-binary + container deploy and preview deploy tooling (naming, image config, healthchecks, rollback plans) shipped; edge planned |
+| Observability | Traces / logs / metrics, error tracking | SLOs, real-user monitoring, LLM evals / cost, audit trail | 🔨 Traces/spans, metrics, and structured logs with export payloads shipped; error tracking, SLOs planned |
+| Security / supply chain | Strong password hashing, CSP, rate limits, dependency audit | Provenance / trusted publishing, SBOM, sandboxing, ASVS attestation | 🔨 Security layer and release provenance / checksum / SBOM tooling shipped; Argon2id planned |
 | Developer experience | Hot reload, lint / format, test runner, docs | One-command dev (database + queue + mail seeded), agent-friendly docs, codemods, latency simulator | 🔨 Test + docs standards shipped; one-command dev planned |
 
 ### Priority order
