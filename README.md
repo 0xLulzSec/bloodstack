@@ -37,15 +37,15 @@ The phased plan for getting there lives in [ROADMAP.md](ROADMAP.md).
 
 ## Ecosystem map
 
-| Project | What it is | Layer it builds |
-|---|---|---|
-| **Vena** | Full-stack web framework in pure Blood, in the spirit of Next.js: file routing + codegen, SSR/SSG, typed API routes with OpenAPI, SQLite/Postgres, auth + CSRF + rate limiting, persistent queues, channels/LiveView/cluster, HTTP/2 with in-binary TLS 1.3, JS/TS client and framework adapters | Full-stack framework, template/session/CSRF layer |
-| **astro-blood** | Astro rewritten in pure Blood: content-focused static site generation with components and islands | Static site generation |
-| **Blood Symphony** | Music composition and orchestration on top of Blood's `pkg/audio` synth/DSP basics: scores, instruments, rendering | DAW/sequencer/composition layer |
-| **vena-crypto** | Practical crypto tooling for the Vena ecosystem (standard AES-256-GCM plus a Blood-only format), served by the Vena binary itself | Applied crypto tooling |
-| **API tooling** | Live scraper REST API pattern in Blood with httpcloak FFI, Swagger docs, OpenAPI 3.1, Docker/PaaS deploy, upstream-block detection with partial fallback | Anti-bot HTTP client, resilient scraper API pattern |
+| Layer | What it covers |
+|---|---|
+| **Full-stack framework layer** | File routing + codegen, SSR/SSG, typed API routes with OpenAPI, SQLite/Postgres, auth + CSRF + rate limiting, persistent queues, channels/LiveView/cluster, HTTP/2 with in-binary TLS 1.3, JS/TS client and framework adapters |
+| **SSG layer** | Content-focused static site generation with components and islands |
+| **Audio layer** | Music composition and orchestration on top of Blood's `pkg/audio` synth/DSP basics: scores, instruments, rendering |
+| **Crypto layer** | Practical applied crypto tooling (standard AES-256-GCM plus a Blood-only format) |
+| **API tooling layer** | Live REST API pattern in Blood: Swagger docs, OpenAPI 3.1, Docker/PaaS deploy, resilient upstream handling with partial fallback |
 
-Each project lives in its own repository and releases independently. This repository is the umbrella: ecosystem map, roadmap, standards, and contribution guide.
+Each layer ships as focused, independently released packages. This repository is the umbrella: ecosystem map, roadmap, standards, and contribution guide.
 
 ## Roadmap: planned packages
 
@@ -81,7 +81,7 @@ blood test
 blood run
 ```
 
-Then pick a Bloodstack project from the ecosystem map above and follow its README. Vena is the recommended entry point for web applications.
+Then pick a layer from the ecosystem map above and follow its package documentation. The full-stack framework layer is the recommended entry point for web applications.
 
 > **Pre-alpha warning:** Blood itself is early pre-alpha, will change a lot, and offers no backward compatibility before 1.0. Its cryptography and TLS are unaudited upstream. Bloodstack inherits those caveats — evaluate accordingly, pin your toolchain, and read each project's stated limitations.
 

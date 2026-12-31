@@ -20,7 +20,7 @@ The planned packages below were scoped against the official `anomalyco/blood` re
 Establish Bloodstack as the named home of the application layer.
 
 - [x] Umbrella repository: ecosystem map, vision & mission, standards, contribution guide
-- [x] Ecosystem projects identified and mapped: Vena, astro-blood, Blood Symphony, vena-crypto, API tooling
+- [x] Ecosystem layers identified and mapped: full-stack framework, SSG, audio, crypto, API tooling
 - [x] Package inventory scoped against the official Blood repository tree
 - [ ] Logo and visual identity
 - [ ] Submit Bloodstack and each project to awesome-blood / HOL Blood Registry
@@ -28,13 +28,13 @@ Establish Bloodstack as the named home of the application layer.
 
 ## Phase 1 — Core packages
 
-Extract and harden the web-application core that every product needs, starting from what Vena already proves in production shape.
+Extract and harden the web-application core that every product needs, in production shape.
 
-- [x] **Full-stack web framework** — Vena: file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
-- [x] **Static site generation** — astro-blood
-- [x] **Applied crypto tooling** — vena-crypto
+- [x] **Full-stack framework layer** — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
+- [x] **SSG layer** — static site generation
+- [x] **Crypto layer** — applied crypto tooling
 - [ ] Template engine (Jinja/Mustache-class), standalone
-- [ ] CSRF + session auth as a standalone package (extracted from Vena)
+- [ ] CSRF + session auth as a standalone package
 - [ ] OAuth2 / OIDC / SAML
 - [ ] GraphQL server + client
 - [ ] ORM on top of `sql` / `pg` / `bsqlite`
@@ -44,8 +44,8 @@ Extract and harden the web-application core that every product needs, starting f
 
 The modern media stack and the AI runtime Blood does not ship yet.
 
-- [x] **Music composition** — Blood Symphony on top of `pkg/audio`
-- [x] **Scraper REST API pattern** — API tooling (httpcloak FFI, Swagger/OpenAPI, Docker/PaaS)
+- [x] **Audio layer** — music composition on top of `pkg/audio`
+- [x] **API tooling layer** — REST API pattern (Swagger/OpenAPI, Docker/PaaS)
 - [ ] AVIF / HEIC decode + encode
 - [ ] MP3 / Opus / Vorbis / AAC / OGG codecs
 - [ ] MIDI read/write + playback
