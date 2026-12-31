@@ -112,7 +112,7 @@ Targets are ambitions with a plan, never presented as results.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Performance suite | 🗓️ Planned | Harness definition above; first committed run pending |
+| Performance suite | 🔨 In progress | First committed run 2026-12-31 (template + hashing, below); second-machine reproduction pending, so no metric is claimed yet |
 | Security properties | 🔨 In progress | Safe defaults shipped in the template and framework layers; automated property tests expanding |
 | Developer experience | 🔨 In progress | Quickstart published; clean-machine timing pending |
 | Footprint | 🗓️ Planned | Single-binary deploys shipped; measured table pending |
@@ -120,6 +120,53 @@ Targets are ambitions with a plan, never presented as results.
 This table is updated with every benchmark run. When a number appears
 here, its harness, hardware, versions, and raw output appear with it —
 wins and losses alike.
+
+## First results — 2026-12-31
+
+Harnesses and raw output: [benchmarks/](benchmarks/README.md),
+[benchmarks/results-2026-12-31.md](benchmarks/results-2026-12-31.md).
+Shared Linux VM (AMD EPYC 9D25, 4 vCPUs), Blood 0.0.28 release builds,
+Python 3.12.3, Jinja2 3.1.6. Seven interleaved rounds per side, warm-up
+first, in-process timing, correctness sample byte-identical on both
+sides. Machine load varied during the run, so read the per-round ratios
+alongside the medians.
+
+Template rendering: identical base/page templates and 50-user context
+(layout inheritance, loop, conditionals, filters, autoescaping;
+2,922-byte output) in the Blood template package and in Jinja2.
+
+| Metric (median ns/render) | Blood before tuning | Blood after tuning | Jinja2 | Verdict |
+|---|---:|---:|---:|---|
+| Cached template render | 1,460,645 | 278,222 | 665,798 | Lost before (2.04× slower per round); wins after (0.42×) |
+| Fresh parse + render | 1,383,637 | 298,688 | 6,064,851 | Win before and after (0.05× after) |
+
+The loss was chased, not filed away: the engine re-parsed template
+source on every render. It now compiles each template once on
+registration into a node tree with pre-parsed expressions and renders
+by walking the tree (package tests 18/18 green before and after, output
+unchanged). Cached rendering improved about 5× and moved ahead of
+Jinja2 on this workload.
+
+Hashing: pure-Blood SHA-256 / PBKDF2-HMAC-SHA256 against Python
+`hashlib` (OpenSSL), outputs identical including test vectors.
+
+| Metric (median ns/hash) | Blood | hashlib | Verdict |
+|---|---:|---:|---|
+| SHA-256, 64 KiB | 605,069 | 74,033 | Loss, 5.68× per round |
+| SHA-256, 64 B | 1,128 | 784 | Loss, 1.52× per round |
+| PBKDF2-HMAC-SHA256, 10k iterations | 27,276,350 | 5,700,235 | Loss, 6.29× per round |
+
+This loss is structural, with evidence: OpenSSL uses SHA-NI hardware
+instructions (present on this CPU); the Blood implementation is
+portable scalar code with no FFI. Constant-factor tuning cannot close
+a hardware gap. The honest options are a standard-library or FFI crypto
+bridge (pinned and documented, per our rules) or accepting the
+portability trade-off — and until one ships, this table keeps showing
+the loss.
+
+These are first-run numbers on one shared machine. Per the exit
+criteria above, no metric is claimed until reproduced on a second
+machine or by a second person.
 
 ## Challenging a result
 

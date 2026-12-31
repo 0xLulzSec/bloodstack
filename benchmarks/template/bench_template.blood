@@ -1,0 +1,101 @@
+namespace tpl_bench
+
+
+fn base_src() -> str {
+    "<html><head><title>{% block title %}Default{% endblock %}</title></head><body><nav>{{ site | upper }}</nav>{% block content %}{% endblock %}<footer>{{ users | length }} users</footer></body></html>".clone()
+}
+
+fn page_src() -> str {
+    "{% extends \"base\" %}{% block title %}{{ title }}{% endblock %}{% block content %}<h1>{{ title | upper }}</h1><ul>{% for u in users %}<li>{{ loop.index }}. {{ u.name }} - {{ u.role }}{% if u.admin %} (admin){% endif %} [{{ u.score }}]</li>{% endfor %}</ul>{% endblock %}".clone()
+}
+
+fn make_ctx() -> Map<str, bloodstack_template.Value> {
+    let users = Vec.new<bloodstack_template.Value>()
+    let i: u64 = 0
+    loop {
+        if i >= 50 { break }
+        let m = Map.new<str, bloodstack_template.Value>()
+        m.insert("name", bloodstack_template.text("User ${i} <tag> & Co"))
+        m.insert("role", bloodstack_template.text(if i % 3 == 0 { "editor" } else { "viewer" }))
+        m.insert("admin", bloodstack_template.boolean(i % 10 == 0))
+        m.insert("score", bloodstack_template.int((100 - i).to_i64()))
+        users.push(.Map(m))
+        i = i + 1
+    }
+    let c = bloodstack_template.ctx()
+    c.insert("site", bloodstack_template.text("bloodstack"))
+    c.insert("title", bloodstack_template.text("Team & Roles"))
+    c.insert("users", bloodstack_template.list(users))
+    c
+}
+
+fn now_ns() -> i64 needs { std.sys.Clock } {
+    std.sys.Clock.wall().ns
+}
+
+fn fnv(s: str) -> u64 {
+    let h: u64 = 0
+    let i: u64 = 0
+    loop {
+        if i >= s.len() { break }
+        h = (h * 31 + s.byte(i).to_u64()) % 1000000007
+        i = i + 1
+    }
+    h
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
+    let c = make_ctx()
+    let e = bloodstack_template.Engine.new()
+    e.add("base", base_src())
+    e.add("page", page_src())
+    let sample = match e.render("page", c) { .Ok(v) => v, .Err(m) => "ERR:${m}" }
+    std.sys.Stdio.write_out("sample_len=${sample.len()} sample_fnv=${fnv(sample)}\n")?
+    std.sys.Stdio.write_out("sample=${sample}\n")?
+
+    // cached/registered template, render loop
+    let warm: u64 = 0
+    loop {
+        if warm >= 200 { break }
+        let r = e.render("page", c)
+        warm = warm + 1
+    }
+    let n: u64 = 3000
+    let total: u64 = 0
+    let t0 = now_ns()
+    let i: u64 = 0
+    loop {
+        if i >= n { break }
+        let r = e.render("page", c)
+        total = total + (match r { .Ok(v) => v.len(), .Err(_) => 0 })
+        i = i + 1
+    }
+    let t1 = now_ns()
+    std.sys.Stdio.write_out("cached_ns_per_render=${(t1 - t0) / n.to_i64()} total_len=${total}\n")?
+
+    // fresh parse+render each time
+    let warm2: u64 = 0
+    loop {
+        if warm2 >= 50 { break }
+        let e2 = bloodstack_template.Engine.new()
+        e2.add("base", base_src())
+        e2.add("page", page_src())
+        let r = e2.render("page", c)
+        warm2 = warm2 + 1
+    }
+    let n2: u64 = 1000
+    let total2: u64 = 0
+    let t2 = now_ns()
+    let j: u64 = 0
+    loop {
+        if j >= n2 { break }
+        let e2 = bloodstack_template.Engine.new()
+        e2.add("base", base_src())
+        e2.add("page", page_src())
+        let r = e2.render("page", c)
+        total2 = total2 + (match r { .Ok(v) => v.len(), .Err(_) => 0 })
+        j = j + 1
+    }
+    let t3 = now_ns()
+    std.sys.Stdio.write_out("fresh_ns_per_render=${(t3 - t2) / n2.to_i64()} total_len=${total2}\n")?
+}
