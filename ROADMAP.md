@@ -6,12 +6,12 @@
 
 ## Mission
 
-1. **Build the missing application layer in pure Blood** — frameworks, media, AI, integrations, tools, registry — as focused, independently released packages; FFI only as a pinned, documented, replaceable bridge.
+1. **Build the application layer in pure Blood** — frameworks, media, AI, integrations, tools, registry — as focused, independently released packages; FFI only as a pinned, documented, replaceable bridge.
 2. **Ship production-shaped software, not demos** — single-binary deploy, documentation, tests, benchmarks with methodology, honest status including losses.
 3. **Set the standard for the Blood ecosystem** — MIT, semver, changelogs stating the tested Blood toolchain version, awesome-blood listing for every project.
 4. **Grow the community that maintains it** — open contributors, open sponsors, public roadmap, coordinated releases.
 
-The gaps below were verified against the official `anomalyco/blood` repository tree in December 2026 (zero hits for each item). The roadmap is phased: each phase builds on the previous one, and items move from **Planned** to **In progress** to **Shipped** as projects land.
+The planned packages below were scoped against the official `anomalyco/blood` repository tree in December 2026. The roadmap is phased: each phase builds on the previous one, and items move from **Planned** to **In progress** to **Shipped** as projects land.
 
 ---
 
@@ -21,7 +21,7 @@ Establish Bloodstack as the named home of the application layer.
 
 - [x] Umbrella repository: ecosystem map, vision & mission, standards, contribution guide
 - [x] Ecosystem projects identified and mapped: Vena, astro-blood, Blood Symphony, vena-crypto, API tooling
-- [x] Verified gap inventory against the official Blood repository tree
+- [x] Package inventory scoped against the official Blood repository tree
 - [ ] Logo and visual identity
 - [ ] Submit Bloodstack and each project to awesome-blood / HOL Blood Registry
 - [ ] Sponsor links live in umbrella and project repositories
@@ -92,4 +92,4 @@ Make Blood pleasant to develop in, and Bloodstack packages trivial to publish an
 2. Every release states the tested Blood toolchain version.
 3. Benchmarks publish methodology and losses, not only wins.
 4. MIT, semver, docs, tests, awesome-blood listing — no exceptions.
-5. Phases are order, not walls: a contribution that fills a later-phase gap early is welcome.
+5. Phases are order, not walls: a contribution that ships a later-phase package early is welcome.

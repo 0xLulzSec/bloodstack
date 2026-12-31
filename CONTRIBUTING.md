@@ -5,8 +5,8 @@ Bloodstack is the application layer for Blood Lang: frameworks, integrations, me
 ## Before you start
 
 - Install Blood and note your toolchain version (`blood --version`). Blood is pre-alpha and breaks compatibility freely; every Bloodstack project states the version it was tested against.
-- Check the [ROADMAP](ROADMAP.md): the most valuable contributions fill a verified gap or harden a shipped project.
-- For a new package, open an issue first describing the gap it fills, the pure-Blood vs FFI split, and the API surface. This avoids duplicate work across the ecosystem.
+- Check the [ROADMAP](ROADMAP.md): the most valuable contributions ship a planned package or harden a shipped project.
+- For a new package, open an issue first describing the package it adds, the pure-Blood vs FFI split, and the API surface. This avoids duplicate work across the ecosystem.
 
 ## Standards
 

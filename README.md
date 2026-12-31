@@ -21,7 +21,7 @@ Blood's foundation is already remarkably complete for a pre-alpha language. Our 
 
 ## Mission
 
-1. **Build the missing application layer in pure Blood.** Frameworks, template/session/auth, media codecs, ASR/TTS and inference, email/queues/payments/i18n, office documents, browser automation, debugger, and registry publishing — each as a focused, independently released package. FFI only as a pinned, documented, replaceable bridge where no pure implementation exists yet.
+1. **Build the application layer in pure Blood.** Frameworks, template/session/auth, media codecs, ASR/TTS and inference, email/queues/payments/i18n, office documents, browser automation, debugger, and registry publishing — each as a focused, independently released package. FFI only as a pinned, documented, replaceable bridge where no pure implementation exists yet.
 2. **Ship production-shaped software, not demos.** Every project is deployable as a single native binary (or WASM), documented, tested, benchmarked with methodology, and honest about what is proven versus experimental — including the metrics we lose.
 3. **Set the standard for the Blood ecosystem.** MIT license, semantic versioning, changelogs that state the tested Blood toolchain version, and an awesome-blood listing for every project — so Bloodstack quality is predictable before you read a line of code.
 4. **Grow the community that maintains it.** Open contributors, open sponsors, public roadmap, and coordinated releases — because an ecosystem layer is only as durable as the people who keep it current while Blood itself moves fast.
@@ -37,7 +37,7 @@ The phased plan for getting there lives in [ROADMAP.md](ROADMAP.md).
 
 ## Ecosystem map
 
-| Project | What it is | Fills which gap |
+| Project | What it is | Layer it builds |
 |---|---|---|
 | **Vena** | Full-stack web framework in pure Blood, in the spirit of Next.js: file routing + codegen, SSR/SSG, typed API routes with OpenAPI, SQLite/Postgres, auth + CSRF + rate limiting, persistent queues, channels/LiveView/cluster, HTTP/2 with in-binary TLS 1.3, JS/TS client and framework adapters | Full-stack framework, template/session/CSRF layer |
 | **astro-blood** | Astro rewritten in pure Blood: content-focused static site generation with components and islands | Static site generation |
@@ -47,9 +47,9 @@ The phased plan for getting there lives in [ROADMAP.md](ROADMAP.md).
 
 Each project lives in its own repository and releases independently. This repository is the umbrella: ecosystem map, roadmap, standards, and contribution guide.
 
-## Roadmap: the verified gaps
+## Roadmap: planned packages
 
-The following gaps were verified against the official `anomalyco/blood` repository tree (December 2026) — zero hits for each. Bloodstack's roadmap targets them in application-layer order. See [ROADMAP.md](ROADMAP.md) for detail and status.
+The following planned packages were scoped against the official `anomalyco/blood` repository tree (December 2026). Bloodstack builds them in application-layer order. See [ROADMAP.md](ROADMAP.md) for detail and status.
 
 - **Media** — AVIF/HEIC, MP3/Opus/Vorbis/AAC/OGG, MIDI, MP4/H.264/WebM/MKV, camera/microphone capture
 - **AI/ML** — ASR (Whisper-class), TTS, ONNX runtime bindings, a real inference engine (upstream `gguf` is a header parser only), training utilities
@@ -87,7 +87,7 @@ Then pick a Bloodstack project from the ecosystem map above and follow its READM
 
 ## Contributing
 
-Contributions are welcome across all Bloodstack projects — code, documentation, benchmarks, and new packages that fill a roadmap gap. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and standards.
+Contributions are welcome across all Bloodstack projects — code, documentation, benchmarks, and new packages from the roadmap. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and standards.
 
 ## Sponsors
 
