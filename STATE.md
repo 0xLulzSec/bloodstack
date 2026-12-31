@@ -2,22 +2,58 @@
 
 Consolidated tracking file for every wave, package, and blocker.
 [ROADMAP.md](ROADMAP.md) is the plan; this file is the snapshot of where
-things actually stand. Nothing is claimed here before it is proven:
-a package counts as **shipped** only when it is public on GitHub with
-README, changelog, and a test suite; anything local-only is
-**in flight**, however complete it looks on disk.
+things actually stand. Nothing is claimed here before it is proven.
 
-- **Snapshot:** 2026-12-31 ~13:05 WIB (06:05 UTC), taken mid-swarm —
+**Shipped gate (2026-12-31):** a package is **✅ Shipped** only with
+public repository + green public CI on the tagged commit + git tag +
+published release + `SHA256SUMS` checksums manifest, all publicly
+checkable. Full definition, evidence, and owner checklist:
+[docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md). **No package meets the
+full gate yet, so none is labeled Shipped** — earlier "shipped"
+wording in the wave notes below is superseded by this gate: read it
+as Published (pre-release) for public packages and In progress for
+local ones. No package repository carries a public CI workflow,
+tag, release, or checksums manifest yet.
+
+- **Snapshot:** 2026-12-31 ~13:40 WIB (06:40 UTC), taken mid-swarm —
   new package directories were still appearing while this was written,
   so in-flight rows may already be stale. Re-verify before acting.
-- **Umbrella:** `0xLulzSec/bloodstack`, branch `main`,
-  head at snapshot `1521e88322eabc4087ede1ecbe136afcdeb5f772`
-  ("Docs: documentation index, getting started, package guides…").
-  This file is the commit that follows it.
+- **Umbrella:** `0xLulzSec/bloodstack`, branch `main`, head before
+  this sync `21cf3bd0d19c` (benchmark tuning round; the prior
+  "Wave 2 shipped" label at `a0db76088680` is superseded by the
+  gate above). This sync is the commit that follows it.
+- **Public packages (15), heads verified 2026-12-31:**
+  `blood-security` 0.3.0 `efedede`, `bloodstack-ai` 0.1.0 `f35ef6e`,
+  `bloodstack-auth` 0.3.0 `1b768ed`, `bloodstack-dbtools` 0.1.0
+  `d1ae202`, `bloodstack-deploy` 0.1.0 `0e18975`,
+  `bloodstack-i18n` 0.2.0 `11bce5f`, `bloodstack-mail` 0.2.0
+  `0a47522`, `bloodstack-orm` 0.2.0 `68b55f7`, `bloodstack-otel`
+  0.1.0 `c0f3f5c`, `bloodstack-queue` 0.3.0 `38a154f`,
+  `bloodstack-realtime` 0.1.0 `a2b18a2`, `bloodstack-release`
+  0.1.0 `4eeec86`, `bloodstack-rpc` 0.1.0 `8248221`,
+  `bloodstack-template` 0.2.0 `4459ad4`, `bloodstack-workflow`
+  0.1.0 `2447883`. All 📦 Published (pre-release). Repositories for
+  `bloodstack-edge`, `bloodstack-sso`, and `bloodstack-sync` were
+  created 2026-12-31 but were empty when checked (409, no commits);
+  they remain 🔨 In progress until content lands.
+- **Private CI evidence:** run 2026-12-31T06:16:12Z on a dedicated
+  machine, Blood 0.0.28, `blood check` + `blood test`, 32 local
+  packages: 23 pass, 8 fail, 1 skipped. Public-package failures to
+  chase first: `bloodstack-dbtools`, `bloodstack-mail`,
+  `bloodstack-orm` (test), `bloodstack-rpc`. Local failures:
+  `bloodstack-graphql`, `bloodstack-lint`, `bloodstack-search`,
+  `bloodstack-ssh`. Private evidence satisfies no gate item; the
+  umbrella documentation-integrity workflow
+  (`.github/workflows/ci.yml`) is prepared locally but the snapshot
+  integration cannot write workflow files (403, 2026-12-31), so it
+  awaits an owner push; a package workflow template is
+  in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md), unproven in public
+  CI until its first green run.
 - **Toolchain:** Blood 0.0.28 (pre-alpha, no compatibility guarantee;
   upstream cryptography and TLS unaudited — stated in every README).
-- **Labels:** ✅ shipped (public) · 🔨 in flight (local, unpushed or
-  unverified) · 🗓️ planned (roadmap only) · ⚠️ blocker / caveat.
+- **Labels:** ✅ shipped (full gate) · 📦 published (pre-release,
+  public, gate incomplete) · 🔨 in progress (local, or red CI) ·
+  🗓️ planned (roadmap only) · ⚠️ blocker / caveat.
 
 ## Waves
 

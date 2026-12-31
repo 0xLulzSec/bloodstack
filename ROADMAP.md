@@ -24,10 +24,13 @@ Every item carries an honest status. Nothing is claimed before it is proven.
 
 | Label | Meaning |
 |---|---|
-| ✅ Shipped | Released, tested against a stated Blood version, documented |
-| 🔨 In progress | Being built now; usable parts marked experimental |
+| ✅ Shipped | Public repo + green public CI on the tagged commit + git tag + published release + `SHA256SUMS` manifest, all publicly checkable ([gate](docs/CI-EVIDENCE.md)) |
+| 📦 Published (pre-release) | Public repository exists; the shipped gate is not yet fully met |
+| 🔨 In progress | Local only, or public with a red CI result to chase; usable parts marked experimental |
 | 🗓️ Planned | Scoped, phased, not started |
 | ⚠️ Experimental | Works, but may change without notice |
+
+**As of 2026-12-31, no package meets the full shipped gate, so none is labeled Shipped** — fifteen are Published (pre-release), the rest In progress. Three further repositories (`bloodstack-edge`, `bloodstack-sso`, `bloodstack-sync`) were created on 2026-12-31 but were still empty when checked, so they stay In progress until content lands. Evidence and the owner checklist: [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md).
 
 Each phase ends with **exit criteria**: the verifiable conditions that must hold before the phase is called done. Phases are order, not walls — a contribution that ships a later-phase package early is welcome.
 
@@ -35,7 +38,7 @@ Planned packages were scoped against the official `anomalyco/blood` repository t
 
 ---
 
-## Phase 0 — Umbrella foundation ✅
+## Phase 0 — Umbrella foundation 🔨
 
 Establish Bloodstack as the named, trusted home of the application layer.
 
@@ -45,24 +48,24 @@ Establish Bloodstack as the named, trusted home of the application layer.
 - [ ] Submit Bloodstack to awesome-blood / HOL Blood Registry
 - [ ] Sponsor links live in umbrella and package repositories
 
-**Exit criteria:** a newcomer can land on this repository and answer, in one page: what Bloodstack is, what is shipped versus planned, what standard every package meets, and how to contribute or sponsor.
+**Exit criteria:** a newcomer can land on this repository and answer, in one page: what Bloodstack is, what is published versus planned, what standard every package meets, and how to contribute or sponsor.
 
 ## Phase 1 — Core packages 🔨
 
 The web-application core every product needs, in production shape.
 
-- [x] ✅ Full-stack framework layer — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
-- [x] ✅ Static site generation layer
-- [x] ✅ Crypto tooling layer (audit status stated honestly; see Security in README)
-- [x] ✅ Template engine — autoescape, filters, loops, inheritance, includes; test suite in-repo
-- [x] ✅ CSRF + session auth as a standalone package — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): signed session cookies, synchronizer + double-submit CSRF, Origin / Fetch Metadata checks
-- [x] ✅ OAuth2 / OIDC — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): authorization code + PKCE (S256), OIDC discovery, ID-token verification (HS256 / EdDSA)
-- [ ] 🗓️ SAML
-- [ ] 🗓️ GraphQL server + client
-- [x] ✅ ORM — [`bloodstack-orm`](https://github.com/0xLulzSec/bloodstack-orm): SQLite query builder + model layer, schema builder, migrations, relations, transactions; values always bound parameters, never interpolated
+- [x] 📦 Full-stack framework layer (Published, pre-release) — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
+- [x] 📦 Static site generation layer (Published, pre-release)
+- [x] 📦 Crypto tooling layer (Published, pre-release) (audit status stated honestly; see Security in README)
+- [x] 📦 Template engine (Published, pre-release; `bloodstack-template` 0.2.0, head `4459ad4`, private CI PASS 46) — autoescape, filters, loops, inheritance, includes; test suite in-repo
+- [x] 📦 CSRF + session auth as a standalone package (Published, pre-release) — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): signed session cookies, synchronizer + double-submit CSRF, Origin / Fetch Metadata checks
+- [x] 📦 OAuth2 / OIDC (Published, pre-release; `bloodstack-auth` 0.3.0, head `1b768ed`, private CI PASS 40) — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): authorization code + PKCE (S256), OIDC discovery, ID-token verification (HS256 / EdDSA)
+- [ ] 🔨 SAML — messages implemented in `bloodstack-auth` (public) and `bloodstack-sso` (local, private CI PASS 21); gate not met
+- [ ] 🔨 GraphQL server + client — `bloodstack-graphql` 0.1.0 local only, private CI **FAIL** to chase
+- [x] 📦 ORM (Published, pre-release; private CI **FAIL** on test to chase) — [`bloodstack-orm`](https://github.com/0xLulzSec/bloodstack-orm): SQLite query builder + model layer, schema builder, migrations, relations, transactions; values always bound parameters, never interpolated
 - [ ] 🗓️ ORM backends beyond SQLite (`pg` / Postgres)
-- [x] ✅ Security layer — [`blood-security`](https://github.com/0xLulzSec/blood-security): scrypt / PBKDF2 password hashing, SHA-256 / HMAC, CSRF, signed sessions, rate limiting, security headers, input validation + output encoding
-- [ ] 🗓️ Coordinated releases: semver + changelog + tested-toolchain note + checksums for every package
+- [x] 📦 Security layer (Published, pre-release; `blood-security` 0.3.0, head `efedede`) — [`blood-security`](https://github.com/0xLulzSec/blood-security): scrypt / PBKDF2 password hashing, SHA-256 / HMAC, CSRF, signed sessions, rate limiting, security headers, input validation + output encoding
+- [ ] 🗓️ Coordinated releases: semver + changelog + tested-toolchain note + public CI + tag + release + `SHA256SUMS` for every package — the shipped gate; owner checklist in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md)
 
 **Exit criteria:** every Phase 1 package installs from a documented source, passes its `blood test` suite on the stated toolchain, ships a changelog, and is publicly listed. A new web product can be built end-to-end in Blood without leaving the ecosystem.
 
@@ -70,8 +73,8 @@ The web-application core every product needs, in production shape.
 
 The modern media stack and the AI runtime, native to Blood.
 
-- [x] ✅ Audio layer — music composition on Blood's synth/DSP basics
-- [x] ✅ API tooling layer — REST API pattern (Swagger/OpenAPI, Docker/PaaS)
+- [x] 📦 Audio layer (Published, pre-release) — music composition on Blood's synth/DSP basics
+- [x] 📦 API tooling layer (Published, pre-release) — REST API pattern (Swagger/OpenAPI, Docker/PaaS)
 - [ ] 🗓️ AVIF / HEIC decode + encode
 - [ ] 🗓️ MP3 / Opus / Vorbis / AAC / OGG codecs
 - [ ] 🗓️ MIDI read/write + playback
@@ -89,18 +92,18 @@ The modern media stack and the AI runtime, native to Blood.
 
 The integrations real products bill, notify, and localize with.
 
-- [x] ✅ Email: SMTP send — [`bloodstack-mail`](https://github.com/0xLulzSec/bloodstack-mail): text + HTML mail, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN / LOGIN
-- [ ] 🗓️ Email: IMAP read
-- [x] ✅ Queues: persistent job queue — [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue): WAL persistence, lease / ack, exponential-backoff retry, dead-lettering, delayed jobs, worker loop
-- [ ] 🗓️ Queues: Kafka / AMQP clients
+- [x] 📦 Email: SMTP send (Published, pre-release) — [`bloodstack-mail`](https://github.com/0xLulzSec/bloodstack-mail): text + HTML mail, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN / LOGIN
+- [ ] 🔨 Email: IMAP read — implemented in `bloodstack-mail` 0.2.0 (public, head `0a47522`); private CI **FAIL** to chase
+- [x] 📦 Queues: persistent job queue (Published, pre-release; 0.3.0, head `38a154f`, private CI PASS 30) — [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue): WAL persistence, lease / ack, exponential-backoff retry, dead-lettering, delayed jobs, worker loop
+- [ ] 🔨 Queues: Kafka / AMQP wire codecs in `bloodstack-queue` (public); live-broker clients still planned
 - [ ] 🗓️ MySQL / MongoDB / Elasticsearch clients
-- [ ] 🗓️ Payments (hosted checkout, subscriptions, webhooks)
-- [x] ✅ i18n / locale — [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n): JSON catalogs, fallback chain, plural rules, interpolation, number / date / time / currency formatting (`id-ID`, `en-US`, generic rules for other locales)
-- [ ] 🗓️ gettext catalogs
-- [ ] 🗓️ SSH / FTP / LDAP / WebRTC
+- [ ] 🔨 Payments — `bloodstack-payments` 0.1.0 local only, private CI PASS 24; hosted checkout/subscriptions/webhooks still to build
+- [x] 📦 i18n / locale (Published, pre-release; 0.2.0, head `11bce5f`, private CI PASS 33) — [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n): JSON catalogs, fallback chain, plural rules, interpolation, number / date / time / currency formatting (`id-ID`, `en-US`, generic rules for other locales)
+- [x] 📦 gettext catalogs — in `bloodstack-i18n` (public)
+- [ ] 🔨 SSH — `bloodstack-ssh` 0.1.0 local only, private CI **FAIL** to chase; FTP / LDAP / WebRTC still planned
 - [ ] 🗓️ Bluetooth / USB / serial
 - [ ] 🗓️ DOCX / XLSX / PPTX read + write
-- [ ] 🗓️ Full PDF rendering
+- [ ] 🔨 PDF — `bloodstack-pdf` 0.1.0 local only (writer + basic parser, private CI PASS 18); full rendering still planned
 
 **Exit criteria:** a typical SaaS checklist — send email, take payment, queue jobs, localize UI, export documents — is covered by Bloodstack packages with integration tests against real services, and credentials handled only through declared capabilities.
 
@@ -121,18 +124,18 @@ Make Blood pleasant to develop in, and Bloodstack packages trivial to publish, v
 
 ---
 
-## Wave 2 — shipped packages ✅
+## Wave 2 — published packages 📦
 
-Eight further packages shipped as public repositories, each in pure Blood with its own tests and documentation:
+Eight further packages published as public repositories (pre-release; shipped gate not yet met), each in pure Blood with its own tests and documentation. Private-CI results from 2026-12-31 are noted; public CI, tags, releases, and checksums are still to come for every one:
 
-- [x] ✅ [`bloodstack-rpc`](https://github.com/0xLulzSec/bloodstack-rpc) ([`8248221`](https://github.com/0xLulzSec/bloodstack-rpc/commit/8248221)) — typed server functions: procedure registry with input/output schemas, runtime validation, auth requirements, and generated typed client stubs from the same registry
-- [x] ✅ [`bloodstack-otel`](https://github.com/0xLulzSec/bloodstack-otel) ([`c0f3f5c`](https://github.com/0xLulzSec/bloodstack-otel/commit/c0f3f5c)) — observability: traces/spans, metrics, and structured logs with export payload builders and context propagation; deterministic, caller-supplied time and transport
-- [x] ✅ [`bloodstack-realtime`](https://github.com/0xLulzSec/bloodstack-realtime) ([`a2b18a2`](https://github.com/0xLulzSec/bloodstack-realtime/commit/a2b18a2)) — realtime rooms, presence, and pub/sub core with heartbeat, bounded per-connection outboxes, backpressure policies, and a frame codec; transport-agnostic
-- [x] ✅ [`bloodstack-ai`](https://github.com/0xLulzSec/bloodstack-ai) ([`f35ef6e`](https://github.com/0xLulzSec/bloodstack-ai/commit/f35ef6e)) — AI layer: tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, and an eval harness
-- [x] ✅ [`bloodstack-workflow`](https://github.com/0xLulzSec/bloodstack-workflow) ([`2447883`](https://github.com/0xLulzSec/bloodstack-workflow/commit/2447883)) — durable workflow engine: ordered steps, append-only event log with replay, exponential-backoff retries, saga compensation, timers, and signals
-- [x] ✅ [`bloodstack-dbtools`](https://github.com/0xLulzSec/bloodstack-dbtools) ([`d1ae202`](https://github.com/0xLulzSec/bloodstack-dbtools/commit/d1ae202)) — database snapshot, branch, and backup tooling: file-copy branching with manifests, checksum-verified backup/restore, migration ledger with drift detection, schema-dump diff
-- [x] ✅ [`bloodstack-deploy`](https://github.com/0xLulzSec/bloodstack-deploy) ([`0e18975`](https://github.com/0xLulzSec/bloodstack-deploy/commit/0e18975)) — preview deploy tooling: preview environment naming, container image-config generation, healthchecks, rollback plans, and deploy manifest validation
-- [x] ✅ [`bloodstack-release`](https://github.com/0xLulzSec/bloodstack-release) ([`4eeec86`](https://github.com/0xLulzSec/bloodstack-release/commit/4eeec86)) — release and supply-chain tooling: checksum manifests, software bills of materials, provenance attestations, and semantic-version / changelog tooling
+- [x] 📦 [`bloodstack-rpc`](https://github.com/0xLulzSec/bloodstack-rpc) ([`8248221`](https://github.com/0xLulzSec/bloodstack-rpc/commit/8248221)) — typed server functions: procedure registry with input/output schemas, runtime validation, auth requirements, and generated typed client stubs from the same registry — private CI **FAIL** to chase
+- [x] 📦 [`bloodstack-otel`](https://github.com/0xLulzSec/bloodstack-otel) ([`c0f3f5c`](https://github.com/0xLulzSec/bloodstack-otel/commit/c0f3f5c)) — observability: traces/spans, metrics, and structured logs with export payload builders and context propagation; deterministic, caller-supplied time and transport — private CI PASS 24
+- [x] 📦 [`bloodstack-realtime`](https://github.com/0xLulzSec/bloodstack-realtime) ([`a2b18a2`](https://github.com/0xLulzSec/bloodstack-realtime/commit/a2b18a2)) — realtime rooms, presence, and pub/sub core with heartbeat, bounded per-connection outboxes, backpressure policies, and a frame codec; transport-agnostic — private CI PASS 36
+- [x] 📦 [`bloodstack-ai`](https://github.com/0xLulzSec/bloodstack-ai) ([`f35ef6e`](https://github.com/0xLulzSec/bloodstack-ai/commit/f35ef6e)) — AI layer: tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, and an eval harness — private CI PASS 27
+- [x] 📦 [`bloodstack-workflow`](https://github.com/0xLulzSec/bloodstack-workflow) ([`2447883`](https://github.com/0xLulzSec/bloodstack-workflow/commit/2447883)) — durable workflow engine: ordered steps, append-only event log with replay, exponential-backoff retries, saga compensation, timers, and signals — private CI PASS 22
+- [x] 📦 [`bloodstack-dbtools`](https://github.com/0xLulzSec/bloodstack-dbtools) ([`d1ae202`](https://github.com/0xLulzSec/bloodstack-dbtools/commit/d1ae202)) — database snapshot, branch, and backup tooling: file-copy branching with manifests, checksum-verified backup/restore, migration ledger with drift detection, schema-dump diff — private CI **FAIL** to chase
+- [x] 📦 [`bloodstack-deploy`](https://github.com/0xLulzSec/bloodstack-deploy) ([`0e18975`](https://github.com/0xLulzSec/bloodstack-deploy/commit/0e18975)) — preview deploy tooling: preview environment naming, container image-config generation, healthchecks, rollback plans, and deploy manifest validation — private CI PASS 35
+- [x] 📦 [`bloodstack-release`](https://github.com/0xLulzSec/bloodstack-release) ([`4eeec86`](https://github.com/0xLulzSec/bloodstack-release/commit/4eeec86)) — release and supply-chain tooling: checksum manifests, software bills of materials, provenance attestations, and semantic-version / changelog tooling — private CI PASS 24
 
 ---
 
@@ -146,17 +149,17 @@ to cover every row below in pure Blood, in one binary, with honest status.
 
 | Capability | Table stakes | Most-advanced differentiator | Bloodstack status |
 |---|---|---|---|
-| Rendering | SSR + SSG + CSR per route, streaming | Islands / partial hydration, resumability, HTML-over-wire mode, compiler auto-memoization | 🔨 SSR/SSG + islands shipped; per-route modes, streaming, resumability planned |
-| API / types | Typed RPC / server functions + runtime validation, OpenAPI export | End-to-end types database → UI, generated clients, contract tests | ✅ Typed API + OpenAPI and typed server functions with generated client stubs shipped |
-| Data | Relational database, migrations, pooling, backups / PITR | Branching / preview databases, row-level tenant isolation, logical-replication sync, vector search | 🔨 SQLite ORM + migrations and database snapshot/branch/backup tooling shipped; Postgres backend, sync planned |
-| Auth | OAuth / OIDC, magic link, MFA, sessions | Passkey-first, organizations / RBAC / ABAC, SAML / SCIM, audit logs, ASVS L2 | 🔨 OAuth2 + PKCE, OIDC, sessions, CSRF shipped; passkeys, SAML / SCIM planned |
-| Async | Queue, cron, retries, dead-letter | Durable execution, sagas, human-in-the-loop waits, workflow versioning / replay UI | ✅ Persistent queue and durable workflow engine (event log, replay, saga compensation, timers, signals) shipped |
-| Realtime | WebSockets / SSE, presence | Rooms / CRDT collaboration, local-first offline writes, stateful edge objects | 🔨 Channels / LiveView and realtime rooms/presence/pub-sub shipped; CRDT + local-first planned |
-| AI | Streaming chat, tool calling, structured output | Tool-protocol client + server, agent loop with approval, evals, model gateway, generative UI | 🔨 Tool-protocol client core, schema pinning, tool-call approval gate, chat types, and eval harness shipped; streaming, gateway, generative UI planned |
-| Edge / deploy | Preview deploys, CDN, TLS, rollback | Isolate + container hybrid, multi-region, self-host parity, GitOps | 🔨 Single-binary + container deploy and preview deploy tooling (naming, image config, healthchecks, rollback plans) shipped; edge planned |
-| Observability | Traces / logs / metrics, error tracking | SLOs, real-user monitoring, LLM evals / cost, audit trail | 🔨 Traces/spans, metrics, and structured logs with export payloads shipped; error tracking, SLOs planned |
-| Security / supply chain | Strong password hashing, CSP, rate limits, dependency audit | Provenance / trusted publishing, SBOM, sandboxing, ASVS attestation | 🔨 Security layer and release provenance / checksum / SBOM tooling shipped; Argon2id planned |
-| Developer experience | Hot reload, lint / format, test runner, docs | One-command dev (database + queue + mail seeded), agent-friendly docs, codemods, latency simulator | 🔨 Test + docs standards shipped; one-command dev planned |
+| Rendering | SSR + SSG + CSR per route, streaming | Islands / partial hydration, resumability, HTML-over-wire mode, compiler auto-memoization | 🔨 SSR/SSG + islands published (pre-release); per-route modes, streaming, resumability planned |
+| API / types | Typed RPC / server functions + runtime validation, OpenAPI export | End-to-end types database → UI, generated clients, contract tests | 📦 Typed API + OpenAPI published; typed server functions with generated client stubs published, private CI **FAIL** to chase |
+| Data | Relational database, migrations, pooling, backups / PITR | Branching / preview databases, row-level tenant isolation, logical-replication sync, vector search | 🔨 SQLite ORM + migrations and database snapshot/branch/backup tooling published, both private CI **FAIL** to chase; Postgres backend, sync planned |
+| Auth | OAuth / OIDC, magic link, MFA, sessions | Passkey-first, organizations / RBAC / ABAC, SAML / SCIM, audit logs, ASVS L2 | 🔨 OAuth2 + PKCE, OIDC, sessions, CSRF, passkeys, SAML messages published; SCIM local (private CI PASS); SAML/SCIM gate not met |
+| Async | Queue, cron, retries, dead-letter | Durable execution, sagas, human-in-the-loop waits, workflow versioning / replay UI | 📦 Persistent queue and durable workflow engine (event log, replay, saga compensation, timers, signals) published (pre-release) |
+| Realtime | WebSockets / SSE, presence | Rooms / CRDT collaboration, local-first offline writes, stateful edge objects | 🔨 Channels / LiveView and realtime rooms/presence/pub-sub published; CRDT + local-first local (private CI PASS), not yet public |
+| AI | Streaming chat, tool calling, structured output | Tool-protocol client + server, agent loop with approval, evals, model gateway, generative UI | 🔨 Tool-protocol client core, schema pinning, tool-call approval gate, chat types, and eval harness published; generative UI local (private CI PASS); streaming, gateway planned |
+| Edge / deploy | Preview deploys, CDN, TLS, rollback | Isolate + container hybrid, multi-region, self-host parity, GitOps | 🔨 Single-binary + container deploy and preview deploy tooling (naming, image config, healthchecks, rollback plans) published; edge isolates local (private CI PASS), not yet public |
+| Observability | Traces / logs / metrics, error tracking | SLOs, real-user monitoring, LLM evals / cost, audit trail | 🔨 Traces/spans, metrics, and structured logs with export payloads published; error tracking, SLOs planned |
+| Security / supply chain | Strong password hashing, CSP, rate limits, dependency audit | Provenance / trusted publishing, SBOM, sandboxing, ASVS attestation | 🔨 Security layer and release provenance / checksum / SBOM tooling published; Argon2id in the security layer, gate not met |
+| Developer experience | Hot reload, lint / format, test runner, docs | One-command dev (database + queue + mail seeded), agent-friendly docs, codemods, latency simulator | 🔨 Test framework local (private CI PASS) + docs standards published; scaffolding CLI local; one-command dev planned |
 
 ### Priority order
 
@@ -179,14 +182,16 @@ plugins, formal verification of authorization, own realistic-workload
 benchmark suite with p99 reporting (see BENCHMARKS.md).
 
 Priority order refines the phases above; it does not replace them. An item
-moves to ✅ only with tests, documentation, and a stated toolchain version.
+moves to ✅ Shipped only through the full gate in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md):
+public CI green on the tagged commit, tag, release, and `SHA256SUMS`,
+with tests, documentation, and a stated toolchain version.
 
 ---
 
 ## Principles
 
 1. **Pure Blood first.** FFI bridges are pinned, documented, isolated, and replaceable — never silent.
-2. **Honest status.** Shipped, in progress, planned, experimental — labeled, with the tested toolchain version on every release.
+2. **Honest status.** Shipped (gated), published (pre-release), in progress, planned, experimental — labeled, with the tested toolchain version on every release.
 3. **Tests required.** No passing `blood test` suite, no release.
 4. **Reproducible benchmarks.** Methodology, hardware, wins and losses.
 5. **Safe by default.** Capability grants, safe defaults, audit honesty, responsible disclosure.
