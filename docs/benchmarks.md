@@ -145,9 +145,15 @@ about 1.9× faster cached (73,918 vs 140,012 ns/render median) and
 about 14× faster fresh (78,127 vs 1,105,138 ns/render median) than
 Jinja2 3.1.6 on that workload only — not a claim about other
 templates, context sizes, feature mixes, configurations, or
-machines. A later tuning round measured larger ratios on one
-machine; those stay provisional in BENCHMARKS.md until rerun
-interleaved against the comparator and reproduced. The first
+machines. Historical scope: a canonical rerun against template
+0.3.0 on the second machine (seven interleaved rounds, fresh
+comparator each round) found cached rendering regressed to
+615,431 vs 135,536 ns/render median — a 4.54× loss — so the
+cached win claim is withdrawn for the current package and the
+1.9× figure must not be quoted for 0.3.0. Fresh parse+render
+still wins on that workload, about 1.7× (627,400 vs 1,049,736
+ns/render median), not the earlier 14×. Detail in BENCHMARKS.md.
+The first
 run had lost the cached case (2.04× slower) before the engine
 learned to compile each template once on registration; that loss,
 and the fix, are recorded in BENCHMARKS.md.

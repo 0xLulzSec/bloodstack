@@ -49,15 +49,18 @@ available** — fastest under real workloads, safest by default, smallest
 to ship, and the best to build with. One language, one binary, every
 layer, with nothing left to stitch together. That sentence is the
 target, not a measured result, and no stack-wide "fastest" claim is
-made. Current measured evidence is narrower: on one stated template
-workload (466-byte base+page source, 50-user context, 2,922-byte
-output; compile-once cached render; median of seven interleaved
-rounds; Blood 0.0.28 vs Jinja2 3.1.6 on Python 3.13.5, reproduced on
-two machines) the template package measured about 1.9× faster cached
-and about 14× faster fresh on the second machine — while pure-Blood
-SHA-256/PBKDF2 still loses to OpenSSL's SHA-NI path at the measured
-sizes, gap narrowed but published. Detail and limits:
-[BENCHMARKS.md](BENCHMARKS.md).
+made. Current measured evidence is narrower, and mixed: on one
+stated template workload (466-byte base+page source, 50-user
+context, 2,922-byte output; compile-once cached render; median of
+seven interleaved rounds; Blood 0.0.28 vs Jinja2 3.1.6 on Python
+3.13.5, second machine) the earlier template package measured about
+1.9× faster cached and about 14× faster fresh — but a canonical
+rerun against template 0.3.0 found cached rendering regressed to a
+4.54× loss on that workload, so the cached win claim is withdrawn
+for the current package (fresh parse+render still wins, about
+1.7×). Pure-Blood SHA-256/PBKDF2 still loses to OpenSSL's SHA-NI
+path at the measured large-input sizes, gap narrowed but
+published. Detail and limits: [BENCHMARKS.md](BENCHMARKS.md).
 
 That target is pursued in the open, under rules that keep it honest:
 

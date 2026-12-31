@@ -216,7 +216,11 @@ output workload, median cached compile-once render was 73,918 vs
 workload — and median fresh parse+render was 78,127 vs 1,105,138
 ns/render, about 14× faster on that workload. No claim is made for
 other templates, context sizes, feature mixes, Jinja2 versions or
-configurations, or machines.
+configurations, or machines. Historical scope: this describes the
+package version measured in this run. A later canonical rerun
+against template 0.3.0 (below) found cached rendering regressed
+and withdrew the cached win claim for the current package; do not
+quote the 1.9× figure for 0.3.0.
 
 The PBKDF2 loss was chased on this machine before publishing: HMAC
 pad blocks were re-hashed every iteration. The security package now

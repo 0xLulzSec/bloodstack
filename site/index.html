@@ -165,7 +165,10 @@ committed, median of seven rounds, correctness checks pass, reproduced on a seco
 same verdict. Scoped claim: about 1.9× faster cached and about 14× faster fresh than Jinja2 3.1.6
 on that 466-byte-source, 50-user, 2,922-byte-output workload, on that machine and those versions —
 not a general claim about other templates, sizes, feature mixes, or machines, and not a stack-wide
-"fastest" claim.</p>
+"fastest" claim. Historical scope: a canonical rerun against template 0.3.0 on the same machine
+found cached rendering regressed to a 4.54× loss on that workload, so the cached win claim is
+withdrawn for the current package; fresh parse+render still wins there, about 1.7×. See
+BENCHMARKS.md.</p>
 <p>The hashing loss is structural, with evidence: the comparator uses SHA-NI hardware
 instructions; the Blood implementation is portable scalar code with no FFI. Constant-factor
 tuning cannot close a hardware gap. Until a standard-library or pinned FFI crypto bridge ships,
