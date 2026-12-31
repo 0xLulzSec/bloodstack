@@ -112,7 +112,7 @@ Targets are ambitions with a plan, never presented as results.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Performance suite | 🔨 In progress | First committed run 2026-12-31 (template + hashing, below); second-machine reproduction pending, so no metric is claimed yet |
+| Performance suite | 🔨 In progress | Template + hashing reproduced on a second machine 2026-12-31 (below); template rendering clears its exit criteria, hashing still loses and says so |
 | Security properties | 🔨 In progress | Safe defaults shipped in the template and framework layers; automated property tests expanding |
 | Developer experience | 🔨 In progress | Quickstart published; clean-machine timing pending |
 | Footprint | 🗓️ Planned | Single-binary deploys shipped; measured table pending |
@@ -164,9 +164,46 @@ bridge (pinned and documented, per our rules) or accepting the
 portability trade-off — and until one ships, this table keeps showing
 the loss.
 
-These are first-run numbers on one shared machine. Per the exit
-criteria above, no metric is claimed until reproduced on a second
-machine or by a second person.
+These were first-run numbers on one shared machine, reproduced below
+on a second, dedicated machine before any metric was claimed.
+
+## Second machine — 2026-12-31
+
+Raw output: [benchmarks/results-2026-12-31-machine2.md](benchmarks/results-2026-12-31-machine2.md).
+Dedicated Linux machine (AMD EPYC, 4 vCPUs, 7.8 GiB RAM, `sha_ni`
+present), Blood 0.0.28 release builds, Python 3.13.5, Jinja2 3.1.6.
+Load average under 0.3; seven interleaved rounds, same harnesses,
+correctness samples byte-identical on both sides.
+
+| Metric (median ns/op) | Blood | Comparator | Verdict |
+|---|---:|---:|---|
+| Template cached render | 73,918 | Jinja2 140,012 | Win, 0.53× per round |
+| Template fresh parse+render | 78,127 | Jinja2 1,105,138 | Win, 0.07× per round |
+| SHA-256, 64 KiB | 196,183 | hashlib 33,065 | Loss, 6.03× per round |
+| SHA-256, 64 B | 481 | hashlib 305 | Loss, 1.55× per round |
+| PBKDF2-HMAC-SHA256, 10k iters | 11,144,467 | hashlib 1,260,397 | Loss, 8.84× per round |
+
+Template rendering now clears the performance exit criteria: harness
+and raw output committed, median of seven rounds, correctness checks
+pass, reproduced on a second machine with the same verdict. On this
+workload the Blood template package renders about 1.9× faster cached
+and about 14× faster fresh than Jinja2.
+
+The PBKDF2 loss was chased on this machine before publishing: HMAC
+pad blocks were re-hashed every iteration. The security package now
+absorbs the pad states once, halving the blocks per iteration
+(tests 19/19 green, outputs unchanged):
+
+| Metric (median ns/op) | Blood before | Blood after | Comparator | Verdict |
+|---|---:|---:|---:|---|
+| PBKDF2-HMAC-SHA256, 10k iters | 11,144,467 | 5,500,552 | hashlib 1,227,348 | Loss, 4.48× per round |
+
+The remaining hash gap is structural, as on the first machine:
+OpenSSL uses SHA-NI hardware instructions; the Blood implementation
+is portable scalar code with no FFI. The honest options are a
+standard-library or FFI crypto bridge (pinned and documented, per our
+rules) or accepting the portability trade-off — and until one ships,
+this table keeps showing the loss.
 
 ## Challenging a result
 
