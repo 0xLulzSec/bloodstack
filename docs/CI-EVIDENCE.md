@@ -26,9 +26,14 @@ holds for the same version, and each item is publicly checkable:
    at the exact commit the changelog describes.
 4. **Release** — a published release for that tag whose notes repeat
    the changelog entry and state the tested Blood toolchain version.
-5. **Checksums manifest** — a `SHA256SUMS` file (algorithm named)
-   covering every published artifact, attached to the release and
-   committed in the repository. A checksum proves a download matches
+5. **Checksums (two files, never one name for both)** —
+   `SHA256SUMS` in the repo root is the per-file repo manifest
+   (every tracked file in the tagged tree except itself, committed
+   before the tag, never listing itself or any release artifact);
+   `<package>-vX.Y.Z.sha256` is the release-asset checksum file
+   (one line per published artifact), generated after the artifacts
+   exist, attached to the release, never committed. Canonical
+   definition: [RELEASE-GATE.md](RELEASE-GATE.md) item 3. A checksum proves a download matches
    what was published; it does not prove who published it, and no
    release claims signing until signing actually ships.
 6. **Fail-closed security posture** — safe defaults on, declared
@@ -47,20 +52,7 @@ Until all six hold, the honest labels are:
 
 **As of 2026-12-31, no Bloodstack package meets the full gate, so
 none is labeled Shipped.** Seven core packages are verified Published (pre-release); 26 listed packages are head-unverified (docs/FREEZE.md); none is Shipped.
-(pre-release) — wave 3's eighteen landed 2026-12-31 — and the
-reference app is a public pre-release (gate not met). Public-CI
-update (audit 2026-12-31 18:49 WIB): 15 of 35 public repos carry
-`.github/workflows/ci.yml` — 13 pass, 2 fail
-(`bloodstack-deploy`, `bloodstack-release`) — and 20 have none.
-That dated snapshot supersedes "no public CI workflow yet"
-wording in the historical evidence below; item 2 (green CI on the
-exact tagged commit) stays open because no tags exist.
-and the tables in [README.md](../README.md), [STATE.md](../STATE.md),
-and [ROADMAP.md](../ROADMAP.md) say so. Prepared `ci.yml` files
-cover a fifteen-package CI-prep subset, and pinned wave-3 + umbrella prep files now
-exist locally in local CI-prep files (not yet landed; no public link) (18 packages +
-umbrella, installer checksum and action SHA pinned); none of them is
-landed in a package repository yet, so item 2 stays open.
+Public-CI update (audit 2026-12-31 ~21:05 WIB): Public CI update (audit 2026-12-31 ~21:05 WIB, superseding the 18:49 WIB snapshot): all 35 public repos (umbrella + 33 listed packages + reference app) carry `.github/workflows/ci.yml`; 15 pass (`blood check` + `blood test` only) and 20 fail at the *Install Blood* step because their workflow downloads a non-existent `0xLulzSec/Blood` release asset (HTTP 404), so check/test were skipped there — a red install step is not a test result. Upstream workflows still float `actions/checkout@v4` (not SHA-pinned). No package has a tag, release, or green CI on a tagged commit, so none is Shipped. Local `hardening/qc-pass` fixes for other repos are **IN_QC** (not pushed/merged, not public CI evidence); `bloodstack-pdf` and `bloodstack-wasm` are **BLOCKED** on code tickets. Do not quote IN_QC/BLOCKED work as QC_PASSED, published, or shipped. Item 2 (green CI on the exact tagged commit) stays open because no tags exist.
 
 ## Evidence checked on 2026-12-31
 
@@ -81,14 +73,14 @@ landed in a package repository yet, so item 2 stays open.
   and not run against tagged commits — so it satisfies no gate
   item by itself. Its results, including every failure, are in the
   status table below. Losses are published alongside wins.
-- A documentation-integrity workflow for the umbrella
-  (`.github/workflows/ci.yml`: required files present, internal
-  links resolve, gate text present) is prepared and its checks pass
-  locally, but the GitHub integration used for snapshot pushes
-  cannot write workflow files (403 on tree creation, 2026-12-31),
-  so it is **not yet in the public repository**. Adding it is an
-  owner action. It would prove documentation consistency only; it
-  does not test any package.
+- The umbrella workflow (`.github/workflows/ci.yml`, added upstream
+  2026-12-31 in `5daedc1`) was red: it downloaded the 404
+  `0xLulzSec/Blood` asset and ran `blood check .`/`blood test .` on a
+  repository with no `package.blood`. The hardening branch replaces
+  it with pinned checkout/Blood asset plus `ci-smoke.sh`
+  (docs/link/median/bench-schema checks that actually run here);
+  it proves documentation consistency only, not any package, and is
+  IN_QC until pushed and green in Actions.
 
 ### Private CI snapshot, 2026-12-31T06:16:12Z (Blood 0.0.28)
 
@@ -151,48 +143,22 @@ land and agree with the release, per the checklist below.
 
 ## Public CI workflow template for packages
 
-The pinned template lives in local CI-prep files (not yet landed; no public link): one
-generated `ci.yml` per wave-3 package (18) plus the umbrella,
-regenerated from `ci-prep/generate.py` so the copies cannot drift
-by hand. Each package repository should carry its file as
-`.github/workflows/ci.yml`. Pins, all fail-closed:
-
-- `actions/checkout@11d5960a326750d5838078e36cf38b85af677262`
-  `# v4.4.0` (full SHA, never a movable tag),
-  `persist-credentials: false`, `permissions: contents: read`,
-  runner `ubuntu-24.04`.
-- Blood `0.0.28` exactly: the installer is downloaded from a pinned
-  `anomalyco/blood` commit, its SHA-256
-  (`2e2c0e901fda87443130bc45e69678974c581a466e645b441b3dc0d0dfe44ab8`)
-  is verified before it runs — no `curl … | sh` from a moving URL —
-  then `--version 0.0.28` and a `blood --version` check that fails
-  the run on any other version, before `blood check` / `blood test`.
-- A tag-only `release-gate` job: tag = manifest version, changelog
-  carries the version and the tested toolchain, the repo-file
-  `SHA256SUMS` verifies every tracked file except itself, and a
-  deterministic archive rebuilt from the tagged tree (`git archive`,
-  `.git` excluded, `SHA256SUMS` included, `gzip -n`) matches the
-  release-asset checksum file `<package>-vX.Y.Z.sha256` — see
-  RELEASE-GATE item 3 for the single definition.
-
-Honest caveats, stated up front (detail and provenance in
-local CI-prep files (not yet landed; no public link)):
-
-- The installer checksum and checkout SHA were quoted from public
-  sources on 2026-12-31 and must be recomputed/re-resolved from
-  upstream before landing; a wrong pin fails the run, it never
-  passes silently.
-- The Blood installer has **not yet been proven inside GitHub
-  Actions** for these repositories; the first run in each
-  repository is the proof, and a red install step is a real result
-  to fix, not to bypass.
-- Blood is pre-alpha (0.0.28 at this writing) with no compatibility
-  guarantee. An unpinned "latest" run proves nothing repeatable.
-
-Once a package's first green run exists on a tagged commit, link
-that run from the package README and from the umbrella status
-table; a badge alone, without a reachable run record, is not
-evidence.
+Per the 21:05 WIB audit, upstream package workflows are one of two
+variants: 15 green (anomalyco Blood asset, `blood check`+`blood test`
+only) and 20 red at install (404 `0xLulzSec/Blood` asset, check/test
+skipped); all float `actions/checkout@v4`. The pinned template every
+repo should carry: `actions/checkout@11d5960a326750d5838078e36cf38b85af677262`
+`# v4.4.0`, `persist-credentials: false`, `permissions: contents: read`,
+runner `ubuntu-24.04`, timeout set, Blood 0.0.28 from
+`anomalyco/blood` asset `blood-0.0.28-linux-x86_64.tar.gz` verified
+against SHA256 `6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b`
+before extraction, then `blood check .` + `blood test .` inside the
+package clone, plus `ci-smoke.sh`/`release-gate.sh`/`sha256sum -c
+SHA256SUMS` where those files exist in that repo. Local hardening
+branches implementing this are IN_QC (pdf/wasm BLOCKED), not public
+evidence. Once a package's first green run exists on a tagged commit,
+link that run from the package README and the umbrella status table;
+a badge alone, without a reachable run record, is not evidence.
 
 ## Owner checklist: Published (pre-release) → Shipped
 
@@ -212,7 +178,7 @@ deliberately not automated from the umbrella repository.
       command naming a tag that does not exist yet), CHANGELOG
       current with the freeze manifest version, tested toolchain
       stated.
-- [ ] Add `.github/workflows/ci.yml` from local CI-prep files (not yet landed; no public link);
+- [ ] Land the pinned `.github/workflows/ci.yml` (IN_QC locally; pdf/wasm BLOCKED);
       confirm a green public run on `main`.
 - [ ] Generate the repo-file `SHA256SUMS` (every tracked file
       except itself) and commit it before tagging; generate

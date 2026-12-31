@@ -206,14 +206,14 @@ pbkdf2_10k_ns_per_hash=1252191 acc=17200
 
 | Metric | Blood before tuning | Blood after tuning | Comparator | Ratio after |
 |---|---:|---:|---:|---:|
-| PBKDF2-HMAC-SHA256, 10k iters | 11,144,467 | 5,500,552 | hashlib 1,228,364 | 4.48 (loss) |
+| PBKDF2-HMAC-SHA256, 10k iters | 11,144,467 | 5,500,552 | hashlib 1,228,364 | 4.48 (loss, median per-round ratio; ratio of medians 4.48) |
 | SHA-256, 64 KiB | 196,183 | 200,429 | hashlib 31,180 | 6.37 (loss, median per-round ratio) |
 Correction (audit 2026-12-31): the PBKDF2 hashlib median above is
 1,228,364 (4th of 7 sorted samples), not 1,227,348, and the
-SHA-256 64 KiB ratio is the median per-round ratio 6.37, not 6.43.
+SHA-256 64 KiB ratio is the median per-round ratio 6.37, not the ratio of medians 6.43. All ratios in this table are median per-round ratios (recomputed from the raw rounds by `scripts/docs_check.py`); where the ratio of medians differs it is stated.
 Raw samples above are unchanged.
 
-| SHA-256, 64 B | 481 | 475 | hashlib 301 | 1.58 (loss) |
+| SHA-256, 64 B | 481 | 475 | hashlib 301 | 1.58 (loss, median per-round ratio 1.584; ratio of medians 1.578) |
 
 PBKDF2 improved about 2x. The remaining hash gap is structural:
 the comparator runs OpenSSL with SHA-NI hardware instructions; the

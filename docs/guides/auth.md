@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Status | 📦 Published (pre-release) 0.4.0 (OAuth2/OIDC, WebAuthn/passkeys, signed SAML, sessions, CSRF) |
+| Status | 📦 Published (pre-release) 0.3.0 public (0.4.0 local, IN_QC, not public) |
 | Blood toolchain | 0.0.28 |
-| Tests | 73, in the package repository (`blood test --list` count, 2026-12-31): PKCE vector, flow, JWT incl. RS256/ES256, JWKS, WebAuthn, signed SAML, session, CSRF, deterministic parser fuzz, fail-closed negatives |
-| Capabilities | `.Stdio`, `.Random` |
+| Tests | Not pinned here (suites grow; counts copied into guides went stale the same day) — run `blood test --list` in the package clone for its current suite |
+| Capabilities | `.Stdio`, `.Random` — as documented here, unverified against the current manifest; check `package.blood` at the head you vendor and grant only what it declares |
 | Dependencies | None beyond the Blood standard library. Pure Blood, no network I/O of its own |
 | Repository | <https://github.com/0xLulzSec/bloodstack-auth> |
 
@@ -86,7 +86,7 @@ let claims = bloodstack_auth.verify_id_token_hs256(
 randomness declare `needs { std.sys.Random }` and can fail with
 `std.os.Errno`; everything else returns `Result<_, str>` and
 performs no I/O. A complete runnable walkthrough lives in the
-package's `main.blood` (`blood run`).
+package's example workspace member, if present (library root is not runnable).
 
 ## Security properties
 
@@ -139,19 +139,16 @@ package's `main.blood` (`blood run`).
 ## Verify it yourself
 
 ```bash
-blood test    # 73 tests: PKCE, flow, JWT, JWKS, WebAuthn, SAML,
+blood test .  # suite size not pinned here; blood test --list
               # session, CSRF, parser fuzz, fail-closed negatives
-blood check
-blood run     # the example walkthrough
+blood check .
+blood check . && blood test .  # library package: no runnable root; do not `blood run` here
 ```
 
 ## Honest limits
 
-- **ID-token algorithms:** HS256, EdDSA, RS256, and ES256 verify
-  in pure Blood (RSA/ECDSA verification included), with JWKS key
-  selection. Anything else fails closed with an explicit
-  unsupported-alg error. Do not work around a refusal by trusting
-  an unverified token.
+- **ID-token algorithms:** HS256 and EdDSA are the documented public pre-release surface. RS256/ES256 are **not claimed** here: an earlier line in this guide claimed they verify, contradicting docs/security.md and the ASVS audit; that claim is withdrawn pending verification in the auth lane (IN_QC). Treat RS256/ES256 tokens as refused until a green public CI run on a tagged commit proves otherwise. HS256 is only safe with a privately held secret; never accept `oct` keys from a public JWKS.
+
 - **Unaudited.** This package and the standard library crypto it
   builds on have not had an independent security audit. Review the
   code, pin exact versions, and test against your provider before

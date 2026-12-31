@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Status | 📦 Published (pre-release) 0.4.0 (persistent WAL queue; AMQP/Kafka wire codecs and blocking clients) |
+| Status | 📦 Published (pre-release) 0.3.0 public (0.4.0 local, IN_QC, not public) |
 | Blood toolchain | 0.0.28 or newer |
-| Tests | 61, in the package repository (`blood test --list` count, 2026-12-31), including deterministic AMQP/Kafka codec fuzz and frame/job budget caps |
-| Capabilities | `.Fs`, `.Net`, `.Stdio` |
+| Tests | Not pinned here (suites grow; counts copied into guides went stale the same day) — run `blood test --list` in the package clone for its current suite |
+| Capabilities | `.Fs`, `.Net`, `.Stdio` — as documented here, unverified against the current manifest; check `package.blood` at the head you vendor and grant only what it declares |
 | Dependencies | None. Pure Blood, no FFI |
 | Repository | <https://github.com/0xLulzSec/bloodstack-queue> |
 
@@ -26,7 +26,6 @@ Vendor the package and add it as a path dependency in
 declares, or:
 
 ```bash
-blood pkg add bloodstack_queue
 ```
 
 ## Quick start
@@ -112,7 +111,7 @@ same file are not coordinated.
 ## Example
 
 ```bash
-blood run
+blood check . && blood test .  # library package, no runnable root
 ```
 
 Enqueues an email job, a flaky resize job, and a delayed report,
@@ -139,9 +138,9 @@ after compact: pending=1
 ## Verify it yourself
 
 ```bash
-blood check
-blood test    # 61 tests
-blood run     # example worker
+blood check .
+blood test .  # suite size not pinned here; blood test --list
+blood check . && blood test .  # library package: no runnable root; do not `blood run` here
 ```
 
 The tests cover FIFO leasing, delayed jobs, ack/fail semantics,

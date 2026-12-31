@@ -121,7 +121,7 @@ that shape a submission:
   credentials in URLs, mirrors, or redirects. Search first; no
   duplicate name or URL.
 - **Entry format:** exactly one Markdown list line,
-  `- [Name](URL) - Concise one-sentence description.` — factual,
+  `- [Name](REGISTRY.md) - Concise one-sentence description.` — factual,
   one sentence, no HTML, badges, or ranking claims, placed in the
   most specific existing section, alphabetically sorted
   case-insensitively. Sections are fixed: Official, Documentation,
@@ -404,7 +404,7 @@ Package {
 ```
 
 **Expected bloodbank entry** (automatic once discoverable): install
-command `blood pkg add github:0xLulzSec/bloodstack-template@v0.1.0 --name bloodstack_template`,
+command `blood pkg add github:0xLulzSec/bloodstack-template@v<version> --name bloodstack_template  # hypothetical shape only: no such tag exists yet`,
 no capability or FFI flags, checked by install + type-check on the
 current Blood version.
 
@@ -452,7 +452,7 @@ repository, capability ask: none.
     "commands": [
       {
         "label": "Add dependency",
-        "command": "blood pkg add github:0xLulzSec/bloodstack-template@v0.1.0 --name bloodstack_template"
+        "command": "blood pkg add github:0xLulzSec/bloodstack-template@v<version> --name bloodstack_template  # hypothetical shape only: no such tag exists yet"
       }
     ]
   },

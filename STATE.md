@@ -17,31 +17,12 @@ change without notice (it is not a package label);
 
 - **Snapshot:** 2026-12-31, Blood toolchain 0.0.28 (pre-alpha, no
   compatibility guarantee; upstream cryptography and TLS unaudited).
-- **Audit sync (2026-12-31 18:49 WIB, supersedes stale lines
-  below where they conflict):** 35 public repos under `0xLulzSec`
-  (umbrella + 33 packages + `bloodstack-reference-app`, which is
-  public pre-release, not local-only). Public CI: 15 repos carry
-  `.github/workflows/ci.yml` (13 pass; `bloodstack-deploy` and
-  `bloodstack-release` fail), 20 have no workflow; 0 tags, 0
-  releases. Local manifests ahead of the public heads in the table:
-  `blood-security`/`bloodstack-auth`/`bloodstack-queue`/
-  `bloodstack-template` 0.4.0 (public 0.3.0) and
-  `bloodstack-authz`/`bloodstack-rpc` 0.2.0 (public 0.1.0) — six
-  version rows; the table's Version column is the public-head
-  version, so do not quote it as the local version. Non-core heads
-  remain `null`/unverified in BASELINE.json (only the 7 core heads
-  are recorded there); the audit observed the repos public but
-  this file does not invent SHAs it did not record. Benchmark
-  medians corrected in the same pass (template fresh 39,277,
-  PBKDF2 hashlib 1,228,364, SHA-256 64 KiB ratio 6.37; the
-  superseded figures and raw samples are in the benchmark files).
+- **Audit sync (2026-12-31 ~21:05 WIB, supersedes the 18:49 WIB snapshot and stale lines below):** Public CI update (audit 2026-12-31 ~21:05 WIB, superseding the 18:49 WIB snapshot): all 35 public repos (umbrella + 33 listed packages + reference app) carry `.github/workflows/ci.yml`; 15 pass (`blood check` + `blood test` only) and 20 fail at the *Install Blood* step because their workflow downloads a non-existent `0xLulzSec/Blood` release asset (HTTP 404), so check/test were skipped there — a red install step is not a test result. Upstream workflows still float `actions/checkout@v4` (not SHA-pinned). No package has a tag, release, or green CI on a tagged commit, so none is Shipped. Local `hardening/qc-pass` fixes for other repos are **IN_QC** (not pushed/merged, not public CI evidence); `bloodstack-pdf` and `bloodstack-wasm` are **BLOCKED** on code tickets. Do not quote IN_QC/BLOCKED work as QC_PASSED, published, or shipped. Benchmark medians corrected earlier the same day (template fresh 39,277, PBKDF2 hashlib 1,228,364, SHA-256 64 KiB median per-round ratio 6.37; raw samples in the benchmark files, recomputed by `scripts/docs_check.py`). Heads/versions in the table below are the historical BASELINE snapshot, stale and unverified as current.
+- **Rebase note (2027-01-01):** upstream umbrella main 8730f76 (ci: fix Blood 0.0.28 docs check workflow) fixed the umbrella workflow asset to the pinned anomalyco/blood tarball with checksum and a docs-only check; it still floats actions/checkout@v4 on ubuntu-latest and runs no docs/link/SHA256SUMS gate, so the hardening workflow supersedes it. The 15-pass/20-fail public-CI counts in the 2026-12-31 ~21:05 WIB audit sync predate that commit and other upstream CI commits since; treat them as that dated snapshot, not a current recount.
 - **Shipped:** none yet. Seven core packages are verified public
   pre-releases; 26 listed packages are head-unverified; the
   reference app is counted separately, public pre-release
-  (🔨 gate not met, no public CI workflow). Public CI exists on
-  15/35 repos (audit sync above); prepared `ci.yml` workflows for
-  the remaining repos and the exact
-  pending tag list are recorded in
+  (🔨 gate not met; public CI red at install step, audit sync above). The exact pending tag list is recorded in
   [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md); landing workflow
   files and creating tags are owner actions (connector identity
   refused with 403 on workflow files, verified 2026-12-31).
@@ -94,7 +75,7 @@ evidence and satisfies no gate item by itself.
 
 ## Reference app — 🔨 In progress
 
-Counted separately; public pre-release repo (audit 2026-12-31), no public CI workflow yet, gate not met.
+Counted separately; public pre-release repo (audit 2026-12-31), gate not met, version unrecorded (no invented 0.1.0), public CI red at install step in the 21:05 WIB audit.
 
 | Package | Label | Private CI |
 |---|---|---|
@@ -190,14 +171,19 @@ binaries, ORM backends beyond SQLite. Phases and exit criteria:
   limit/offset/identifier caps. WebSocket frame caps live in the
   realtime package, outside this pass's seven.
 
+
+**Vendor KDF reverse-drift (open, other repos):** hardening caps for
+direct KDF primitives were found in the reference-app vendor copy
+before the public `blood-security` upstream; the upstream fix is in
+the blood-security hardening lane (**IN_QC**, not pushed, not public
+evidence). Until it lands and runs green publicly, callers must cap
+`dklen`/Argon2 memory themselves and must not treat vendored code as
+proof the public package is capped. Vendor lag/lockfile for the
+reference app is likewise IN_QC in that repo, not closed here.
+
 ## Blockers
 
-1. **Workflow landing + tags are owner actions.** Prepared
-   `ci.yml` files for the fifteen-package CI-prep subset, the
-   pinned wave-3 + umbrella prep files in `docs/ci-prep/`, and this
-   umbrella were refused through the connector (403, workflow
-   permission). Until they land and run green, and until tags,
-   releases, and `SHA256SUMS` exist, nothing is ✅ Shipped.
+1. **Tags/releases are owner actions; CI fixes are IN_QC/BLOCKED.** Upstream workflows exist on 35/35 repos but 20 download a 404 Blood asset and all float `actions/checkout@v4` (21:05 WIB audit). Local hardening fixes are IN_QC (pdf/wasm BLOCKED), not pushed; until they land, run green, and tags/releases/`SHA256SUMS` exist, nothing is ✅ Shipped.
 2. **Red private-CI results** on public packages
    (`bloodstack-dbtools`, `bloodstack-graphql`,
    `bloodstack-lint`, `bloodstack-mail`, `bloodstack-orm`,

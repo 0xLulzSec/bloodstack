@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Status | 📦 Published (pre-release) 0.3.0 |
+| Status | 📦 Published (pre-release) 0.3.0 public (0.4.0 local, IN_QC, not public) |
 | Blood toolchain | 0.0.28 or newer |
-| Tests | 71, in the package repository (`blood test --list` count, 2026-12-31), including deterministic parser fuzz and source/output budget caps |
-| Capabilities | `.Stdio` |
+| Tests | Not pinned here (suites grow; counts copied into guides went stale the same day) — run `blood test --list` in the package clone for its current suite |
+| Capabilities | `.Stdio` — as documented here, unverified against the current manifest; check `package.blood` at the head you vendor and grant only what it declares |
 | Dependencies | None. Pure Blood, no FFI |
 | Repository | <https://github.com/0xLulzSec/bloodstack-template> |
 
@@ -17,11 +17,7 @@ tree without re-scanning source.
 
 ## Install
 
-```bash
-blood pkg add bloodstack_template
-```
-
-Or vendor the package and add it as a path dependency in
+No registry/tag install exists yet (no release tag; short-name `blood pkg add …` does not resolve). Vendor the package and add it as a path dependency in
 `package.blood`, granting the `.Stdio` capability it declares.
 
 ## Quick start
@@ -155,9 +151,9 @@ Handle the `.Err` branch and log the message with the template name.
 ## Verify it yourself
 
 ```bash
-blood check
-blood test    # 71 tests
-blood run     # example app
+blood check .
+blood test .  # suite size not pinned here; blood test --list
+blood check . && blood test .  # library package: no runnable root; do not `blood run` here
 ```
 
 ## Honest limits

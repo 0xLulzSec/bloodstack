@@ -18,23 +18,31 @@ API may change without notice), and **🗓️ Planned** (roadmap only).
    version the manifest does not declare, and a released version
    number is never reused or moved.
 2. **Tests green in public CI.** `.github/workflows/ci.yml` in the
-   package repository installs the pinned Blood toolchain
-   (0.0.28 at this writing, `--version` pinned, version verified in
-   the run), then runs `blood check` and `blood test`. The run on
-   the exact tagged commit is green and linked from the package
-   README. A private or local run is engineering evidence only.
-   The workflow also carries a tag-only `release-gate` job that
-   fails the run when the tag and manifest disagree, when the
-   changelog lacks the version or the tested toolchain, or when
-   `SHA256SUMS` is absent or does not verify.
-3. **Checksums manifest.** `SHA256SUMS` (SHA-256, algorithm named
-   in the release notes) covers every published artifact, is
-   committed in the repository at the tagged commit, and is
-   attached to the published release. For a source-only release
-   the artifact is a source archive of the tagged tree named
-   `<package>-vX.Y.Z.tar.gz`. A checksum proves a download matches
-   what was published; it does not prove who published it, and no
-   release claims signing until signing actually ships.
+   package repository installs the pinned Blood toolchain (0.0.28:
+   `anomalyco/blood` asset `blood-0.0.28-linux-x86_64.tar.gz`,
+   SHA256 `6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b`
+   verified before extraction; checkout pinned to a 40-char SHA;
+   runner `ubuntu-24.04`), then runs `blood check .` and
+   `blood test .` inside the package clone, plus `ci-smoke.sh` /
+   `sha256sum -c SHA256SUMS` where those files exist. The run on the
+   exact tagged commit is green and linked from the package README.
+   A private or local run is engineering evidence only. A tag-only
+   release-gate job (where present) fails when tag and manifest
+   disagree, the changelog lacks the version/toolchain, or
+   `SHA256SUMS` is absent or does not verify; absence of that job
+   means the gate item is unproven, not waived.
+3. **Checksums — two files, never one name for both.**
+   `SHA256SUMS` in the repository root is the per-file repo
+   manifest: one `<sha256>  <path>` line for every tracked file in
+   the tagged tree except itself, committed before the tag and
+   included in the source archive so an extracted tree verifies
+   with `sha256sum -c SHA256SUMS`; it never lists itself or any
+   release artifact. `<package>-vX.Y.Z.sha256` is the release-asset
+   checksum file: one line per published artifact (deterministic
+   source archive, SBOM), generated only after those artifacts
+   exist, attached to the release, never committed. A checksum
+   proves a download matches what was published, not who published
+   it, and no release claims signing until signing actually ships.
 4. **README honest.** The README states what the package does,
    its limits, its label (shipped / in-progress / planned /
    experimental), the tested Blood toolchain version, and audit
@@ -45,7 +53,8 @@ API may change without notice), and **🗓️ Planned** (roadmap only).
 5. **Changelog and release agree.** `CHANGELOG.md` carries the
    `X.Y.Z` entry with date, tested toolchain, changes, breaking
    changes, and known limitations; the published release for the
-   tag repeats that entry and attaches `SHA256SUMS`.
+   tag repeats that entry and attaches `<package>-vX.Y.Z.sha256`
+   (not the repo `SHA256SUMS`, which is already in the tree).
 6. **Fail-closed posture.** Safe defaults on, declared
    capabilities only, no secrets in repository or artifacts.
 
@@ -53,36 +62,22 @@ Order of operations per package: freeze the tree, update README
 and changelog, generate `SHA256SUMS`, land the workflow file,
 confirm green public CI on `main`, create the tag on that exact
 commit, confirm green public CI on the tagged commit, publish
-the release with `SHA256SUMS` attached, then flip the umbrella
+the release with `<package>-vX.Y.Z.sha256` attached, then flip the umbrella
 README and STATE rows to ✅ Shipped with tag, release, and CI
 links. Any red step stops the release; the label stays
 in-progress.
 
-## Current state (2026-12-31)
+## Current state (2026-12-31 ~21:05 WIB audit)
 
-Fifteen packages are public pre-releases and therefore
-🔨 In progress, not shipped: no package yet has a public CI run,
-a tag, a published release, or a `SHA256SUMS` manifest.
-
-A `ci.yml` workflow (pinned Blood 0.0.28, `blood check` +
-`blood test`, tag-only release-gate job) is prepared for each of
-the fifteen package repositories plus this umbrella. Landing
-those files through the automation connector was attempted on
-2026-12-31 and refused by the hosting platform with
-`403 Resource not accessible by integration` on tree creation:
-the connector identity does not hold workflow-file permission.
-The files therefore wait on an owner action in the hosting UI
-(or a connector identity granted workflow permission), and no
-public CI claim is made until a run is actually green. Tag
-creation is likewise an owner action; the exact tag list below
-is prepared, not created, and nothing here fakes a tag.
+Public CI update (audit 2026-12-31 ~21:05 WIB, superseding the 18:49 WIB snapshot): all 35 public repos (umbrella + 33 listed packages + reference app) carry `.github/workflows/ci.yml`; 15 pass (`blood check` + `blood test` only) and 20 fail at the *Install Blood* step because their workflow downloads a non-existent `0xLulzSec/Blood` release asset (HTTP 404), so check/test were skipped there — a red install step is not a test result. Upstream workflows still float `actions/checkout@v4` (not SHA-pinned). No package has a tag, release, or green CI on a tagged commit, so none is Shipped. Local `hardening/qc-pass` fixes for other repos are **IN_QC** (not pushed/merged, not public CI evidence); `bloodstack-pdf` and `bloodstack-wasm` are **BLOCKED** on code tickets. Do not quote IN_QC/BLOCKED work as QC_PASSED, published, or shipped.
 
 ## Pending tags (exact names, owner action)
 
 Create each tag only on the final gate commit for that package
 (workflow landed, `SHA256SUMS` committed, CI green) — the head
-column is the verified `main` head on 2026-12-31 for reference,
-not the tag target.
+column is a historical 2026-12-31 snapshot head (stale, unverified
+as current), for reference only, not the tag target; re-observe the
+head and manifest version at gate time.
 
 | Repository | Manifest version | Tag to create | Head at 2026-12-31 |
 |---|---|---|---|

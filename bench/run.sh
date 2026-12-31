@@ -101,4 +101,5 @@ python3 "$BENCH_DIR/collect.py" \
     --out "$OUT" \
     --blood-version "$("$BLOOD" --version)" \
     --template-dir "$TEMPLATE_DIR" \
-    --security-dir "$SECURITY_DIR"
+    --security-dir "$SECURITY_DIR" \
+    --harness "$BENCH_DIR/harness/main.blood"

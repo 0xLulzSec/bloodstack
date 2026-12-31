@@ -29,9 +29,7 @@ fn make_ctx() -> Map<str, bloodstack_template.Value> {
     c
 }
 
-fn now_ns() -> i64 needs { std.sys.Clock } {
-    std.sys.Clock.wall().ns
-}
+fn now_ns() -> i64 { std.perf.now_ns().to_i64() }
 
 fn fnv(s: str) -> u64 {
     let h: u64 = 0
@@ -44,7 +42,7 @@ fn fnv(s: str) -> u64 {
     h
 }
 
-pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     let c = make_ctx()
     let e = bloodstack_template.Engine.new()
     e.add("base", base_src())

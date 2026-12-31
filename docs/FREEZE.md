@@ -2,7 +2,7 @@
 
 Declared 2026-12-31 (WIB), local execution record pending the owner's
 single final approval; this declaration is not a gate pass and not
-public evidence until landed. Baseline: [../BASELINE.json](../BASELINE.json).
+public evidence until landed. Baseline: [../BASELINE.json](../BASELINE.json) (historical 2026-12-31 17:32 WIB snapshot; heads stale, superseded for CI state by the ~21:05 WIB audit).
 
 ## Measurable scope (frozen)
 
@@ -31,8 +31,7 @@ ecosystem-table short head.
 
 `bloodstack-reference-app` is counted as the 1 reference app, not as
 a package. Audit sync 2026-12-31: it is a public pre-release repo
-(gate label 🔨 In progress, no public CI workflow yet); its head is
-still unrecorded in the baseline.
+(gate label 🔨 In progress; public CI red at install step in the 2026-12-31 ~21:05 WIB audit); its head and version are unrecorded in the baseline — no invented version.
 
 The 5 generic layers (including the full-stack framework, the SSG
 layer, and the audio layer) are **outside** the 33-package count and

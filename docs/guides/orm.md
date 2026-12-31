@@ -4,8 +4,8 @@
 |---|---|
 | Status | 📦 Published (pre-release) 0.2.0 (SQLite; other backends are 🗓️ Planned) |
 | Blood toolchain | 0.0.28 |
-| Tests | 60, in the package repository (`blood test --list` count, 2026-12-31): parameterization, injection rejection, builders, schema, migrations, transactions, models, relations, identifier fuzz, budget caps |
-| Capabilities | `.Stdio`, `.Fs` |
+| Tests | Not pinned here (suites grow; counts copied into guides went stale the same day) — run `blood test --list` in the package clone for its current suite |
+| Capabilities | `.Stdio`, `.Fs` — as documented here, unverified against the current manifest; check `package.blood` at the head you vendor and grant only what it declares |
 | Dependencies | Vendored SQLite C amalgamation via declared FFI (pinned, documented in the package); query/schema/model layers are pure Blood |
 | Repository | <https://github.com/0xLulzSec/bloodstack-orm> |
 
@@ -34,11 +34,7 @@ raw-fragment API. Updates and deletes refuse to build without a
 
 ## Install
 
-```bash
-blood pkg add bloodstack_orm
-```
-
-Or vendor the package and add it as a path dependency in
+No registry/tag install exists yet (no release tag; short-name `blood pkg add …` does not resolve). Vendor the package and add it as a path dependency in
 `package.blood`, granting the `.Stdio` capability it declares.
 
 ## Execution: bring a driver
@@ -207,7 +203,7 @@ conn.run_in_transaction(batch)   // BEGIN, all queries, COMMIT;
 ```bash
 blood test    # parameterization, injection rejection, builders,
               # schema, migrations, savepoints, models, relations
-blood run     # the example program
+blood check . && blood test .  # library package: no runnable root; do not `blood run` here
 ```
 
 ## Honest limits

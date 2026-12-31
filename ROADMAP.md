@@ -30,7 +30,7 @@ Every item carries an honest status. Nothing is claimed before it is proven.
 | 🗓️ Planned | Scoped, phased, not started |
 | ⚠️ Experimental | Works, but may change without notice |
 
-**As of 2026-12-31, no package meets the full shipped gate, so none is labeled Shipped** — thirty-three are Published (pre-release) after the wave 3 set of eighteen landed on 2026-12-31, the rest In progress. Evidence and the owner checklist: [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md).
+**As of 2026-12-31, no package meets the full shipped gate, so none is labeled Shipped** — 7 core packages are verified Published (pre-release), 26 are listed/head-unverified, all 🔨 gate not met. Public CI update (audit 2026-12-31 ~21:05 WIB, superseding the 18:49 WIB snapshot): all 35 public repos (umbrella + 33 listed packages + reference app) carry `.github/workflows/ci.yml`; 15 pass (`blood check` + `blood test` only) and 20 fail at the *Install Blood* step because their workflow downloads a non-existent `0xLulzSec/Blood` release asset (HTTP 404), so check/test were skipped there — a red install step is not a test result. Upstream workflows still float `actions/checkout@v4` (not SHA-pinned). No package has a tag, release, or green CI on a tagged commit, so none is Shipped. Local `hardening/qc-pass` fixes for other repos are **IN_QC** (not pushed/merged, not public CI evidence); `bloodstack-pdf` and `bloodstack-wasm` are **BLOCKED** on code tickets. Do not quote IN_QC/BLOCKED work as QC_PASSED, published, or shipped. Evidence and the owner checklist: [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md).
 
 Each phase ends with **exit criteria**: the verifiable conditions that must hold before the phase is called done. Phases are order, not walls — a contribution that ships a later-phase package early is welcome.
 
@@ -54,17 +54,17 @@ Establish Bloodstack as the named, trusted home of the application layer.
 
 The web-application core every product needs, in production shape.
 
-- [x] 📦 Full-stack framework layer (Published, pre-release) — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
-- [x] 📦 Static site generation layer (Published, pre-release)
-- [x] 📦 Crypto tooling layer (Published, pre-release) (audit status stated honestly; see Security in README)
+- [ ] 🔨 Full-stack framework layer (In progress; not counted in the 33, no Published/Shipped claim here) — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
+- [ ] 🔨 Static site generation layer (In progress; not counted, no Published/Shipped claim here)
+- [ ] 🔨 Crypto tooling layer (In progress; not counted, no Published/Shipped claim here) (audit status stated honestly; see Security in README)
 - [x] 📦 Template engine (Published, pre-release; `bloodstack-template` 0.2.0, head `4459ad4`, private CI PASS 46) — autoescape, filters, loops, inheritance, includes; test suite in-repo
 - [x] 📦 CSRF + session auth as a standalone package (Published, pre-release) — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): signed session cookies, synchronizer + double-submit CSRF, Origin / Fetch Metadata checks
-- [x] 📦 OAuth2 / OIDC (Published, pre-release; `bloodstack-auth` 0.3.0, head `1b768ed`, private CI PASS 40) — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): authorization code + PKCE (S256), OIDC discovery, ID-token verification (HS256 / EdDSA)
+- [x] 📦 OAuth2 / OIDC (Published, pre-release; `bloodstack-auth` 0.3.0, head `1b768ed`, private CI PASS 40) — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): authorization code + PKCE (S256), OIDC discovery, ID-token verification (HS256 / EdDSA documented for the public pre-release; RS256/ES256 not claimed — see docs/security.md)
 - [ ] 🔨 SAML — messages implemented in `bloodstack-auth` (public) and `bloodstack-sso` (public, private CI PASS 21); gate not met
 - [ ] 🔨 GraphQL server + client — [`bloodstack-graphql`](https://github.com/0xLulzSec/bloodstack-graphql) 0.1.0 public (pre-release), private CI **FAIL** to chase
 - [x] 📦 ORM (Published, pre-release; private CI **FAIL** on test to chase) — [`bloodstack-orm`](https://github.com/0xLulzSec/bloodstack-orm): SQLite query builder + model layer, schema builder, migrations, relations, transactions; values always bound parameters, never interpolated
 - [ ] 🗓️ ORM backends beyond SQLite (`pg` / Postgres)
-- [x] 📦 Security layer (Published, pre-release; `blood-security` 0.3.0, head `efedede`) — [`blood-security`](https://github.com/0xLulzSec/blood-security): scrypt / PBKDF2 password hashing, SHA-256 / HMAC, CSRF, signed sessions, rate limiting, security headers, input validation + output encoding
+- [x] 📦 Security layer (Published, pre-release; `blood-security` 0.3.0) — [`blood-security`](https://github.com/0xLulzSec/blood-security): Argon2id default (OWASP minimum) with scrypt/PBKDF2 legacy verify (scrypt legacy params below OWASP minimum, flagged for rehash), SHA-256 / HMAC, CSRF, signed sessions, rate limiting, security headers, input validation + output encoding
 - [ ] 🗓️ Coordinated releases: semver + changelog + tested-toolchain note + public CI + tag + release + `SHA256SUMS` for every package — the shipped gate; owner checklist in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md)
 
 **Exit criteria:** every Phase 1 package installs from a documented source, passes its `blood test` suite on the stated toolchain, ships a changelog, and is publicly listed. A new web product can be built end-to-end in Blood without leaving the ecosystem.
@@ -73,8 +73,8 @@ The web-application core every product needs, in production shape.
 
 The modern media stack and the AI runtime, native to Blood.
 
-- [x] 📦 Audio layer (Published, pre-release) — music composition on Blood's synth/DSP basics
-- [x] 📦 API tooling layer (Published, pre-release) — REST API pattern (Swagger/OpenAPI, Docker/PaaS)
+- [ ] 🔨 Audio layer (In progress; not counted, no Published/Shipped claim here) — music composition on Blood's synth/DSP basics
+- [ ] 🔨 API tooling layer (In progress; not counted, no Published/Shipped claim here) — REST API pattern (Swagger/OpenAPI, Docker/PaaS)
 - [ ] 🗓️ AVIF / HEIC decode + encode
 - [ ] 🗓️ MP3 / Opus / Vorbis / AAC / OGG codecs
 - [ ] 🗓️ MIDI read/write + playback
@@ -93,7 +93,7 @@ The modern media stack and the AI runtime, native to Blood.
 The integrations real products bill, notify, and localize with.
 
 - [x] 📦 Email: SMTP send (Published, pre-release) — [`bloodstack-mail`](https://github.com/0xLulzSec/bloodstack-mail): text + HTML mail, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN / LOGIN
-- [ ] 🔨 Email: IMAP read — implemented in `bloodstack-mail` 0.2.0 (public, head `0a47522`); private CI **FAIL** to chase
+- [ ] 🔨 Email: IMAP read — implemented in `bloodstack-mail` 0.2.0 (public); private CI **FAIL** to chase
 - [x] 📦 Queues: persistent job queue (Published, pre-release; 0.3.0, head `38a154f`, private CI PASS 30) — [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue): WAL persistence, lease / ack, exponential-backoff retry, dead-lettering, delayed jobs, worker loop
 - [ ] 🔨 Queues: Kafka / AMQP wire codecs in `bloodstack-queue` (public); live-broker clients still planned
 - [ ] 🗓️ MySQL / MongoDB / Elasticsearch clients

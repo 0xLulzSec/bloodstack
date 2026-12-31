@@ -83,8 +83,7 @@ fresh_ns_per_render=1044138 total_len=2922000
 load_after: 0.29 0.41 0.27
 ```
 
-Medians (ns per render), ranges, and median per-round ratio vs
-Jinja2 (ratio < 1 is a Blood win):
+Medians (ns per render), ranges, and ratio vs Jinja2 (ratio < 1 is a Blood win; ratios below are rounded — median per-round ratios recompute to 0.094 cached / 0.037 fresh, ratios of medians to 0.094 / 0.037; `scripts/docs_check.py` gates the medians):
 
 | Metric | Blood median (range) | Jinja2 median (range) | Ratio |
 |---|---:|---:|---:|

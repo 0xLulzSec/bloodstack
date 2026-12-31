@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to the Bloodstack umbrella repository.
+No package is Shipped yet (see docs/RELEASE-GATE.md); entries below
+are not releases and carry no tag.
+
+## Unreleased
+
+- Tested toolchain: Blood 0.0.28.
+- Honest-status pass (audit 2026-12-31): public CI snapshot updated
+  (35/35 repos carry ci.yml, 15 pass check+test only, 20 fail at
+  install on a 404 Blood asset; local hardening IN_QC, pdf/wasm
+  BLOCKED); site cards relabeled (7 core published, 26
+  listed/head-unverified, reference-app version unrecorded);
+  getting-started/guides no longer claim Shipped, short-name install,
+  or `blood run` in library packages; guide test counts unpinned,
+  capability lists marked unverified, local 0.4.0 marked IN_QC.
+- Benchmark honesty: medians recomputed from raw logs and gated by
+  `scripts/docs_check.py` (template fresh 39,277; PBKDF2 hashlib
+  1,228,364; median per-round ratios labeled); `compare.py` claim
+  withdrawn (file does not exist, protocol planned); bench collector
+  exact per-sample checksum gate, subprocess timeout, full-precision
+  raw samples, schema 2 provenance; committed results.json labeled
+  historical schema-1; hash/template harnesses monotonic clock,
+  hash harness namespace/Result-API fixed for security 0.4.0
+  (compile unverified in umbrella lane).
+- Security docs: RS256/ES256 claim withdrawn pending verification
+  (HS256/EdDSA documented public surface); scrypt legacy parameters
+  stated below OWASP minimum (quarter strength); Argon2id default
+  at OWASP minimum; vendor KDF reverse-drift recorded IN_QC.
+- Release gate: single SHA256SUMS definition (repo per-file manifest
+  vs release-asset checksum file); umbrella CI pinned (checkout SHA,
+  ubuntu-24.04, anomalyco Blood asset + SHA256) running ci-smoke
+  instead of fake `blood check/test`; CHANGELOG and SHA256SUMS added.
+- LIMITS registry semantics: 216 registered rows, 197 open, 58 rows
+  outside Bloodstack scope.
