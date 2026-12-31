@@ -55,10 +55,13 @@ The web-application core every product needs, in production shape.
 - [x] ✅ Static site generation layer
 - [x] ✅ Crypto tooling layer (audit status stated honestly; see Security in README)
 - [x] ✅ Template engine — autoescape, filters, loops, inheritance, includes; test suite in-repo
-- [ ] 🗓️ CSRF + session auth as a standalone package
-- [ ] 🗓️ OAuth2 / OIDC / SAML
+- [x] ✅ CSRF + session auth as a standalone package — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): signed session cookies, synchronizer + double-submit CSRF, Origin / Fetch Metadata checks
+- [x] ✅ OAuth2 / OIDC — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): authorization code + PKCE (S256), OIDC discovery, ID-token verification (HS256 / EdDSA)
+- [ ] 🗓️ SAML
 - [ ] 🗓️ GraphQL server + client
-- [ ] 🗓️ ORM on top of `sql` / `pg` / `bsqlite`
+- [x] ✅ ORM — [`bloodstack-orm`](https://github.com/0xLulzSec/bloodstack-orm): SQLite query builder + model layer, schema builder, migrations, relations, transactions; values always bound parameters, never interpolated
+- [ ] 🗓️ ORM backends beyond SQLite (`pg` / Postgres)
+- [x] ✅ Security layer — [`blood-security`](https://github.com/0xLulzSec/blood-security): scrypt / PBKDF2 password hashing, SHA-256 / HMAC, CSRF, signed sessions, rate limiting, security headers, input validation + output encoding
 - [ ] 🗓️ Coordinated releases: semver + changelog + tested-toolchain note + checksums for every package
 
 **Exit criteria:** every Phase 1 package installs from a documented source, passes its `blood test` suite on the stated toolchain, ships a changelog, and is publicly listed. A new web product can be built end-to-end in Blood without leaving the ecosystem.
@@ -82,15 +85,18 @@ The modern media stack and the AI runtime, native to Blood.
 
 **Exit criteria:** a media pipeline (ingest → transcode → serve) and an AI feature (speech in, speech out) each run from a single Blood binary, with reproducible benchmarks against the incumbent tools — wins and losses published.
 
-## Phase 3 — Business integrations 🗓️
+## Phase 3 — Business integrations 🔨
 
 The integrations real products bill, notify, and localize with.
 
-- [ ] 🗓️ Email: SMTP send + IMAP read
+- [x] ✅ Email: SMTP send — [`bloodstack-mail`](https://github.com/0xLulzSec/bloodstack-mail): text + HTML mail, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN / LOGIN
+- [ ] 🗓️ Email: IMAP read
+- [x] ✅ Queues: persistent job queue — [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue): WAL persistence, lease / ack, exponential-backoff retry, dead-lettering, delayed jobs, worker loop
 - [ ] 🗓️ Queues: Kafka / AMQP clients
 - [ ] 🗓️ MySQL / MongoDB / Elasticsearch clients
 - [ ] 🗓️ Payments (Stripe-class)
-- [ ] 🗓️ i18n / locale / gettext
+- [x] ✅ i18n / locale — [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n): JSON catalogs, fallback chain, plural rules, interpolation, number / date / time / currency formatting (`id-ID`, `en-US`, generic rules for other locales)
+- [ ] 🗓️ gettext catalogs
 - [ ] 🗓️ SSH / FTP / LDAP / WebRTC
 - [ ] 🗓️ Bluetooth / USB / serial
 - [ ] 🗓️ DOCX / XLSX / PPTX read + write
