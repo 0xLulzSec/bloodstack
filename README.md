@@ -99,11 +99,11 @@ No label, no claim. If a package says it is fast, the benchmark and its methodol
 
 ## Ecosystem map
 
-Public packages (head = verified `main` commit on 2026-12-31; CI column = the private 2026-12-31 run above):
+Public packages (head = verified `main` commit on 2026-12-31; CI column = the private 2026-12-31 run above — its counts are that dated run's counts, not current suite sizes; current listed counts for the seven core packages are in the subset table below):
 
 | Package | Status | Version | Head | Private CI | What it covers |
 |---|---|---|---|---|---|
-| [`blood-security`](https://github.com/0xLulzSec/blood-security) | 📦 Published (pre-release) | 0.3.0 | `774e05d` | not in run | scrypt/PBKDF2 hashing, SHA-256/HMAC, CSRF, signed sessions, rate limiting, security headers, validation/encoding |
+| [`blood-security`](https://github.com/0xLulzSec/blood-security) | 📦 Published (pre-release) | 0.3.0 | `774e05d` | not in run | **Argon2id password hashing by default** (RFC 9106 vectors; scrypt/PBKDF2 legacy verify), SHA-256/HMAC, CSRF, signed sessions, rate limiting, security headers, validation/encoding, KDF verification budgets |
 | [`bloodstack-ai`](https://github.com/0xLulzSec/bloodstack-ai) | 📦 Published (pre-release) | 0.1.0 | `f35ef6e` | PASS, 27 | Tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, eval harness |
 | [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth) | 📦 Published (pre-release) | 0.3.0 | `1b768ed` | PASS, 40 | Signed session cookies, CSRF, Origin/Fetch-Metadata checks, OAuth2 + PKCE, OIDC, ID-token verification, passkeys, SAML messages |
 | [`bloodstack-authz`](https://github.com/0xLulzSec/bloodstack-authz) | 📦 Published (pre-release) | 0.1.0 | `c894743` | PASS, 21 | Authorization policy engine: RBAC + ABAC, deny-overrides, obligations, explain traces |
@@ -154,6 +154,40 @@ Local only, not yet public — ⚠️ Experimental where the private run passed,
 | `bloodstack-reference-app` | 0.1.0 | not in run | Reference end-to-end application composed from the packages above |
 
 Still planned: media codecs beyond image (MP3/Opus/AAC, MIDI, MP4/WebM), speech recognition, text-to-speech, inference engine, office documents, browser automation, debugger, registry publishing. Detail, ordering, and exit criteria: [ROADMAP.md](ROADMAP.md).
+
+### Core-package test counts (subset, not an ecosystem total)
+
+Counted 2026-12-31 by running `blood test --list` in each package
+(the `listed=` figure) and cross-checked against `grep -c '^test '`
+over the package's `.blood` files; the two agreed for every row.
+This is a seven-package subset. It is not summed into an ecosystem
+total anywhere: other packages have their own suites, counted in
+their own repositories, and adding subset and dated-run figures
+together would double-count.
+
+| Package | Version (local) | Tests listed |
+|---|---|---:|
+| `bloodstack-auth` | 0.4.0 | 73 |
+| `blood-security` | 0.4.0 | 34 |
+| `bloodstack-template` | 0.3.0 | 71 |
+| `bloodstack-queue` | 0.4.0 | 61 |
+| `bloodstack-mail` | 0.2.0 | 60 |
+| `bloodstack-orm` | 0.2.0 | 60 |
+| `bloodstack-i18n` | 0.2.0 | 64 |
+| **Subset subtotal (these seven only)** | | **423** |
+
+Each suite includes a deterministic parser fuzz harness
+(`fuzz_tests.blood`: fixed seed corpus, fixed-seed LCG, bounded
+iterations, crashes fail) and resource-budget tests: KDF parameter
+caps in `blood-security`, frame/message caps in `bloodstack-queue`
+and `bloodstack-mail`, source/output caps in
+`bloodstack-template`, catalog/expression caps in
+`bloodstack-i18n`, and limit/offset/identifier caps in
+`bloodstack-orm`. `bloodstack-auth` additionally carries
+fail-closed negative tests for WebAuthn (tampered assertion, wrong
+origin/RP hash, expired ceremony, replay counter), OIDC (bad
+issuer/audience/expiry/nonce), and SAML (unsigned, wrong audience,
+expired).
 
 ## Why trust Bloodstack
 

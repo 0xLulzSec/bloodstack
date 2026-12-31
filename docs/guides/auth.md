@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | ✅ Shipped 0.1.0 (OAuth2/OIDC, sessions, CSRF; SAML is 🗓️ Planned) |
+| Status | 📦 Published (pre-release) 0.4.0 (OAuth2/OIDC, WebAuthn/passkeys, signed SAML, sessions, CSRF) |
 | Blood toolchain | 0.0.28 |
-| Tests | 26, in the package repository (`blood test`): PKCE vector, flow, JWT, JWKS, session, CSRF |
+| Tests | 73, in the package repository (`blood test --list` count, 2026-12-31): PKCE vector, flow, JWT incl. RS256/ES256, JWKS, WebAuthn, signed SAML, session, CSRF, deterministic parser fuzz, fail-closed negatives |
 | Capabilities | `.Stdio`, `.Random` |
 | Dependencies | None beyond the Blood standard library. Pure Blood, no network I/O of its own |
 | Repository | <https://github.com/0xLulzSec/bloodstack-auth> |
@@ -139,29 +139,28 @@ package's `main.blood` (`blood run`).
 ## Verify it yourself
 
 ```bash
-blood test    # 26 tests: PKCE vector, flow, JWT, JWKS, session, CSRF
+blood test    # 73 tests: PKCE, flow, JWT, JWKS, WebAuthn, SAML,
+              # session, CSRF, parser fuzz, fail-closed negatives
 blood check
 blood run     # the example walkthrough
 ```
 
 ## Honest limits
 
-- **RS256 and ES256 ID tokens cannot be verified.** The Blood
-  standard library's crypto module provides SHA-256, HMAC, and
-  Ed25519, but no RSA or ECDSA verification, so this package
-  verifies HS256 and EdDSA only and fails closed with an explicit
-  unsupported-alg error for anything else. Many hosted providers
-  sign ID tokens with RS256 by default; against such a provider the
-  authorization flow, discovery parsing, and token exchange here
-  work, but ID-token verification will refuse the token until the
-  provider is configured for HS256 with a strong shared secret or
-  for EdDSA. Do not work around this by trusting an unverified
-  token.
+- **ID-token algorithms:** HS256, EdDSA, RS256, and ES256 verify
+  in pure Blood (RSA/ECDSA verification included), with JWKS key
+  selection. Anything else fails closed with an explicit
+  unsupported-alg error. Do not work around a refusal by trusting
+  an unverified token.
 - **Unaudited.** This package and the standard library crypto it
   builds on have not had an independent security audit. Review the
   code, pin exact versions, and test against your provider before
   relying on it for production sign-in.
-- SAML is 🗓️ Planned, not shipped.
+- SAML 2.0 Web Browser SSO messages ship with XML Signature
+  verification against a pinned IdP key; unsigned, wrong-audience,
+  and expired responses fail closed (negative tests in
+  `fuzz_tests.blood`). WebAuthn attestation beyond `none` and
+  `packed` self-attestation fails closed.
 - ⚠️ Blood is pre-alpha; this package's API may change with the
   language. Pin the package and toolchain versions together.
 

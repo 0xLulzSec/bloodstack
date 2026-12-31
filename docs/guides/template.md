@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | ✅ Shipped 0.1.0 |
+| Status | 📦 Published (pre-release) 0.3.0 |
 | Blood toolchain | 0.0.28 or newer |
-| Tests | 18, in the package repository (`blood test`) |
+| Tests | 71, in the package repository (`blood test --list` count, 2026-12-31), including deterministic parser fuzz and source/output budget caps |
 | Capabilities | `.Stdio` |
 | Dependencies | None. Pure Blood, no FFI |
 | Repository | <https://github.com/0xLulzSec/bloodstack-template> |
@@ -156,7 +156,7 @@ Handle the `.Err` branch and log the message with the template name.
 
 ```bash
 blood check
-blood test    # 18 tests
+blood test    # 71 tests
 blood run     # example app
 ```
 

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | ✅ Shipped 0.1.0 |
+| Status | 📦 Published (pre-release) 0.4.0 |
 | Blood toolchain | 0.0.28 |
-| Tests | 19 passed, 0 failed (`blood test --release`), against published test vectors |
+| Tests | 34 (`blood test --list` count, 2026-12-31), against published test vectors, including KDF budget boundaries and deterministic encoded-hash parser fuzz |
 | Capabilities | `.Stdio`, `.Random` |
 | Dependencies | None. Pure Blood, no FFI |
 | Audit status | ⚠️ Unaudited. No independent security audit has been performed |
@@ -23,7 +23,8 @@ so plainly (see [Honest limits](#honest-limits)).
 
 | Area | What you get | Standard |
 |---|---|---|
-| Password hashing | scrypt `n=32768, r=8, p=1`, 16-byte OS salt, encoded format with parameter upgrade detection | RFC 7914, OWASP parameters |
+| Password hashing (default) | **Argon2id** `m=19456 KiB, t=2, p=1`, 16-byte OS salt, 32-byte tag, PHC encoded format with parameter upgrade detection | RFC 9106, OWASP parameters |
+| Password hashing (legacy verify) | scrypt `n=32768, r=8, p=1`, still verifies and is flagged for rehash | RFC 7914, OWASP parameters |
 | Password hashing (alt) | PBKDF2-HMAC-SHA256, 600,000 iterations | RFC 8018, OWASP parameters |
 | Hashing / MAC | SHA-256, HMAC-SHA256 | FIPS 180-4, RFC 2104 |
 | Constant-time compare | All token/signature/password comparisons | No early exit, length folded in |
@@ -52,7 +53,7 @@ capability; never write a real secret into source code.
 namespace my_app
 
 pub fn main() needs { std.sys.Stdio, std.sys.Random } fails { std.sys.IoError, std.os.Errno } {
-    // Hash a password (scrypt, OWASP parameters)
+    // Hash a password (Argon2id, OWASP parameters, PHC format)
     let encoded = blood_security.hash_password("correct horse battery staple")?
     let ok = blood_security.verify_password("correct horse battery staple", encoded)
 
@@ -69,17 +70,22 @@ pub fn main() needs { std.sys.Stdio, std.sys.Random } fails { std.sys.IoError, s
 
 ## Passwords
 
-- Default: scrypt with OWASP parameters (`n=32768, r=8, p=1`),
-  a fresh 16-byte OS salt per password, and an encoded format that
+- Default: **Argon2id** with OWASP parameters
+  (`m=19456 KiB, t=2, p=1`), implemented in this package and
+  verified against the RFC 9106 section 5 test vectors, a fresh
+  16-byte OS salt per password, and a PHC encoded format that
   carries its parameters so `password_needs_rehash` can flag hashes
   for upgrade at next successful sign-in.
-- Alternative: PBKDF2-HMAC-SHA256 at 600,000 iterations.
+- Legacy verify: scrypt (`n=32768, r=8, p=1`) and
+  PBKDF2-HMAC-SHA256 at 600,000 iterations still verify and are
+  flagged for rehash to Argon2id.
 - Encoded hashes with absurd parameters are rejected before any KDF
   work — a stored value cannot turn verification into a denial of
   service.
-- Measured on the build machine (release binary): scrypt hash +
-  verify ≈ 0.5 s total. Tune parameters to your hardware; the
-  defaults follow OWASP guidance.
+- Tune parameters to your hardware; the defaults follow OWASP
+  guidance. Verification budgets (`MAX_ARGON2_*`, `MAX_SCRYPT_*`,
+  `MAX_PBKDF2_ITERATIONS`) reject hostile encoded parameters
+  before any KDF work.
 
 ## Sessions, CSRF, and rate limiting
 
@@ -114,12 +120,14 @@ pub fn main() needs { std.sys.Stdio, std.sys.Random } fails { std.sys.IoError, s
 
 ## Proven by tests
 
-`blood test --release` — **19 passed, 0 failed** (Blood 0.0.28):
+`blood test` — **34 tests** (`blood test --list` count, 2026-12-31; Blood 0.0.28):
 
 - SHA-256 against FIPS 180-4 vectors (empty, `abc`, multi-block)
 - HMAC-SHA256 against RFC 4231 test case 1
 - PBKDF2-HMAC-SHA256 against published vectors (1 and 4096 iterations)
 - scrypt against the RFC 7914 test vector
+- Argon2d, Argon2i, and Argon2id against all three RFC 9106
+  section 5 test vectors; Argon2id is the default password hash
 - Password hash → verify → wrong-password rejection,
   parameter-upgrade detection, hostile parameter rejection (DoS
   guard on encoded hashes)
@@ -146,7 +154,7 @@ audit, and this package has not had one.
 
 | Capability | blood-security | Typical framework default |
 |---|---|---|
-| Memory-hard password hashing by default | ✅ scrypt OWASP params | ⚠️ often bcrypt/PBKDF2, sometimes fast hash |
+| Memory-hard password hashing by default | ✅ Argon2id OWASP params | ⚠️ often bcrypt/PBKDF2, sometimes fast hash |
 | Constant-time token compare everywhere | ✅ | ⚠️ varies by helper |
 | CSRF double-submit bound to session | ✅ | ✅ usually |
 | Session expiry + secret rotation built in | ✅ | ⚠️ rotation often manual |
@@ -161,12 +169,13 @@ audit, and this package has not had one.
 
 - **Not audited.** This code has not had an independent security
   audit. It is not a substitute for one.
-- **Argon2id is the current first choice for password hashing**
-  (OWASP). It is not implemented here yet; scrypt with OWASP
-  parameters is the proven memory-hard option in this package today,
-  with PBKDF2-HMAC-SHA256 at 600,000 iterations as the alternative.
-  Argon2id is on the roadmap and will only ship with published test
-  vectors passing.
+- **Argon2id is implemented and is the default** password hash
+  (OWASP first choice), verified against the RFC 9106 vectors.
+  Lanes with `p > 1` run sequentially on one thread; the default
+  `p=1` is unaffected. Verification caps reject encoded hashes
+  above the stated memory/time/lane budgets before any KDF work,
+  so stronger hashes produced elsewhere above those caps will not
+  verify here.
 - **Pure Blood means no hardware acceleration.** SHA-256 here does
   not use SHA-NI. That is a performance limit, not a correctness
   one — parameters are set so the work factor stays meaningful.

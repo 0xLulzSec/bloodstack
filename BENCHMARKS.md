@@ -125,7 +125,32 @@ This table is updated with every benchmark run. When a number appears
 here, its harness, hardware, versions, and raw output appear with it —
 wins and losses alike.
 
-## First results — 2026-12-31
+### Canonical numbers (one figure per metric)
+
+The single canonical figure for each metric below is the median from
+the dedicated-machine canonical rerun of 2026-12-31 (AMD EPYC,
+4 vCPUs, 8 GiB RAM, load average 0.02–0.15; Blood 0.0.28 release
+builds; template 0.3.0, security 0.3.0; Python 3.13.5, Jinja2 3.1.6;
+seven interleaved rounds, fresh comparator each round; workload
+definitions in the canonical rerun section). Every other number in
+this document is historical or provisional and is labeled as such in
+its section heading; do not quote a historical figure as the current
+result. When a new dedicated-machine rerun lands, this table and the
+canonical rerun section change together and the previous canonical
+run becomes historical.
+
+| Metric (median ns/op) | Blood | Comparator | Verdict |
+|---|---:|---:|---|
+| Template cached render (466-byte source, 50-user context, 2,922-byte output) | 615,431 | Jinja2 135,536 | Loss, 4.54× |
+| Template fresh parse+render (same workload) | 627,400 | Jinja2 1,049,736 | Win, 0.60× |
+| SHA-256, 64 KiB | 125,925 | hashlib 31,087 | Loss, 4.08× |
+| SHA-256, 64 B | 249 | hashlib 297 | Win, 0.84× |
+| SHA-256, 32 B | 126 | hashlib 277 | Win, 0.45× |
+| HMAC-SHA256, 32 B | 597 | hashlib 1,091 | Win, 0.55× |
+| PBKDF2-HMAC-SHA256, 10k iterations | 2,416,193 | hashlib 1,226,073 | Loss, 1.96× |
+| scrypt, n=1024, r=8, p=1 | 1,051,239 | hashlib 1,381,596 | Win, 0.76× |
+
+## Historical: first results — 2026-12-31 (superseded)
 
 Harnesses and raw output: [benchmarks/](benchmarks/README.md),
 [benchmarks/results-2026-12-31.md](benchmarks/results-2026-12-31.md).
@@ -187,7 +212,7 @@ the loss.
 These were first-run numbers on one shared machine, reproduced below
 on a second, dedicated machine before any metric was claimed.
 
-## Second machine — 2026-12-31
+## Historical: second machine — 2026-12-31 (superseded)
 
 Raw output: [benchmarks/results-2026-12-31-machine2.md](benchmarks/results-2026-12-31-machine2.md).
 Dedicated Linux machine (AMD EPYC, 4 vCPUs, 7.8 GiB RAM, `sha_ni`
@@ -238,7 +263,7 @@ standard-library or FFI crypto bridge (pinned and documented, per our
 rules) or accepting the portability trade-off — and until one ships,
 this table keeps showing the loss.
 
-## Tuning round — 2026-12-31 (second machine)
+## Historical: tuning round — 2026-12-31 (provisional, superseded)
 
 > Superseded by the canonical rerun below (merged feature set,
 > template/security 0.3.0): the provisional template ratios in this
@@ -370,7 +395,7 @@ implementation is portable scalar code with no FFI. Until a pinned,
 documented standard-library or FFI crypto bridge ships, those rows
 keep showing the loss at its honest size.
 
-## Own-workload tail latency — 2026-12-31
+## Historical: own-workload tail latency — 2026-12-31 (contention-bound, not claimed)
 
 Suite: [bench/](bench/README.md) — harness
 ([bench/harness/main.blood](bench/harness/main.blood)), reproducible

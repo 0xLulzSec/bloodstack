@@ -89,6 +89,49 @@ releases, package discovery portal, prebuilt multi-platform
 binaries, ORM backends beyond SQLite. Phases and exit criteria:
 [ROADMAP.md](ROADMAP.md).
 
+## Trust-first pass — 2026-12-31 (core seven)
+
+- **Argon2id status, one statement everywhere:** implemented in
+  `blood-security` (`argon2.blood`), verified against the RFC 9106
+  section 5 vectors, and the default password hash
+  (`m=19456 KiB, t=2, p=1`, PHC format). scrypt/PBKDF2 still verify
+  and are flagged for rehash. The umbrella security guide previously
+  described scrypt as the default and Argon2id as unimplemented;
+  corrected in this pass. No document may describe Argon2id as
+  planned or unimplemented.
+- **Test counts are subset-labeled.** Counted 2026-12-31 by
+  `blood test --list` per package, cross-checked with
+  `grep -c '^test '` over each package's `.blood` files (agreement
+  on every row): auth 73, security 34, template 71, queue 61,
+  mail 60, orm 60, i18n 64 — subset subtotal 423 for these seven
+  only, not an ecosystem total. The Private CI column above keeps
+  the dated 2026-12-31 run's counts and is labeled as that run.
+- **Benchmarks have one canonical figure per metric:** the
+  dedicated-machine canonical rerun table at the top of
+  [BENCHMARKS.md](BENCHMARKS.md) (template cached render is a
+  4.54× loss there; the earlier cached win is withdrawn for the
+  current package). First-run, second-machine, tuning-round, and
+  own-workload sections are labeled historical/provisional in
+  their headings.
+- **Fuzz harnesses:** deterministic seed-corpus mutation
+  (`fuzz_tests.blood`, fixed-seed LCG, bounded iterations, crashes
+  fail) for the template, SMTP/IMAP, CBOR/WebAuthn, PO/MO/plural,
+  AMQP/Kafka, JWT/XML, encoded-hash, and ORM identifier parsers.
+  The template harness found and fixed a parser trap on an
+  unclosed `extends` tag.
+- **Negative tests:** WebAuthn tampered assertion / wrong origin /
+  wrong RP hash / expired ceremony / replay counter, OIDC bad
+  issuer / audience / expiry / nonce, and SAML unsigned / wrong
+  audience / expired all fail closed in `bloodstack-auth`.
+- **Resource budgets enforced and tested:** KDF verification caps
+  (`MAX_ARGON2_*`, `MAX_SCRYPT_*`, `MAX_PBKDF2_ITERATIONS` in
+  `blood-security`; direct primitives take caller parameters),
+  AMQP/Kafka declared-length caps and queue kind/payload caps,
+  SMTP reply / IMAP response / message caps, template
+  source/output caps, i18n catalog/expression caps, ORM
+  limit/offset/identifier caps. WebSocket frame caps live in the
+  realtime package, outside this pass's seven.
+
 ## Blockers
 
 1. **Workflow landing + tags are owner actions.** Prepared

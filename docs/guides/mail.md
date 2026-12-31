@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | ✅ Shipped 0.1.0 (SMTP send; IMAP read is 🗓️ Planned) |
+| Status | 📦 Published (pre-release) 0.2.0 (SMTP send and IMAP read) |
 | Blood toolchain | 0.0.28 or newer |
-| Tests | 22, in the package repository (`blood test`); the live-send test is environment-gated |
+| Tests | 60, in the package repository (`blood test --list` count, 2026-12-31), including deterministic SMTP/IMAP parser fuzz and reply/message budget caps; live tests are environment-gated |
 | Capabilities | `.Clock`, `.Fs`, `.Net`, `.Random`, `.Stdio` |
 | Dependencies | Blood's own TLS packages; the TLS backend links native crypto, so the dependency edge needs `allow_ffi: true` |
 | Repository | <https://github.com/0xLulzSec/bloodstack-mail> |
@@ -146,17 +146,20 @@ replies and returns every line sent.
 
 ```bash
 blood check
-blood test    # 22 tests; the live-send test is environment-gated
+blood test    # 60 tests; live tests are environment-gated
 blood run     # example: MIME output plus a mock SMTP dialogue
 ```
 
 ## Honest limits
 
-- One message per connection; no connection pooling or pipelining.
-- AUTH PLAIN and LOGIN only; no OAuth2/XOAUTH2 or CRAM-MD5.
-- No DKIM signing, S/MIME, or inline images (`Content-ID`) yet.
-- Reading mail over IMAP is 🗓️ Planned, not shipped. This package
-  sends; it does not receive.
+- No pipelining: commands run one at a time on a session.
+- SMTP AUTH PLAIN/LOGIN/CRAM-MD5 and OAuth2 (XOAUTH2/OAUTHBEARER)
+  ship, as do DKIM signing and inline images (`Content-ID`).
+  S/MIME is not covered.
+- IMAP read ships (list/select/search/fetch, envelope and body
+  structure parsing). Buffered responses carry byte budgets:
+  `MAX_SMTP_REPLY_BYTES`, `MAX_IMAP_RESPONSE_BYTES`, and
+  `MAX_MESSAGE_BYTES` for composed mail.
 - TLS comes from Blood's TLS packages, whose cryptography is
   unaudited upstream. The native crypto bridge is declared with
   `allow_ffi: true`, and verification cannot be switched off.

@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Status | ✅ Shipped 0.1.0 (SQLite; other backends are 🗓️ Planned) |
+| Status | 📦 Published (pre-release) 0.2.0 (SQLite; other backends are 🗓️ Planned) |
 | Blood toolchain | 0.0.28 |
-| Tests | Suite in the package repository (`blood test`): parameterization, injection rejection, every builder, schema, migrations, transactions, models, relations |
-| Capabilities | `.Stdio` |
-| Dependencies | None. Pure Blood, no FFI |
+| Tests | 60, in the package repository (`blood test --list` count, 2026-12-31): parameterization, injection rejection, builders, schema, migrations, transactions, models, relations, identifier fuzz, budget caps |
+| Capabilities | `.Stdio`, `.Fs` |
+| Dependencies | Vendored SQLite C amalgamation via declared FFI (pinned, documented in the package); query/schema/model layers are pure Blood |
 | Repository | <https://github.com/0xLulzSec/bloodstack-orm> |
 
 A SQLite query builder and model layer in pure Blood — schema
@@ -214,10 +214,9 @@ blood run     # the example program
 
 - SQLite dialect only. Backends beyond SQLite are 🗓️ Planned; do not
   assume generated SQL runs unchanged on another database.
-- No SQLite driver ships in the package, because Blood's standard
-  library has none. The recording driver proves the layers above
-  `Connection`; a production deployment supplies a native adapter
-  that binds parameters exactly as documented.
+- A real SQLite driver ships on the vendored amalgamation, and
+  real-driver tests run CRUD against database files. The recording
+  driver remains for asserting generated SQL and parameters.
 - No raw-fragment API, by design. A query shape the builder cannot
   express is a feature request, not a string to concatenate.
 - ⚠️ Blood is pre-alpha; this package's API may change with the

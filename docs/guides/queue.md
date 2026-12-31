@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Status | ✅ Shipped 0.1.0 (persistent WAL queue; Kafka/AMQP clients are 🗓️ Planned) |
+| Status | 📦 Published (pre-release) 0.4.0 (persistent WAL queue; AMQP/Kafka wire codecs and blocking clients) |
 | Blood toolchain | 0.0.28 or newer |
-| Tests | 15, in the package repository (`blood test`) |
-| Capabilities | `.Fs`, `.Stdio` |
+| Tests | 61, in the package repository (`blood test --list` count, 2026-12-31), including deterministic AMQP/Kafka codec fuzz and frame/job budget caps |
+| Capabilities | `.Fs`, `.Net`, `.Stdio` |
 | Dependencies | None. Pure Blood, no FFI |
 | Repository | <https://github.com/0xLulzSec/bloodstack-queue> |
 
@@ -140,7 +140,7 @@ after compact: pending=1
 
 ```bash
 blood check
-blood test    # 15 tests
+blood test    # 61 tests
 blood run     # example worker
 ```
 
@@ -154,9 +154,11 @@ compaction.
 
 - At-least-once delivery, never exactly-once. Idempotent handlers
   are required, not optional.
-- One writer per WAL file. This is an embedded queue for one
-  process, not a distributed broker; Kafka/AMQP clients are
-  🗓️ Planned.
+- Writers sharing one WAL are serialized by a file lock; this is
+  an embedded queue, not a distributed broker. AMQP 0-9-1 and
+  Kafka wire codecs plus blocking clients ship, with frame and
+  message size caps enforced before buffering; SASL/TLS and
+  produce/fetch are not covered.
 - Whole-log persistence per append favors an exact recovery story
   over write throughput. Compact long-lived queues, and measure
   before putting a high-rate workload on it.
