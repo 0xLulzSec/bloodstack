@@ -1,95 +1,125 @@
 # Bloodstack Roadmap
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="Bloodstack" width="420">
+  </picture>
+</p>
+
 ## Vision
 
-**A complete application layer for Blood Lang** — so that anyone who chooses Blood can build, ship, and run a real product with it: a web application, a media pipeline, an AI feature, a business integration, a developer tool — without leaving the language, without stitching together foreign runtimes, and without waiting for upstream to grow every layer itself.
+**Anyone who chooses Blood can build, ship, and run a real product in it** — a web application, a media pipeline, an AI feature, a business integration, a developer tool — without leaving the language, without stitching together foreign runtimes, and without waiting for the foundation to grow every layer itself.
 
 ## Mission
 
 1. **Build the application layer in pure Blood** — frameworks, media, AI, integrations, tools, registry — as focused, independently released packages; FFI only as a pinned, documented, replaceable bridge.
-2. **Ship production-shaped software, not demos** — single-binary deploy, documentation, tests, benchmarks with methodology, honest status including losses.
-3. **Set the standard for the Blood ecosystem** — MIT, semver, changelogs stating the tested Blood toolchain version, awesome-blood listing for every project.
-4. **Grow the community that maintains it** — open contributors, open sponsors, public roadmap, coordinated releases.
+2. **Ship production-shaped software, not demos** — single-binary deploy, documentation, required tests, reproducible benchmarks, honest status including losses.
+3. **Set a predictable standard** — MIT, semantic versioning, changelogs stating the tested Blood toolchain version, public listings for every package.
+4. **Grow the people who maintain it** — open contributors, open sponsors, public roadmap, coordinated releases.
 
-The planned packages below were scoped against the official `anomalyco/blood` repository tree in December 2026. The roadmap is phased: each phase builds on the previous one, and items move from **Planned** to **In progress** to **Shipped** as projects land.
+## How to read this roadmap
+
+Every item carries an honest status. Nothing is claimed before it is proven.
+
+| Label | Meaning |
+|---|---|
+| ✅ Shipped | Released, tested against a stated Blood version, documented |
+| 🔨 In progress | Being built now; usable parts marked experimental |
+| 🗓️ Planned | Scoped, phased, not started |
+| ⚠️ Experimental | Works, but may change without notice |
+
+Each phase ends with **exit criteria**: the verifiable conditions that must hold before the phase is called done. Phases are order, not walls — a contribution that ships a later-phase package early is welcome.
+
+Planned packages were scoped against the official `anomalyco/blood` repository tree in December 2026.
 
 ---
 
 ## Phase 0 — Umbrella foundation ✅
 
-Establish Bloodstack as the named home of the application layer.
+Establish Bloodstack as the named, trusted home of the application layer.
 
-- [x] Umbrella repository: ecosystem map, vision & mission, standards, contribution guide
-- [x] Ecosystem layers identified and mapped: full-stack framework, SSG, audio, crypto, API tooling
+- [x] Umbrella repository: vision, mission, ecosystem map, standards, contribution guide
+- [x] Logo and visual identity
 - [x] Package inventory scoped against the official Blood repository tree
-- [ ] Logo and visual identity
-- [ ] Submit Bloodstack and each project to awesome-blood / HOL Blood Registry
-- [ ] Sponsor links live in umbrella and project repositories
+- [ ] Submit Bloodstack to awesome-blood / HOL Blood Registry
+- [ ] Sponsor links live in umbrella and package repositories
 
-## Phase 1 — Core packages
+**Exit criteria:** a newcomer can land on this repository and answer, in one page: what Bloodstack is, what is shipped versus planned, what standard every package meets, and how to contribute or sponsor.
 
-Extract and harden the web-application core that every product needs, in production shape.
+## Phase 1 — Core packages 🔨
 
-- [x] **Full-stack framework layer** — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
-- [x] **SSG layer** — static site generation
-- [x] **Crypto layer** — applied crypto tooling
-- [x] Template engine (Jinja/Mustache-class), standalone — bloodstack-template
-- [ ] CSRF + session auth as a standalone package
-- [ ] OAuth2 / OIDC / SAML
-- [ ] GraphQL server + client
-- [ ] ORM on top of `sql` / `pg` / `bsqlite`
-- [ ] Coordinated releases: semver + changelog + tested-toolchain note for every project
+The web-application core every product needs, in production shape.
 
-## Phase 2 — Media + AI
+- [x] ✅ Full-stack framework layer — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
+- [x] ✅ Static site generation layer
+- [x] ✅ Crypto tooling layer (audit status stated honestly; see Security in README)
+- [x] ✅ Template engine — autoescape, filters, loops, inheritance, includes; test suite in-repo
+- [ ] 🗓️ CSRF + session auth as a standalone package
+- [ ] 🗓️ OAuth2 / OIDC / SAML
+- [ ] 🗓️ GraphQL server + client
+- [ ] 🗓️ ORM on top of `sql` / `pg` / `bsqlite`
+- [ ] 🗓️ Coordinated releases: semver + changelog + tested-toolchain note + checksums for every package
 
-The modern media stack and the AI runtime Blood does not ship yet.
+**Exit criteria:** every Phase 1 package installs from a documented source, passes its `blood test` suite on the stated toolchain, ships a changelog, and is publicly listed. A new web product can be built end-to-end in Blood without leaving the ecosystem.
 
-- [x] **Audio layer** — music composition on top of `pkg/audio`
-- [x] **API tooling layer** — REST API pattern (Swagger/OpenAPI, Docker/PaaS)
-- [ ] AVIF / HEIC decode + encode
-- [ ] MP3 / Opus / Vorbis / AAC / OGG codecs
-- [ ] MIDI read/write + playback
-- [ ] MP4 / H.264 / WebM / MKV mux-demux
-- [ ] Camera / microphone capture
-- [ ] ASR (Whisper-class speech recognition)
-- [ ] TTS (text-to-speech)
-- [ ] ONNX runtime bindings
-- [ ] Inference engine (upstream `gguf` is header parsing only)
-- [ ] Training utilities
+## Phase 2 — Media + AI 🗓️
 
-## Phase 3 — Business integrations
+The modern media stack and the AI runtime, native to Blood.
+
+- [x] ✅ Audio layer — music composition on Blood's synth/DSP basics
+- [x] ✅ API tooling layer — REST API pattern (Swagger/OpenAPI, Docker/PaaS)
+- [ ] 🗓️ AVIF / HEIC decode + encode
+- [ ] 🗓️ MP3 / Opus / Vorbis / AAC / OGG codecs
+- [ ] 🗓️ MIDI read/write + playback
+- [ ] 🗓️ MP4 / H.264 / WebM / MKV mux-demux
+- [ ] 🗓️ Camera / microphone capture
+- [ ] 🗓️ Speech recognition (Whisper-class)
+- [ ] 🗓️ Text-to-speech
+- [ ] 🗓️ ONNX runtime bindings
+- [ ] 🗓️ Inference engine (upstream `gguf` is header parsing today)
+- [ ] 🗓️ Training utilities
+
+**Exit criteria:** a media pipeline (ingest → transcode → serve) and an AI feature (speech in, speech out) each run from a single Blood binary, with reproducible benchmarks against the incumbent tools — wins and losses published.
+
+## Phase 3 — Business integrations 🗓️
 
 The integrations real products bill, notify, and localize with.
 
-- [ ] Email: SMTP send + IMAP read
-- [ ] Queues: Kafka / AMQP clients
-- [ ] MySQL / MongoDB / Elasticsearch clients
-- [ ] Payments (Stripe-class)
-- [ ] i18n / locale / gettext
-- [ ] SSH / FTP / LDAP / WebRTC
-- [ ] Bluetooth / USB / serial
-- [ ] DOCX / XLSX / PPTX read + write
-- [ ] Full PDF rendering
+- [ ] 🗓️ Email: SMTP send + IMAP read
+- [ ] 🗓️ Queues: Kafka / AMQP clients
+- [ ] 🗓️ MySQL / MongoDB / Elasticsearch clients
+- [ ] 🗓️ Payments (Stripe-class)
+- [ ] 🗓️ i18n / locale / gettext
+- [ ] 🗓️ SSH / FTP / LDAP / WebRTC
+- [ ] 🗓️ Bluetooth / USB / serial
+- [ ] 🗓️ DOCX / XLSX / PPTX read + write
+- [ ] 🗓️ Full PDF rendering
 
-## Phase 4 — Developer tools + registry
+**Exit criteria:** a typical SaaS checklist — send email, take payment, queue jobs, localize UI, export documents — is covered by Bloodstack packages with integration tests against real services, and credentials handled only through declared capabilities.
 
-Make Blood pleasant to develop in, and Bloodstack packages trivial to publish and discover.
+## Phase 4 — Developer tools + registry 🗓️
 
-- [ ] Browser automation (CDP / Playwright-class) — reverse-engineering and scraping toolkit
-- [ ] Debugger (DAP) — LSP exists upstream, DAP does not
-- [ ] VS Code extension
-- [ ] Disassembler / decompiler frontend (Capstone FFI) on top of upstream `binfmt`
-- [ ] Game engine / ECS / physics
-- [ ] Registry publishing flow for community packages (today: thorn-packages, bloodbank, blood.supply)
-- [ ] Package marketplace / discovery portal
-- [ ] Prebuilt multi-platform binaries for Bloodstack projects
+Make Blood pleasant to develop in, and Bloodstack packages trivial to publish, verify, and discover.
+
+- [ ] 🗓️ Browser automation (CDP / Playwright-class)
+- [ ] 🗓️ Debugger (DAP; LSP exists upstream)
+- [ ] 🗓️ VS Code extension
+- [ ] 🗓️ Disassembler / decompiler frontend on upstream `binfmt`
+- [ ] 🗓️ Game engine / ECS / physics
+- [ ] 🗓️ Registry publishing flow for community packages, with signed releases and checksums
+- [ ] 🗓️ Package discovery portal
+- [ ] 🗓️ Prebuilt multi-platform binaries for Bloodstack packages
+
+**Exit criteria:** a contributor can publish a package, a user can verify its signature and checksum, install it with declared capabilities, and debug it in their editor — without leaving Blood tooling.
 
 ---
 
 ## Principles
 
-1. Pure Blood first; FFI bridges are pinned, documented, and replaceable.
-2. Every release states the tested Blood toolchain version.
-3. Benchmarks publish methodology and losses, not only wins.
-4. MIT, semver, docs, tests, awesome-blood listing — no exceptions.
-5. Phases are order, not walls: a contribution that ships a later-phase package early is welcome.
+1. **Pure Blood first.** FFI bridges are pinned, documented, isolated, and replaceable — never silent.
+2. **Honest status.** Shipped, in progress, planned, experimental — labeled, with the tested toolchain version on every release.
+3. **Tests required.** No passing `blood test` suite, no release.
+4. **Reproducible benchmarks.** Methodology, hardware, wins and losses.
+5. **Safe by default.** Capability grants, safe defaults, audit honesty, responsible disclosure.
+6. **One standard.** MIT, semantic versioning, changelogs, public listings — no exceptions.

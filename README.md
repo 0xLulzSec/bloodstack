@@ -5,74 +5,96 @@
   </picture>
 </p>
 
-# Bloodstack
+<p align="center">
+  <strong>The application layer for Blood Lang.</strong><br>
+  Packages, tools, and standards for building real applications in Blood.<br>
+  One language. One binary. Every layer.
+</p>
 
-> **The application layer for Blood Lang.**
+<p align="center">
+  <a href="https://github.com/anomalyco/blood"><img src="https://img.shields.io/badge/Blood-pre--alpha%200.0.x-crimson?style=flat-square&labelColor=0d1117" alt="Blood pre-alpha"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7ee787?style=flat-square&labelColor=0d1117" alt="MIT license"></a>
+  <a href="ROADMAP.md"><img src="https://img.shields.io/badge/roadmap-public-79c0ff?style=flat-square&labelColor=0d1117" alt="Public roadmap"></a>
+</p>
 
-Bloodstack is an open-source ecosystem of production-shaped libraries, frameworks, and tools built on top of [Blood](https://github.com/anomalyco/blood) — Anomaly's pre-alpha systems language that compiles to native code and WebAssembly.
+---
 
-Blood ships a remarkably complete foundation: 95 first-party packages covering HTTP, SQL, native UI, image and audio basics, PDF, gRPC, and more. What it does not ship yet is the **application layer** — the frameworks, integrations, and media/AI tooling you need to build and run real products. That is the layer Bloodstack builds, in pure Blood wherever possible, with FFI only where no pure implementation exists yet.
+## What Bloodstack is
+
+[Blood](https://github.com/anomalyco/blood) is Anomaly's systems language: native code and WebAssembly from one codebase, with a remarkably complete first-party foundation — HTTP, SQL, native UI, image and audio basics, PDF, gRPC, and more across 95 first-party packages.
+
+Bloodstack builds the layer above that foundation: the frameworks, integrations, media and AI tooling, and developer tools that real products need — written in pure Blood wherever possible, shipped as focused, independently released packages, and held to one public standard of quality and honesty.
+
+This repository is the umbrella: vision, mission, roadmap, standards, and contribution guide for the whole ecosystem.
 
 ## Vision
 
-**A complete application layer for Blood Lang** — so that anyone who chooses Blood can build, ship, and run a real product with it: a web application, a media pipeline, an AI feature, a business integration, a developer tool — without leaving the language, without stitching together foreign runtimes, and without waiting for upstream to grow every layer itself.
+**Anyone who chooses Blood can build, ship, and run a real product in it.**
 
-Blood's foundation is already remarkably complete for a pre-alpha language. Our vision is that the layer above it — frameworks, media, AI, integrations, tools, and registry — becomes just as complete, just as native, and just as honest about its status. One language, one binary, every layer.
+A web application, a media pipeline, an AI feature, a business integration, a developer tool — without leaving the language, without stitching together foreign runtimes, and without waiting for the foundation to grow every layer itself. The application layer should be as complete, as native, and as honest about its status as the foundation beneath it.
 
 ## Mission
 
-1. **Build the application layer in pure Blood.** Frameworks, template/session/auth, media codecs, ASR/TTS and inference, email/queues/payments/i18n, office documents, browser automation, debugger, and registry publishing — each as a focused, independently released package. FFI only as a pinned, documented, replaceable bridge where no pure implementation exists yet.
-2. **Ship production-shaped software, not demos.** Every project is deployable as a single native binary (or WASM), documented, tested, benchmarked with methodology, and honest about what is proven versus experimental — including the metrics we lose.
-3. **Set the standard for the Blood ecosystem.** MIT license, semantic versioning, changelogs that state the tested Blood toolchain version, and an awesome-blood listing for every project — so Bloodstack quality is predictable before you read a line of code.
-4. **Grow the community that maintains it.** Open contributors, open sponsors, public roadmap, and coordinated releases — because an ecosystem layer is only as durable as the people who keep it current while Blood itself moves fast.
+1. **Build the application layer in pure Blood.** Frameworks, templates, sessions and auth, media codecs, speech and inference, email, queues, payments, i18n, office documents, browser automation, debugging, and registry publishing — each a focused package with its own release cadence. FFI only as a pinned, documented, replaceable bridge where no pure implementation exists yet.
+2. **Ship production-shaped software, not demos.** Deployable as a single native binary or WASM, documented, tested, and honest about what is proven versus experimental — including the metrics we lose.
+3. **Set a predictable standard.** MIT license, semantic versioning, changelogs that state the tested Blood toolchain version, reproducible benchmarks, and a public listing for every package — so quality is predictable before you read a line of code.
+4. **Grow the people who maintain it.** Open contributors, open sponsors, public roadmap, coordinated releases. An ecosystem layer is only as durable as the community keeping it current while Blood itself moves fast.
 
-The phased plan for getting there lives in [ROADMAP.md](ROADMAP.md).
+The phased plan lives in [ROADMAP.md](ROADMAP.md), with exit criteria for every phase.
 
-## Why Bloodstack
+## Status, honestly
 
-- **Pure Blood first.** Every project starts as native Blood code. FFI is a bridge, not a crutch — and each bridge is documented, pinned, and replaceable.
-- **One binary, everywhere.** Bloodstack projects compile to a single native binary (or WASM) with no runtime to install. Deploy to a VPS, a container, or a PaaS with one file.
-- **Honest status.** Blood is pre-alpha and breaks compatibility freely before 1.0. Every Bloodstack release states the exact Blood version it was built and tested against, and what is proven versus experimental.
-- **Standards over sprawl.** MIT license, semantic versioning, documentation, tests, and an [awesome-blood](https://github.com/hashgraph-online/awesome-blood) listing for every project.
+Blood is early pre-alpha: it changes a lot and offers no backward compatibility before 1.0. Bloodstack inherits that reality, and labels everything accordingly:
+
+| Label | Meaning |
+|---|---|
+| ✅ **Shipped** | Released, tested against a stated Blood version, documented |
+| 🔨 **In progress** | Being built now; usable parts are marked experimental |
+| 🗓️ **Planned** | On the roadmap with a phase and exit criteria; not started |
+| ⚠️ **Experimental** | Works, but API or behavior may change without notice |
+
+No label, no claim. If a package says it is fast, the benchmark and its methodology are in the repository. If it depends on FFI or an external service, that is stated up front with the pinned version.
 
 ## Ecosystem map
 
-| Layer | What it covers |
-|---|---|
-| **Full-stack framework layer** | File routing + codegen, SSR/SSG, typed API routes with OpenAPI, SQLite/Postgres, auth + CSRF + rate limiting, persistent queues, channels/LiveView/cluster, HTTP/2 with in-binary TLS 1.3, JS/TS client and framework adapters |
-| **SSG layer** | Content-focused static site generation with components and islands |
-| **Audio layer** | Music composition and orchestration on top of Blood's `pkg/audio` synth/DSP basics: scores, instruments, rendering |
-| **Crypto layer** | Practical applied crypto tooling (standard AES-256-GCM plus a Blood-only format) |
-| **API tooling layer** | Live REST API pattern in Blood: Swagger docs, OpenAPI 3.1, Docker/PaaS deploy, resilient upstream handling with partial fallback |
+| Layer | Status | What it covers |
+|---|---|---|
+| Full-stack framework | ✅ Shipped | File routing + codegen, SSR/SSG, typed API routes with OpenAPI, SQLite/Postgres, auth + CSRF + rate limiting, persistent queues, channels/LiveView/cluster, HTTP/2 with in-binary TLS 1.3, JS/TS client |
+| Static site generation | ✅ Shipped | Content-focused SSG with components and islands |
+| Template engine | ✅ Shipped | Jinja-class templates: autoescape, filters, loops, inheritance, includes |
+| Audio | ✅ Shipped | Music composition and orchestration on Blood's synth/DSP basics |
+| Crypto tooling | ✅ Shipped | Applied crypto utilities; see Security below for audit status |
+| API tooling | ✅ Shipped | Live REST API pattern: Swagger docs, OpenAPI 3.1, Docker/PaaS deploy |
+| Media codecs | 🗓️ Planned | AVIF/HEIC, MP3/Opus/AAC, MIDI, MP4/WebM |
+| AI runtime | 🗓️ Planned | Speech recognition, text-to-speech, inference engine |
+| Business integrations | 🗓️ Planned | Email, queues, payments, i18n, office documents |
+| Developer tools | 🗓️ Planned | Browser automation, debugger, editor support |
+| Registry publishing | 🗓️ Planned | Public publish flow for community packages |
 
-Each layer ships as focused, independently released packages. This repository is the umbrella: ecosystem map, roadmap, standards, and contribution guide.
+Detail, ordering, and exit criteria: [ROADMAP.md](ROADMAP.md).
 
-## Roadmap: planned packages
+## Why trust Bloodstack
 
-The following planned packages were scoped against the official `anomalyco/blood` repository tree (December 2026). Bloodstack builds them in application-layer order. See [ROADMAP.md](ROADMAP.md) for detail and status.
+- **Tests are required, not aspirational.** Every package ships a `blood test` suite in-repo; a release without passing tests does not happen.
+- **Versions mean something.** Semantic versioning, a changelog per release, and the exact Blood toolchain version each release was built and tested against — critical while Blood is pre-alpha.
+- **Benchmarks are reproducible.** Performance claims publish methodology, hardware, and the metrics we lose, not only the wins.
+- **Listings are public.** Packages are submitted to [awesome-blood](https://github.com/hashgraph-online/awesome-blood) and scanned by the HOL Blood Registry, so status is visible outside our own repositories.
+- **No silent substitution.** Pure Blood first. Every FFI bridge or external service is named, pinned to an exact version, and designed to be replaceable.
 
-- **Media** — AVIF/HEIC, MP3/Opus/Vorbis/AAC/OGG, MIDI, MP4/H.264/WebM/MKV, camera/microphone capture
-- **AI/ML** — ASR (Whisper-class), TTS, ONNX runtime bindings, a real inference engine (upstream `gguf` is a header parser only), training utilities
-- **Web application** — template engine, CSRF, session auth, OAuth2/OIDC/SAML, GraphQL, ORM
-- **Integrations** — email (SMTP/IMAP), queues (Kafka/AMQP), MySQL/MongoDB/Elasticsearch clients, payments, i18n/locale, SSH/FTP/LDAP/WebRTC, Bluetooth/USB/serial
-- **Documents** — DOCX/XLSX/PPTX read/write, full PDF rendering
-- **Developer tools** — browser automation (CDP/Playwright-class), debugger (DAP), VS Code extension, disassembler/decompiler frontend, game engine/ECS/physics
-- **Ecosystem** — public registry publishing (`blood pkg` currently covers first-party + git/path sources; community registries such as thorn-packages, bloodbank, and blood.supply fill this today), marketplace
+## Security
 
-## Standards
+Safety is a design constraint, not a footnote:
 
-Every Bloodstack project commits to:
+- **Capability grants.** Packages declare the capabilities they need (network, filesystem, FFI) through Blood's package capability system; nothing reaches for more than it declares.
+- **No silent FFI.** Native bridges are documented, version-pinned, and isolated behind a Blood API, so a bridge can be audited or swapped without rewriting callers.
+- **Audit honesty.** Blood's own cryptography and TLS are **unaudited upstream**, and Bloodstack says so wherever they are used. Standard algorithms only; no home-grown cryptography presented as safe.
+- **Release integrity.** Releases publish checksums; signed releases are on the roadmap as the registry phase lands.
+- **Responsible disclosure.** Found a vulnerability? Open a private security advisory on the affected repository, or contact the maintainers before public disclosure. We credit reporters and publish fixes with changelogs.
+- **Safe defaults.** Autoescaping in templates, CSRF protection and rate limiting in the framework layer, secrets kept out of repositories and logs.
 
-1. **MIT license**, open contributors, open sponsors.
-2. **Semantic versioning** with a changelog per release; the tested Blood toolchain version is stated in every release note.
-3. **Documentation** — README with install, quickstart, and honest limitations; API docs generated where the project exposes an API (OpenAPI for HTTP services).
-4. **Tests** — `blood test` suite in-repo; benchmarks published with methodology when performance is claimed, including the metrics we lose.
-5. **awesome-blood listing** — each project is submitted to the curated list and scanned by the HOL Blood Registry.
-6. **No silent substitution** — if a project uses FFI or an external service, it says so up front, with the pinned version.
+## Quickstart
 
-## Getting started
-
-Install Blood first:
+Install Blood:
 
 ```bash
 curl -fsSL https://blood-lang.org/install.sh | sh
@@ -81,17 +103,17 @@ blood test
 blood run
 ```
 
-Then pick a layer from the ecosystem map above and follow its package documentation. The full-stack framework layer is the recommended entry point for web applications.
+Then pick a layer from the ecosystem map and follow its package documentation. Pin your Blood toolchain version — pre-alpha means the ground moves, and every Bloodstack release tells you exactly which version it stands on.
 
-> **Pre-alpha warning:** Blood itself is early pre-alpha, will change a lot, and offers no backward compatibility before 1.0. Its cryptography and TLS are unaudited upstream. Bloodstack inherits those caveats — evaluate accordingly, pin your toolchain, and read each project's stated limitations.
+> **Pre-alpha warning:** Blood will change a lot before 1.0, with no backward-compatibility guarantee, and its cryptography and TLS are unaudited. Bloodstack inherits those caveats. Evaluate accordingly, pin versions, and read each package's stated limitations.
 
 ## Contributing
 
-Contributions are welcome across all Bloodstack projects — code, documentation, benchmarks, and new packages from the roadmap. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and standards.
+Code, documentation, benchmarks, and new packages from the roadmap are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the standards every contribution is held to.
 
 ## Sponsors
 
-Bloodstack is independently maintained and open to sponsors. Sponsorship funds toolchain tracking (Blood moves fast), benchmark infrastructure, and documentation. Sponsor links will be listed here and in each project repository.
+Bloodstack is independently maintained and open to sponsors. Sponsorship funds toolchain tracking (Blood moves fast), benchmark infrastructure, and documentation. Sponsor links will be listed here and in each package repository.
 
 ## License
 
