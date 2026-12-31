@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Status | 📦 Published (pre-release) 0.4.0 |
+| Status | 📦 Published (pre-release) 0.3.0 public (0.4.0 local, IN_QC, not public) |
 | Blood toolchain | 0.0.28 |
-| Tests | 34 (`blood test --list` count, 2026-12-31), against published test vectors, including KDF budget boundaries and deterministic encoded-hash parser fuzz |
-| Capabilities | `.Stdio`, `.Random` |
+| Tests | Not pinned here (suites grow; counts copied into guides went stale the same day) — run `blood test --list` in the package clone for its current suite |
+| Capabilities | `.Stdio`, `.Random` — as documented here, unverified against the current manifest; check `package.blood` at the head you vendor and grant only what it declares |
 | Dependencies | None. Pure Blood, no FFI |
 | Audit status | ⚠️ Unaudited. No independent security audit has been performed |
 | Repository | <https://github.com/0xLulzSec/blood-security> |
@@ -24,7 +24,7 @@ so plainly (see [Honest limits](#honest-limits)).
 | Area | What you get | Standard |
 |---|---|---|
 | Password hashing (default) | **Argon2id** `m=19456 KiB, t=2, p=1`, 16-byte OS salt, 32-byte tag, PHC encoded format with parameter upgrade detection | RFC 9106, OWASP parameters |
-| Password hashing (legacy verify) | scrypt `n=32768, r=8, p=1`, still verifies and is flagged for rehash | RFC 7914, OWASP parameters |
+| Password hashing (legacy verify) | scrypt `n=32768, r=8, p=1` legacy verify only, flagged for rehash | RFC 7914 vector; **below** the OWASP minimum (`n=131072, r=8, p=1`) — one quarter of the OWASP work factor, not OWASP parameters |
 | Password hashing (alt) | PBKDF2-HMAC-SHA256, 600,000 iterations | RFC 8018, OWASP parameters |
 | Hashing / MAC | SHA-256, HMAC-SHA256 | FIPS 180-4, RFC 2104 |
 | Constant-time compare | All token/signature/password comparisons | No early exit, length folded in |
@@ -76,7 +76,8 @@ pub fn main() needs { std.sys.Stdio, std.sys.Random } fails { std.sys.IoError, s
   16-byte OS salt per password, and a PHC encoded format that
   carries its parameters so `password_needs_rehash` can flag hashes
   for upgrade at next successful sign-in.
-- Legacy verify: scrypt (`n=32768, r=8, p=1`) and
+- Legacy verify: scrypt (`n=32768, r=8, p=1` — below the OWASP
+  minimum `n=131072`, i.e. quarter strength; verify-and-rehash only) and
   PBKDF2-HMAC-SHA256 at 600,000 iterations still verify and are
   flagged for rehash to Argon2id.
 - Encoded hashes with absurd parameters are rejected before any KDF

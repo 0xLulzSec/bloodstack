@@ -58,9 +58,9 @@ deployment still owns.
 | [bloodstack-i18n](guides/i18n.md) | Malformed catalogs return positioned errors, never panics; untranslated keys stay visible instead of rendering blank |
 | [blood-security](guides/security.md) | Argon2id/scrypt/PBKDF2/SHA-256/HMAC against published vectors; constant-time compare; fail-closed OS randomness; strict headers; hostile-hash DoS guard |
 
-Each guide states how to run the suite yourself and pins no test
-count (suites grow; run `blood test --list` in the package for its
-current count).
+Each guide pins no test count and its capability list is unverified
+against the current manifest (suites and manifests move; run
+`blood test --list` and read `package.blood` in the package clone).
 A property without a named test is a target, not a claim.
 
 ## Audit status, honestly
@@ -97,8 +97,7 @@ handling real users' data.
   OIDC. This is a known open finding in the pre-release auth
   package, not yet closed. Detail: [auth guide](guides/auth.md).
 - **Argon2id is the default password hash** in blood-security
-  (`m=19456 KiB, t=2, p=1`, OWASP parameters), with scrypt and
-  PBKDF2-HMAC-SHA256 still verifying and flagged for rehash. Detail:
+  (`m=19456 KiB, t=2, p=1`, OWASP parameters), with scrypt (legacy `n=32768`, below the OWASP minimum `n=131072` — quarter strength, verify-and-rehash only) and PBKDF2-HMAC-SHA256 still verifying and flagged for rehash. Detail:
   [security package guide](guides/security.md). A per-package ASVS
   L1/L2 checklist mapping is in [ASVS-AUDIT.md](ASVS-AUDIT.md); it is a
   self-audit, not an independent audit or a certification.

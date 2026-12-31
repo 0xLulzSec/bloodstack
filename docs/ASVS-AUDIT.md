@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Date | 2026-12-31 |
+| Date | 2026-12-31 (historical snapshot; scope versions, test counts, and several findings below are stale/superseded — do not quote as current state; current status: [../STATE.md](../STATE.md)) |
 | Standard | OWASP Application Security Verification Standard (ASVS) 4.0.3, Levels 1 and 2 |
 | Scope | `bloodstack` (umbrella docs/policy), `bloodstack-auth` 0.2.0, `bloodstack-i18n` 0.2.0, `bloodstack-mail` 0.1.0, `bloodstack-orm` 0.2.0, `bloodstack-queue` 0.2.0, `bloodstack-template` 0.1.0, `blood-security` 0.2.0 (versions from each `package.blood`) |
 | Method | Static review of source, READMEs, package manifests, and in-repo test suites. Test suites were not re-run in this audit environment (no Blood toolchain on PATH), so test counts below are the counts stated in each README. |
@@ -38,7 +38,7 @@ unsafely), and each is labelled as such.
 | bloodstack-orm | Partial | Partial | Bound parameters, identifier/operator allow-lists, guarded mass assignment, one-statement prepare pass; vendored native code widens the trusted base, LIKE wildcards are not escaped, no encryption at rest or authorizer. |
 | bloodstack-queue | Partial | Partial | WAL checksums, torn-tail recovery, fail-closed wire codecs with caller caps pass; checksum is non-cryptographic, payloads are plaintext at rest, no queue-level authorization or size caps. |
 | bloodstack-template | Partial | Partial | HTML autoescaping by default with explicit `raw` opt-out and recursion cap pass; escaping is HTML-context only and there was no output-size cap at audit time (source/output byte budgets added 2026-12-31, `MAX_TEMPLATE_SOURCE_BYTES` / `MAX_TEMPLATE_OUTPUT_BYTES`). |
-| blood-security | Partial | Partial | Argon2id/scrypt/PBKDF2 at OWASP parameters, constant-time compare, strict headers/cookies, CSRF, rate limiting pass; session/CSRF secrets have no enforced minimum length, audit lines are not encoded, no revocation or idle timeout. |
+| blood-security | Partial | Partial | Argon2id at OWASP minimum parameters; scrypt legacy verify below OWASP minimum (n=32768 vs 131072), PBKDF2-HMAC-SHA256 600k, constant-time compare, strict headers/cookies, CSRF, rate limiting pass; session/CSRF secrets have no enforced minimum length, audit lines are not encoded, no revocation or idle timeout. |
 
 No package is rated Pass overall at L1 or L2, because every package leaves
 at least one applicable control to the caller or carries a stated limit.

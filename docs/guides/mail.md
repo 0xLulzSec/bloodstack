@@ -4,8 +4,8 @@
 |---|---|
 | Status | 📦 Published (pre-release) 0.2.0 (SMTP send and IMAP read) |
 | Blood toolchain | 0.0.28 or newer |
-| Tests | 60, in the package repository (`blood test --list` count, 2026-12-31), including deterministic SMTP/IMAP parser fuzz and reply/message budget caps; live tests are environment-gated |
-| Capabilities | `.Clock`, `.Fs`, `.Net`, `.Random`, `.Stdio` |
+| Tests | Not pinned here (suites grow; counts copied into guides went stale the same day) — run `blood test --list` in the package clone for its current suite |
+| Capabilities | `.Clock`, `.Fs`, `.Net`, `.Random`, `.Stdio` — as documented here, unverified against the current manifest; check `package.blood` at the head you vendor and grant only what it declares |
 | Dependencies | Blood's own TLS packages; the TLS backend links native crypto, so the dependency edge needs `allow_ffi: true` |
 | Repository | <https://github.com/0xLulzSec/bloodstack-mail> |
 
@@ -15,11 +15,7 @@ or LOGIN. No dependencies beyond Blood's own TLS packages.
 
 ## Install
 
-```bash
-blood pkg add bloodstack_mail
-```
-
-Or vendor the package and add it as a path dependency in
+No registry/tag install exists yet (no release tag; short-name `blood pkg add …` does not resolve). Vendor the package and add it as a path dependency in
 `package.blood`. Your root program provides the runtime layers once:
 
 ```blood
@@ -145,9 +141,9 @@ replies and returns every line sent.
 ## Verify it yourself
 
 ```bash
-blood check
-blood test    # 60 tests; live tests are environment-gated
-blood run     # example: MIME output plus a mock SMTP dialogue
+blood check .
+blood test .  # suite size not pinned here; blood test --list
+blood check . && blood test .  # library package: no runnable root; do not `blood run` here
 ```
 
 ## Honest limits

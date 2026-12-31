@@ -19,6 +19,7 @@ import os
 import platform
 import re
 import statistics
+import hashlib
 import subprocess
 import sys
 
@@ -29,6 +30,17 @@ EXPECTED_CORRECTNESS = {
     "sha256_empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "sha256_64k": "4b640d85ab3ba30fd02c9fc9db4a8928f416322ad27022ea58a65aaee68a4df2",
     "pbkdf2_10k": "56a384014ad36808cc0fab21f7526f986b5b0fe60d1a75cd31b7c80f1823d3de",
+}
+
+# Exact per-sample checksum the harness must emit; anything else
+# (including the old masked-.Err 0, or a wrong-length render) refuses
+# the run instead of publishing a timing for a failed operation.
+EXPECTED_CHECKSUM = {
+    "template_cached_render": 2922,
+    "template_fresh_parse_render": 2922,
+    "sha256_64kib": 0x4B + 1,          # first digest byte + 1
+    "sha256_64b": 253 * 100 + 1,  # sum of first bytes, batch 100, + 1
+    "pbkdf2_sha256_10k": 0x56 + 1,     # first dk byte + 1
 }
 
 WORKLOADS = {
@@ -112,16 +124,17 @@ def parse_run(stdout):
             # A masked render/KDF error must never become a timing:
             # the harness emits error lines, and checksum=0 (the old
             # .Err(_) mask) is refused here as a second gate.
-            if int(fields.get("checksum", "0")) <= 0:
+            if int(fields.get("checksum", "0")) != EXPECTED_CHECKSUM[name]:
                 raise SystemExit(
-                    f"{name}: non-positive checksum {fields.get('checksum')!r} "
-                    "(masked error sample; refusing to publish timings)")
+                    f"{name}: checksum {fields.get('checksum')!r} != "
+                    f"expected {EXPECTED_CHECKSUM[name]} "
+                    "(masked error or wrong result; refusing timings)")
             ns = int(fields["ns"])
             if ns <= 0:
                 raise SystemExit(
                     f"{name}: non-positive sample ns={ns} "
                     "(monotonic clock must never go backwards or read zero)")
-            samples[name].append(ns / batch)  # ns per op
+            samples[name].append(ns)  # raw batch ns, full precision
     for key, expected in EXPECTED_CORRECTNESS.items():
         got = correctness.get(key)
         if got != expected:
@@ -140,7 +153,8 @@ def parse_run(stdout):
     return correctness, samples
 
 
-def stats_for(per_op_ns, meta):
+def stats_for(batch_ns, meta):
+    per_op_ns = [ns / meta["batch"] for ns in batch_ns]
     ordered = sorted(per_op_ns)
     total_ops = len(per_op_ns) * meta["batch"]
     total_ns = sum(per_op_ns) * meta["batch"]
@@ -216,6 +230,9 @@ def main():
     ap.add_argument("--blood-version", default="unknown")
     ap.add_argument("--template-dir", default="")
     ap.add_argument("--security-dir", default="")
+    ap.add_argument("--harness", default="")
+    ap.add_argument("--timeout", type=float, default=600.0,
+                    help="per-run harness timeout in seconds (fail-closed)")
     args = ap.parse_args()
     if args.runs < 1:
         raise SystemExit("--runs must be >= 1")
@@ -224,7 +241,12 @@ def main():
     runs = []
     correctness = None
     for i in range(args.runs):
-        proc = subprocess.run([args.bin], capture_output=True, text=True)
+        try:
+            proc = subprocess.run([args.bin], capture_output=True, text=True,
+                                  timeout=args.timeout)
+        except subprocess.TimeoutExpired:
+            raise SystemExit(f"harness run {i + 1} timed out after "
+                             f"{args.timeout}s; refusing timings")
         if proc.returncode != 0:
             sys.stderr.write(proc.stdout)
             sys.stderr.write(proc.stderr)
@@ -233,7 +255,8 @@ def main():
         run = {"run": i + 1, "workloads": {}}
         for name, meta in WORKLOADS.items():
             entry = stats_for(samples[name], meta)
-            entry["samples_ns_per_op"] = [round(v, 1) for v in samples[name]]
+            entry["samples_batch_ns"] = samples[name]
+            entry["samples_ns_per_op"] = [ns / entry["batch"] for ns in samples[name]]
             run["workloads"][name] = entry
         runs.append(run)
         print(f"run {i + 1}/{args.runs} done", file=sys.stderr)
@@ -256,7 +279,7 @@ def main():
 
     result = {
         "suite": "bloodstack-own-workload",
-        "schema": 1,
+        "schema": 2,
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc)
         .strftime("%Y-%m-%dT%H:%M:%SZ"),
         "method": {
@@ -272,6 +295,18 @@ def main():
             "batching_note": "batch=1 except sha256_64b (batch=100); batching "
                              "smooths intra-batch tail latency for that workload",
             "correctness": correctness,
+        },
+        "provenance": {
+            "collector_sha256": hashlib.sha256(
+                open(__file__, "rb").read()).hexdigest(),
+            "harness_sha256": (hashlib.sha256(
+                open(args.harness, "rb").read()).hexdigest()
+                if args.harness and os.path.exists(args.harness) else None),
+            "template_dir": os.path.basename(args.template_dir.rstrip("/")) or None,
+            "security_dir": os.path.basename(args.security_dir.rstrip("/")) or None,
+            "note": "package versions/toolchain below are read from the "
+                    "sibling checkouts at run time; heads are not recorded "
+                    "here and must not be inferred",
         },
         "environment": {
             "blood_version": args.blood_version,

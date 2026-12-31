@@ -4,8 +4,8 @@
   "toolchain": {
     "name": "Blood",
     "version": "0.0.28",
-    "artifact_sha256": null,
-    "artifact_sha256_reason": "not yet taken from upstream official SHA256SUMS.txt; secondary hashes are not quoted"
+    "artifact_sha256": "6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b",
+    "artifact": "anomalyco/blood v0.0.28 blood-0.0.28-linux-x86_64.tar.gz"
   },
   "scope": {
     "listed_packages": 33,
@@ -435,5 +435,7 @@
       "verification": "unrecorded",
       "reason": "publication state not verified in this baseline; no local-only or Published claim until observed"
     }
-  ]
+  ],
+  "status": "historical_snapshot_stale",
+  "superseded_note": "Heads/versions/public_ci below are the 2026-12-31 17:32 WIB snapshot and are stale/unverified as current (upstream moved the same day; umbrella head here predates 4967231 and 5daedc1). Public CI state is superseded by the 2026-12-31 ~21:05 WIB audit: 35/35 repos carry ci.yml, 15 pass check+test only, 20 fail at install on a 404 Blood asset. Local hardening fixes IN_QC, pdf/wasm BLOCKED. Do not quote heads from this file as current."
 }

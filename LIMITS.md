@@ -2,7 +2,7 @@
 
 Collected 2026-12-31 (UTC) from README.md / ROADMAP.md across `~/workspace/bloodstack*`, `blood-security`, `blood-framework` (Vena), `astro-blood`, `blood-symphony`, and `vena-crypto`. Docs-only registry: no Vena/astro-blood code was edited, and no claim below was re-tested for this file — the Proof column is the source statement that proves the limit (or, for `fixed`, the later statement that proves it closed). Where a README contradicts itself, both sides are cited and the stale side is marked `fixed`.
 
-**Total: 216 limits** — chasing 113 · fixed 19 · structural 84.
+**Registered rows: 216** — chasing 113 · fixed 19 · structural 84. Semantics, honestly: `fixed` rows are closed/stale-claim rows, not current limits, so **open limits are 197** (113 chasing + 84 structural), not 216. Scope is also wider than Bloodstack: 58 rows belong to Vena (28), astro-blood (21), Blood Symphony (4), and vena-crypto (5), leaving 158 Bloodstack/umbrella/internal rows (139 open). Coverage gaps below are uncounted, several rows duplicate a limit stated in two packages, and no row was re-tested for this registry — quote a row with its status and scope, never the bare total. (An earlier 213 figure, wherever quoted, does not match the 216 rows actually registered here.)
 
 ## How to read
 

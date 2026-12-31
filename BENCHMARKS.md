@@ -133,31 +133,23 @@ replaces it.
   `time.perf_counter_ns()` (monotonic). A clock step inside a Blood
   round would corrupt that round's mean. No CPU pinning or
   frequency-governor control is used on either side, then or now.
-- **New protocol (implemented 2026-12-31, no canonical numbers yet).**
-  `benchmarks/compare.py` now runs both sides under one enforced
-  protocol table: every workload warms up (template 200/50, SHA-256
-  64 KiB 20, small-input hash 2,000 ops, PBKDF2/scrypt 10), both
-  sides run the same 1,000 samples/round at the same batch size
-  (batch=100 for 64 B/32 B/HMAC, where a single op is ~100–600 ns;
-  batching smooths intra-batch tail latency and results must state
-  it), and each harness emits raw per-batch samples plus a `meta`
-  line the collector checks against the protocol — unequal warm-up,
-  iterations, batch, or clock refuses the run. The statistic is
-  per-op p50/p95 (nearest-rank, n=1,000, so p95 has 50 samples above
-  it; p99 has 10 and stays unstable — report with range, never as a
-  headline), median across seven interleaved rounds with alternating
-  side order, full ranges, and median per-round ratios. Clocks are
-  monotonic on both sides (Blood `std.perf.now_ns()`, Python
-  `time.perf_counter_ns()`); non-positive samples refuse the run.
-  The own-workload suite (`bench/`) moved to the same shape: 1,000
-  samples/workload/run, aligned warm-up, batch=100 for SHA-256 64 B,
-  monotonic clock. The new harness was verified locally on a shared
-  VM only (build, correctness, protocol, and checksum gates; output
-  to `/tmp`, **no numbers published or claimed**). It still needs a
-  canonical rerun on a quiet dedicated machine and second-machine
-  reproduction before any win clears the exit criteria; until then
-  every canonical figure — win or loss — stays preliminary and there is no headline
-  claim. Protocol detail: [benchmarks/README.md](benchmarks/README.md).
+- **New protocol (planned, NOT implemented).** An earlier revision
+  claimed `benchmarks/compare.py` implemented an enforced protocol
+  (equal warm-up/samples/batch, monotonic clocks, per-sample meta
+  checks); that file does not exist in this repository and the claim
+  is withdrawn. The comparison harnesses still emit one round mean
+  per side (integer-divided: `(t1-t0)/n` truncates, a bias under
+  1 ns/op, ~0.8% on a ~126 ns metric — disclosed, not corrected in
+  the historical raw logs), Blood timing in the hash/template
+  harnesses has been moved to the monotonic `std.perf.now_ns()`
+  clock on the hardening branch (unverified by a canonical rerun),
+  and no canonical number uses the planned protocol. The
+  own-workload suite (`bench/`) harness/collector were updated to
+  1,000 samples/workload/run, batch=100 for SHA-256 64 B, monotonic
+  clock, exact per-sample checksum gates, and a subprocess timeout;
+  its committed `results.json` is the older schema-1 run (300
+  samples, batch=200, wall clock, contention-bound) and is labeled
+  historical. Protocol detail: [benchmarks/README.md](benchmarks/README.md).
 - **Baseline fairness, template.** Cached mode is like-for-like
   (compile once, render many, autoescape on, byte-identical output).
   Fresh mode is **not** identical work: Blood builds a new engine and

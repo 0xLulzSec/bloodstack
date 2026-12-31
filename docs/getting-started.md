@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | ✅ Shipped packages, documented below |
+| Status | 🔨 No package is Shipped yet; 7 core 📦 Published (pre-release), 26 listed/head-unverified — see [../STATE.md](../STATE.md) |
 | Blood toolchain | 0.0.28 (the version current packages are tested against) |
 | Caveat | ⚠️ Blood is pre-alpha: pin exact versions; APIs may change |
 
@@ -16,8 +16,13 @@ you build on it.
 ## 1. Install Blood
 
 ```bash
-curl -fsSL https://blood-lang.org/install.sh | sh
-blood --version
+asset=blood-0.0.28-linux-x86_64.tar.gz
+curl -fsSL -o "$asset" "https://github.com/anomalyco/blood/releases/download/v0.0.28/$asset"
+echo "6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b  $asset" | sha256sum --check --strict -
+mkdir -p "$HOME/.local/opt/blood-0.0.28"
+tar -xzf "$asset" -C "$HOME/.local/opt/blood-0.0.28" --strip-components=1
+export PATH="$HOME/.local/opt/blood-0.0.28:$PATH"  # adjust if the tarball nests bin/
+blood --version  # must print 0.0.28; stop if it does not
 ```
 
 Confirm the version prints `0.0.28` or the exact version your chosen
@@ -40,13 +45,7 @@ what you grant it.
 
 ## 3. Add a Bloodstack package
 
-Two routes, same result:
-
-```bash
-blood pkg add bloodstack_template
-```
-
-Or vendor the package next to your project and add it as a path
+There is no registry/tag install today (no package has a release tag, so a short-name `blood pkg add …` or a pinned `@vX.Y.Z` command does not resolve). Vendor the package next to your project and add it as a path
 dependency in `package.blood`, granting only the capabilities that
 package declares:
 
@@ -71,12 +70,13 @@ Before building on a package, run its own suite on your toolchain:
 
 ```bash
 cd ../bloodstack-template
-blood check
-blood test
-blood run    # the package example program
+blood check .
+blood test .
 ```
 
-Every Bloodstack package ships a `blood test` suite in its
+Library packages have no runnable root program — do not `blood run`
+in a library clone; an example, where present, is its own workspace
+member. Every Bloodstack package carries a `blood test` suite in its
 repository, and a release without passing tests does not happen.
 Green tests on your machine are the proof that the package and your
 toolchain agree.

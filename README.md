@@ -96,13 +96,13 @@ Blood is early pre-alpha: it changes a lot and offers no backward compatibility 
 | 🗓️ **Planned** | On the roadmap with a phase and exit criteria; not started |
 | ⚠️ **Experimental** | Works, but API or behavior may change without notice |
 
-Published describes publication state and In progress describes gate state; a public package with a red result or unfinished gate work is both. **As of 2026-12-31, no package meets the full shipped gate, so none is labeled Shipped.** Seven core packages are verified Published (pre-release) in [BASELINE.json](BASELINE.json); the other 26 listed packages are **listed, head unverified** (see [docs/FREEZE.md](docs/FREEZE.md)) — the former "33 Published" claim is relabeled, and none is Shipped. No package carries a tag or release yet. Public CI update (audit 2026-12-31 18:49 WIB): 15 of the 35 public repos carry `.github/workflows/ci.yml` (13 pass, 2 fail: `bloodstack-deploy`, `bloodstack-release`); 20 have no workflow yet — that dated audit snapshot supersedes earlier "no public CI" wording below/elsewhere. A pinned-toolchain `ci.yml` (`blood check` + `blood test`, tag-only release-gate job) is prepared for a fifteen-package CI-prep subset of the 33 listed (a prep subset, not the package count), and pinned wave-3 + umbrella prep files (installer checksum, action SHA) exist locally in local CI-prep files (not yet landed; no public link), not yet landed; landing workflow files through the automation connector was refused with 403 on 2026-12-31, so workflow landing, tag creation, and release publishing are owner actions with the exact pending tag list in [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md), the canonical gate definition. A private CI run on 2026-12-31 (Blood 0.0.28, `blood check` + `blood test`, 32 local packages: 23 pass, 8 fail, 1 skipped) is recorded there in full, failures included — it is engineering evidence, not public CI evidence, and satisfies no gate item by itself.
+Published describes publication state and In progress describes gate state; a public package with a red result or unfinished gate work is both. **As of 2026-12-31, no package meets the full shipped gate, so none is labeled Shipped.** Seven core packages were verified Published (pre-release) in the dated [BASELINE.json](BASELINE.json) snapshot (2026-12-31 17:32 WIB; heads there are historical and stale — do not quote them as current heads); the other 26 listed packages are **listed, head unverified** (see [docs/FREEZE.md](docs/FREEZE.md)) — the former "33 Published" claim is relabeled, and none is Shipped. No package carries a tag or release yet. Public CI update (audit 2026-12-31 ~21:05 WIB, superseding the 18:49 WIB snapshot): all 35 public repos (umbrella + 33 listed packages + reference app) carry `.github/workflows/ci.yml`; 15 pass (`blood check` + `blood test` only) and 20 fail at the *Install Blood* step because their workflow downloads a non-existent `0xLulzSec/Blood` release asset (HTTP 404), so check/test were skipped there — a red install step is not a test result. Upstream workflows still float `actions/checkout@v4` (not SHA-pinned). No package has a tag, release, or green CI on a tagged commit, so none is Shipped. Local `hardening/qc-pass` fixes for other repos are **IN_QC** (not pushed/merged, not public CI evidence); `bloodstack-pdf` and `bloodstack-wasm` are **BLOCKED** on code tickets. Do not quote IN_QC/BLOCKED work as QC_PASSED, published, or shipped. A private CI run on 2026-12-31 (Blood 0.0.28, `blood check` + `blood test`, 32 local packages: 23 pass, 8 fail, 1 skipped) is recorded in docs/CI-EVIDENCE.md — engineering evidence, not public CI evidence, and satisfies no gate item by itself.
 
 No label, no claim. If a package says it is fast, the benchmark and its methodology are in the repository. If it depends on FFI or an external service, that is stated up front with the pinned version.
 
 ## Ecosystem map
 
-Listed packages (core head = verified `main` commit observed 2026-12-31T16:53+07:00 in [BASELINE.json](BASELINE.json); non-core head = `null`, unverified; CI column = pass/fail in the dated private 2026-12-31 run above, not a current suite size — suite sizes change as packages grow, so this table deliberately pins no test counts; run `blood test --list` in a package for its current suite, and see [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md) for that dated run's recorded counts):
+Listed packages (core head = historical `main` commit observed 2026-12-31T16:53+07:00 in [BASELINE.json](BASELINE.json), stale since (upstream moved the same day); version column is that snapshot's version, unverified as current; non-core head = `null`, unverified; CI column = pass/fail in the dated private 2026-12-31 run above, not a current suite size — suite sizes change as packages grow, so this table deliberately pins no test counts; run `blood test --list` in a package for its current suite, and see [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md) for that dated run's recorded counts):
 
 | Package | Status | Version | Head | Private CI | What it covers |
 |---|---|---|---|---|---|
@@ -174,7 +174,7 @@ local shipped-gate prep notes (not yet landed; no public link)):
 | Crypto tooling | 🔨 In progress (identity/gate evidence not recorded here) | Applied crypto utilities; see Security below for audit status |
 | API tooling | 🔨 In progress (identity/gate evidence not recorded here) | Live REST API pattern: Swagger docs, OpenAPI 3.1, Docker/PaaS deploy |
 
-Reference app (counted separately, public pre-release repo `0xLulzSec/bloodstack-reference-app` observed in the 2026-12-31 audit; 🔨 gate not met, no public CI workflow yet):
+Reference app (counted separately, public pre-release repo `0xLulzSec/bloodstack-reference-app` observed in the 2026-12-31 audit; 🔨 gate not met; public CI red at install step in the 21:05 WIB audit (see status above)):
 
 | Package | Version | Private CI | Scope |
 |---|---|---|---|
@@ -233,7 +233,13 @@ Safety is a design constraint, not a footnote:
 Install Blood:
 
 ```bash
-curl -fsSL https://blood-lang.org/install.sh | sh
+asset=blood-0.0.28-linux-x86_64.tar.gz
+curl -fsSL -o "$asset" "https://github.com/anomalyco/blood/releases/download/v0.0.28/$asset"
+echo "6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b  $asset" | sha256sum --check --strict -
+mkdir -p "$HOME/.local/opt/blood-0.0.28"
+tar -xzf "$asset" -C "$HOME/.local/opt/blood-0.0.28" --strip-components=1
+export PATH="$HOME/.local/opt/blood-0.0.28:$PATH"  # adjust if the tarball nests bin/
+blood --version  # must print 0.0.28; stop if it does not
 blood new hello && cd hello
 blood test
 blood run

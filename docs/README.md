@@ -70,7 +70,7 @@ front with the pinned surface.
   versioning, changelogs, checksums, tested-toolchain notes.
 - [Registry](REGISTRY.md) — registry rules, readiness, and
   submission drafts; nothing is submitted or listed yet.
-- [Registry design](REGISTRY-DESIGN.md) — root-blocker exit design:
+- [Registry design](REGISTRY.md) — root-blocker exit design:
   library format, per-package tag steps, bloodbank/blood.supply
   sequencing, checksum/signature, pin migration, Shipped criteria,
   and the single final-approval list (nothing executed yet).
