@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="Bloodstack" width="560">
+  </picture>
+</p>
+
 # Bloodstack
 
 > **The application layer for Blood Lang.**
@@ -5,8 +12,6 @@
 Bloodstack is an open-source ecosystem of production-shaped libraries, frameworks, and tools built on top of [Blood](https://github.com/anomalyco/blood) — Anomaly's pre-alpha systems language that compiles to native code and WebAssembly.
 
 Blood ships a remarkably complete foundation: 95 first-party packages covering HTTP, SQL, native UI, image and audio basics, PDF, gRPC, and more. What it does not ship yet is the **application layer** — the frameworks, integrations, and media/AI tooling you need to build and run real products. That is the layer Bloodstack builds, in pure Blood wherever possible, with FFI only where no pure implementation exists yet.
-
-<!-- Logo: a stacked droplet / layered stack mark in deep red on dark. Final artwork TBD; contributions welcome. -->
 
 ## Vision
 
