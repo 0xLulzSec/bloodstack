@@ -1,0 +1,9 @@
+/// Signed-release tool for the Bloodstack umbrella: canonical release manifest plus Ed25519 signature file, sign and fail-closed verify in pure Blood (std.crypto primitive, unaudited). Key material is caller-managed and never stored in the repository.
+Package {
+    name: "bloodstack_release_signing"
+    version: "0.1.0"
+    toolchain: "0.0.28"
+    entry: "bloodstack_release_signing.main"
+    caps: [.Env, .Fs, .Stdio]
+    deps: []
+}

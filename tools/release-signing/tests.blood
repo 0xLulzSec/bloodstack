@@ -1,0 +1,135 @@
+namespace bloodstack_release_signing
+
+// Adversarial tests: every tamper, substitution, and non-canonical
+// spelling must fail closed. The seed below is the RFC 8032 TEST 1
+// vector seed (public test material, never a release key).
+
+fn rsign_test_seed() -> str {
+    "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60".clone()
+}
+
+fn rsign_test_manifest() -> str {
+    "bloodstack-release-manifest-v1\npackage: bloodstack-example\nversion: 0.1.0\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  a.tar.gz\nba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  b.sha256\n".clone()
+}
+
+fn rsign_test_signed() -> str {
+    match rsign_sign(rsign_test_seed(), rsign_test_manifest()) {
+        .Ok(v) => v.clone(),
+        .Err(m) => "ERROR: ${m}",
+    }
+}
+
+fn rsign_test_pubkey() -> str {
+    match rsign_public_key_hex(rsign_test_seed()) {
+        .Ok(v) => v.clone(),
+        .Err(m) => "ERROR: ${m}",
+    }
+}
+
+test "rfc8032 test1 seed derives the published public key" {
+    assert rsign_test_pubkey() == "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+}
+
+test "sign then verify roundtrip returns package and version" {
+    let result = rsign_verify(rsign_test_pubkey(), rsign_test_manifest(), rsign_test_signed())
+    assert result is .Ok(_)
+    assert match result { .Ok(v) => v.clone(), .Err(_) => "" } == "bloodstack-example 0.1.0"
+}
+
+test "tampered manifest fails" {
+    let tampered = rsign_test_manifest().replace("version: 0.1.0", "version: 0.1.1")
+    assert rsign_verify(rsign_test_pubkey(), tampered, rsign_test_signed()) is .Err(_)
+}
+
+test "tampered artifact hash fails" {
+    let tampered = rsign_test_manifest().replace("e3b0c442", "e3b0c443")
+    assert rsign_verify(rsign_test_pubkey(), tampered, rsign_test_signed()) is .Err(_)
+}
+
+test "wrong pinned key fails even with a self-consistent signature file" {
+    let other_seed = "0000000000000000000000000000000000000000000000000000000000000001"
+    let other_signed = match rsign_sign(other_seed, rsign_test_manifest()) {
+        .Ok(v) => v.clone(),
+        .Err(m) => "ERROR: ${m}",
+    }
+    assert rsign_verify(rsign_test_pubkey(), rsign_test_manifest(), other_signed) is .Err(_)
+}
+
+test "small-order pinned key fails" {
+    let zero_key = "0000000000000000000000000000000000000000000000000000000000000000"
+    let forged = rsign_test_signed().replace(rsign_test_pubkey(), zero_key)
+    assert rsign_verify(zero_key, rsign_test_manifest(), forged) is .Err(_)
+}
+
+test "signature with S at or above the group order fails" {
+    let signed = rsign_test_signed()
+    let lines = signed.lines()
+    let sig_hex = lines[4][11..lines[4].len()]
+    let bad_s = "${sig_hex[0..64]}ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    let forged = signed.replace(sig_hex, bad_s)
+    assert rsign_verify(rsign_test_pubkey(), rsign_test_manifest(), forged) is .Err(_)
+}
+
+test "alg substitution fails" {
+    let forged = rsign_test_signed().replace("alg: ed25519", "alg: none")
+    assert rsign_verify(rsign_test_pubkey(), rsign_test_manifest(), forged) is .Err(_)
+}
+
+test "manifest hash line substitution fails" {
+    let signed = rsign_test_signed()
+    let lines = signed.lines()
+    let hash_hex = lines[3][17..lines[3].len()]
+    let forged = signed.replace(hash_hex, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+    assert rsign_verify(rsign_test_pubkey(), rsign_test_manifest(), forged) is .Err(_)
+}
+
+test "extra signature line fails" {
+    let forged = "${rsign_test_signed()}extra: line\n"
+    assert rsign_verify(rsign_test_pubkey(), rsign_test_manifest(), forged) is .Err(_)
+}
+
+test "uppercase hex signature fails" {
+    let signed = rsign_test_signed()
+    let lines = signed.lines()
+    let sig_hex = lines[4][11..lines[4].len()]
+    let upper = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    let forged = signed.replace(sig_hex, upper)
+    assert rsign_verify(rsign_test_pubkey(), rsign_test_manifest(), forged) is .Err(_)
+}
+
+test "unsorted artifacts are refused at sign and verify" {
+    let unsorted = "bloodstack-release-manifest-v1\npackage: bloodstack-example\nversion: 0.1.0\nba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  b.sha256\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  a.tar.gz\n"
+    assert rsign_sign(rsign_test_seed(), unsorted) is .Err(_)
+    assert rsign_verify(rsign_test_pubkey(), unsorted, rsign_test_signed()) is .Err(_)
+}
+
+test "duplicate artifact names are refused" {
+    let dup = "bloodstack-release-manifest-v1\npackage: bloodstack-example\nversion: 0.1.0\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  a.tar.gz\nba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  a.tar.gz\n"
+    assert rsign_sign(rsign_test_seed(), dup) is .Err(_)
+}
+
+test "path traversal and slash artifact names are refused" {
+    let traversal = "bloodstack-release-manifest-v1\npackage: bloodstack-example\nversion: 0.1.0\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../evil.tar.gz\n"
+    let slash = "bloodstack-release-manifest-v1\npackage: bloodstack-example\nversion: 0.1.0\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  dist/a.tar.gz\n"
+    assert rsign_sign(rsign_test_seed(), traversal) is .Err(_)
+    assert rsign_sign(rsign_test_seed(), slash) is .Err(_)
+}
+
+test "crlf manifest and missing final newline are refused" {
+    let crlf = rsign_test_manifest().replace("\n", "\r\n")
+    let no_newline = rsign_test_manifest()[0..rsign_test_manifest().len() - 1]
+    assert rsign_sign(rsign_test_seed(), crlf) is .Err(_)
+    assert rsign_sign(rsign_test_seed(), no_newline) is .Err(_)
+}
+
+test "empty artifact list and bad version are refused" {
+    let empty = "bloodstack-release-manifest-v1\npackage: bloodstack-example\nversion: 0.1.0\n"
+    let bad_version = rsign_test_manifest().replace("version: 0.1.0", "version: 01.0.0")
+    assert rsign_sign(rsign_test_seed(), empty) is .Err(_)
+    assert rsign_sign(rsign_test_seed(), bad_version) is .Err(_)
+}
+
+test "malformed seed is refused" {
+    assert rsign_sign("abcd", rsign_test_manifest()) is .Err(_)
+    assert rsign_public_key_hex("9D61B19DEFFD5A60BA844AF492EC2CC44449C5697B326919703BAC031CAE7F60") is .Err(_)
+}

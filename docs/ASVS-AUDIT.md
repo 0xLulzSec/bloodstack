@@ -31,7 +31,7 @@ unsafely), and each is labelled as such.
 
 | Package | L1 | L2 | Headline result |
 |---|---|---|---|
-| bloodstack (umbrella) | Partial | Partial | Strong policy/disclosure/safe-defaults standard; package guides lag shipped code (versions, test counts, planned-vs-shipped features). |
+| bloodstack (umbrella) | Partial | Partial | Strong policy/disclosure/safe-defaults standard; package guides were refreshed 2026-12-31 (finding 1 resolution below — the audit-time lag is retained as history, not current state); signed-release tool in-tree IN_QC, no release signed yet. |
 | bloodstack-auth | Partial | Partial | PKCE S256, strict JWT/JWKS, WebAuthn EdDSA, CSRF and session controls pass; RS256/ES256, SAML response verification, and non-EdDSA WebAuthn fail closed; transport, storage, revocation are caller-owned. |
 | bloodstack-i18n | Partial | Partial | Parsers fail closed with positioned errors; no size/depth caps on catalogs and no output-encoding duty (caller escapes interpolated values). |
 | bloodstack-mail | Partial | Partial | STARTTLS/implicit TLS with certificate verification and no off switch, header-injection refusal, Bcc handling pass; explicit `plain` mode can still carry credentials, AUTH is PLAIN/LOGIN only, IMAP SEARCH criteria are caller-sanitized. |
@@ -76,11 +76,18 @@ exactly which controls those are.
    do not all link the private reporting route (auth and security state
    unaudited status in-README; template, orm, queue, i18n, mail do not
    state a reporting route).
-3. **No signed releases or SBOM evidence in-repo (V14.2 — Partial).**
-   [SECURITY.md](../SECURITY.md) states checksums and labels signing as
-   planned; manifests pin versions and the vendored native code is pinned
-   with SHA-256 hashes (`bloodstack-orm/vendor/README.md`), which is the
-   strongest supply-chain evidence in the tree.
+3. **No signed release or SBOM evidence yet (V14.2 — Partial).**
+   Update 2027-01-01: the signing/verify tool now exists in-repo
+   (`tools/release-signing/`, canonical manifest + Ed25519 signature
+   format in [SIGNED-RELEASES.md](SIGNED-RELEASES.md), fail-closed
+   verify against an out-of-band pinned key, adversarial tests in
+   `ci-smoke.sh`), IN_QC on `hardening/qc-pass`. That closes the
+   tooling gap only: no release key is published, no release has
+   been signed, and SBOM evidence is still absent, so the Partial
+   verdict stands. At audit time [SECURITY.md](../SECURITY.md)
+   labeled signing planned; manifests pin versions and the vendored
+   native code is pinned with SHA-256 hashes
+   (`bloodstack-orm/vendor/README.md`).
 4. **Caller-owned controls are consistently documented** (transport,
    storage, authorization, secret storage, rate-limit placement). This is
    a genuine strength against V1/V4/V13: the boundary is stated rather
@@ -92,7 +99,7 @@ exactly which controls those are.
 |---|---|---|---|
 | V1.1/V1.14 | Documented security architecture, standards, disclosure | Partial | `SECURITY.md`: 90-day coordinated disclosure, response targets, supported versions, nine package standards. Guides lag code (finding 1). |
 | V7.4 | Error handling / disclosure policy | Pass | Private advisory route, redaction guidance, no public issue for vulnerabilities. |
-| V10.3 | Dependency / supply-chain policy | Partial | Minimal pinned dependencies, no silent FFI, vendored binary requires source+license; signing labelled planned, not claimed. |
+| V10.3 | Dependency / supply-chain policy | Partial | Minimal pinned dependencies, no silent FFI, vendored binary requires source+license; signing tool in-tree IN_QC, no signed release claimed. |
 | V14.1 | Build/release configuration guidance | Partial | Release standard referenced; guide version labels stale. |
 | V2–V6, V8, V9, V11–V13 | Runtime controls | N/A (caller) | Umbrella ships documentation, not runtime code; controls are audited per package below. |
 
@@ -204,7 +211,7 @@ exactly which controls those are.
    as caller-owned), and restrict mail `plain` mode to loopback hosts in
    code, matching bloodstack-auth's loopback rule.
 6. Longer term, already on the stated roadmap: RS256/ES256 verification,
-   SAML signature verification, signed releases, independent audit.
+   SAML signature verification, a published release key + first signed release, independent audit.
 
 ## License
 

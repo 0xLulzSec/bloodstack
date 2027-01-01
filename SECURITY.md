@@ -128,8 +128,12 @@ them in pull requests (see [CONTRIBUTING.md](CONTRIBUTING.md)):
    [release standard](docs/standards/release-standard.md): semantic
    versioning, a changelog, the tested Blood toolchain version, and
    checksums for published artifacts. Signed releases are a roadmap
-   item, not a current claim, and are labeled as planned until they
-   ship.
+   artifacts. The signed-release tool exists in-tree
+   (`tools/release-signing/`, format in
+   [SIGNED-RELEASES.md](docs/SIGNED-RELEASES.md), IN_QC), but no release
+   key is published and no release has been signed yet, so signed
+   releases are not a current claim until a release is actually
+   signed and its key pinned through a trusted channel.
 9. **Fixes ship with disclosure.** A security fix is released together
    with its advisory and changelog entry, crediting the reporter
    unless they asked not to be named.

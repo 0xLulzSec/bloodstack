@@ -54,6 +54,25 @@ Until all six hold, the honest labels are:
 none is labeled Shipped.** Seven core packages are verified Published (pre-release); 26 listed packages are head-unverified (docs/FREEZE.md); none is Shipped.
 Public-CI update (audit 2026-12-31 ~21:05 WIB): Public CI update (audit 2026-12-31 ~21:05 WIB, superseding the 18:49 WIB snapshot): all 35 public repos (umbrella + 33 listed packages + reference app) carry `.github/workflows/ci.yml`; 15 pass (`blood check` + `blood test` only) and 20 fail at the *Install Blood* step because their workflow downloads a non-existent `0xLulzSec/Blood` release asset (HTTP 404), so check/test were skipped there — a red install step is not a test result. Upstream workflows still float `actions/checkout@v4` (not SHA-pinned). No package has a tag, release, or green CI on a tagged commit, so none is Shipped. Local `hardening/qc-pass` fixes for other repos are **IN_QC** (not pushed/merged, not public CI evidence); `bloodstack-pdf` and `bloodstack-wasm` are **BLOCKED** on code tickets. Do not quote IN_QC/BLOCKED work as QC_PASSED, published, or shipped. Item 2 (green CI on the exact tagged commit) stays open because no tags exist.
 
+## Update 2027-01-01 — signing tool in ci-smoke; Actions still unproven here
+
+- `ci-smoke.sh` on `hardening/qc-pass` now also runs
+  `blood check .` + `blood test .` in `tools/release-signing`
+  (the one Blood package in the umbrella tree), fail-closed, on
+  the pinned Blood 0.0.28. Local evidence on the instabox
+  `bloodstack` machine, 2027-01-01: check ok, 17/17 adversarial
+  tests pass, CLI sign/verify roundtrip ok, tamper/wrong-key/
+  overwrite refusals exit nonzero, and one produced signature
+  verified independently with OpenSSL. That is local engineering
+  evidence only: this branch has not run in GitHub Actions, so
+  no public-CI claim is made for it, and it satisfies no gate
+  item by itself. 0 shipped, 0 QC_PASSED until Luna QC PASS.
+- Umbrella `main` `e922fc2` updates its installer to Blood
+  0.0.29; that asset/hash was not verified or adopted in this
+  lane, which stays on the verified 0.0.28 pin. The installer
+  evidence gap above (template CI not landed, public runs not
+  recounted) is unchanged.
+
 ## Evidence checked on 2026-12-31
 
 - Public repositories under `0xLulzSec` were enumerated and each

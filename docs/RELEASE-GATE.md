@@ -42,7 +42,7 @@ API may change without notice), and **🗓️ Planned** (roadmap only).
    source archive, SBOM), generated only after those artifacts
    exist, attached to the release, never committed. A checksum
    proves a download matches what was published, not who published
-   it, and no release claims signing until signing actually ships.
+   it, and no release claims signing until a release is actually signed (the tool exists in-tree, `tools/release-signing/`, IN_QC; no key published, nothing signed yet — see [SIGNED-RELEASES.md](SIGNED-RELEASES.md)).
 4. **README honest.** The README states what the package does,
    its limits, its label (shipped / in-progress / planned /
    experimental), the tested Blood toolchain version, and audit

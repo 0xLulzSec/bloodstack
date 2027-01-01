@@ -5,6 +5,22 @@ what was decided, why, and what evidence would change it. Status labels
 follow [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md) and
 [STATE.md](STATE.md); this file does not upgrade any label by itself.
 
+## 2027-01-01 — Signed-release tool in-tree; still 0 shipped, 0 QC_PASSED
+
+- `tools/release-signing/` (pure Blood, `std.crypto` Ed25519,
+  unaudited) implements the canonical release-manifest + signature
+  format v1 in `docs/SIGNED-RELEASES.md`: sign with a caller-managed
+  seed file, verify fail-closed against an out-of-band pinned
+  public key (the key inside the signature file is never trusted
+  alone), adversarial tests run by `ci-smoke.sh`. IN_QC on
+  `hardening/qc-pass`; no release key published, no release signed,
+  registry publishing flow still planned. The count stays
+  **0 shipped, 0 QC_PASSED** until Luna QC returns PASS.
+- Umbrella `main` moved again (`e922fc2`, Blood 0.0.29 installer).
+  Not adopted in this lane: the pinned toolchain here remains the
+  verified Blood 0.0.28, and the `1c719ba` shipped claim remains
+  not adopted (below).
+
 ## 2027-01-01 — 0 shipped, 0 QC_PASSED until Luna QC PASS
 
 - **Decision:** No package is labeled Shipped or QC_PASSED in this
@@ -13,7 +29,7 @@ follow [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md) and
   (public repo, green public CI on the tagged commit, git tag,
   published release, `SHA256SUMS` manifest, honest README/changelog).
 - **Why:** Umbrella `main` commit `1c719ba` claims 31-of-33 packages
-  shipped through the gate with queue/mail pending. That claim was not
+  through the shipped gate with queue/mail pending. That claim was not
   re-verified in this umbrella lane (other repositories were not
   touched here) and it contradicts the Luna QC cycle-2 verdict, which
   gives zero shipped/QC credit. A commit message is not gate evidence.

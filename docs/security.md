@@ -40,8 +40,12 @@ deployment still owns.
    release notes.
 8. **Release integrity.** Semantic versioning, a changelog, the
    tested Blood toolchain version, and checksums for published
-   artifacts. Signed releases are a roadmap item, labeled planned
-   until they ship.
+   artifacts. The signed-release tool exists in-tree
+   (`tools/release-signing/`, format in
+   [SIGNED-RELEASES.md](SIGNED-RELEASES.md), IN_QC), but no release
+   key is published and no release has been signed yet, so signed
+   releases are not a current claim until a release is actually
+   signed and its key pinned through a trusted channel.
 9. **Fixes ship with disclosure.** A security fix is released
    together with its advisory and changelog entry, crediting the
    reporter unless they asked not to be named.

@@ -1,0 +1,436 @@
+namespace bloodstack_release_signing
+
+// Signed-release tool for the Bloodstack umbrella (pure Blood,
+// std.crypto Ed25519 primitive; the curve implementation is the
+// Blood standard library's and is unaudited, like all Blood crypto
+// today -- see docs/SIGNED-RELEASES.md). No key material lives in
+// this repository: the signer supplies a 32-byte seed as 64
+// lowercase hex chars in a caller-managed file, verifiers pin the
+// public key out of band. Every parse is strict and canonical:
+// anything malformed, reordered, duplicated, or non-canonical is
+// refused (fail closed), never repaired.
+
+fn rsign_hex_encode(bytes: Vec<u8>) -> Result<str, str> {
+    let hex = "0123456789abcdef"
+    let buf = std.bytes.Bytes.new()
+    let i: u64 = 0
+    loop {
+        if i >= bytes.len() { break }
+        let b = bytes[i]
+        buf.push_byte(hex.byte((b >> 4).to_u64()))
+        buf.push_byte(hex.byte((b & 15).to_u64()))
+        i = i + 1
+    }
+    let parsed = try buf.to_str()
+    match parsed { .Ok(v) => .Ok(v.clone()), .Err(_) => .Err("hex encoding failed") }
+}
+
+fn rsign_hex_decode(s: str, expected_len: u64) -> Result<Vec<u8>, str> {
+    if s.len() != expected_len * 2 { return .Err("hex length invalid") }
+    let out = Vec.new<u8>()
+    let i: u64 = 0
+    loop {
+        if i >= expected_len { break }
+        let hi = s.byte(i * 2)
+        let lo = s.byte(i * 2 + 1)
+        let hi_v: u64 = 0
+        let lo_v: u64 = 0
+        if hi >= 48 && hi <= 57 { hi_v = (hi - 48).to_u64() }
+        else if hi >= 97 && hi <= 102 { hi_v = (hi - 87).to_u64() }
+        else { return .Err("hex digit invalid") }
+        if lo >= 48 && lo <= 57 { lo_v = (lo - 48).to_u64() }
+        else if lo >= 97 && lo <= 102 { lo_v = (lo - 87).to_u64() }
+        else { return .Err("hex digit invalid") }
+        out.push((hi_v * 16 + lo_v).to_u8())
+        i = i + 1
+    }
+    .Ok(out)
+}
+
+fn rsign_is_lower_hex(s: str, expected_len: u64) -> bool {
+    if s.len() != expected_len { return false }
+    let i: u64 = 0
+    loop {
+        if i >= s.len() { break }
+        let b = s.byte(i)
+        if !((b >= 48 && b <= 57) || (b >= 97 && b <= 102)) { return false }
+        i = i + 1
+    }
+    true
+}
+
+// Small-order / non-canonical point encodings are refused (same
+// blacklist the auth/crdt packages pin), so a pinned key or a
+// signature R point cannot be a point strict and ZIP-215 verifiers
+// judge differently.
+fn rsign_point_valid(enc: Vec<u8>) -> bool {
+    if enc.len() != 32 { return false }
+    let top = enc[31] & 0x7f
+    if top == 0x7f {
+        let rest_ff = true
+        let i: u64 = 1
+        loop {
+            if i >= 31 { break }
+            if enc[i] != 0xff { rest_ff = false }
+            i = i + 1
+        }
+        if rest_ff && enc[0] >= 0xed { return false }
+    }
+    let hex_result = rsign_hex_encode(enc)
+    if hex_result is .Err(_) { return false }
+    let hex = match hex_result { .Ok(v) => v.clone(), .Err(_) => "" }
+    for bad in [
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "0100000000000000000000000000000000000000000000000000000000000000",
+        "5866666666666666666666666666666666666666666666666666666666666666",
+        "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+        "0000000000000000000000000000000000000000000000000000000000000080",
+        "0100000000000000000000000000000000000000000000000000000000000080",
+        "58666666666666666666666666666666666666666666666666666666666666e6",
+        "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    ] {
+        if hex == bad { return false }
+    }
+    true
+}
+
+fn rsign_signature_canonical(sig: Vec<u8>) -> bool {
+    if sig.len() != 64 { return false }
+    let r_point = Vec.new<u8>()
+    let i: u64 = 0
+    loop {
+        if i >= 32 { break }
+        r_point.push(sig[i])
+        i = i + 1
+    }
+    if !rsign_point_valid(r_point) { return false }
+    let order = rsign_hex_decode(
+        "edd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010", 32)
+    let l = match order { .Ok(v) => v, .Err(_) => return false }
+    let j: u64 = 32
+    loop {
+        if j == 0 { break }
+        j = j - 1
+        if sig[32 + j] < l[j] { return true }
+        if sig[32 + j] > l[j] { return false }
+    }
+    false
+}
+
+fn rsign_valid_package(s: str) -> bool {
+    if s.is_empty() || s.len() > 64 { return false }
+    let i: u64 = 0
+    loop {
+        if i >= s.len() { break }
+        let b = s.byte(i)
+        let ok = (b >= 97 && b <= 122) || (b >= 48 && b <= 57) || b == 45 || b == 95
+        if !ok { return false }
+        i = i + 1
+    }
+    let first = s.byte(0)
+    first >= 97 && first <= 122
+}
+
+fn rsign_valid_version(s: str) -> bool {
+    let parts = s.split(".")
+    if parts.len() != 3 { return false }
+    for part in parts {
+        if part.is_empty() || part.len() > 9 { return false }
+        if part.len() > 1 && part.byte(0) == 48 { return false }
+        let i: u64 = 0
+        loop {
+            if i >= part.len() { break }
+            let b = part.byte(i)
+            if b < 48 || b > 57 { return false }
+            i = i + 1
+        }
+    }
+    true
+}
+
+fn rsign_valid_artifact_name(s: str) -> bool {
+    if s.is_empty() || s.len() > 128 { return false }
+    if s == "." || s == ".." { return false }
+    let i: u64 = 0
+    loop {
+        if i >= s.len() { break }
+        let b = s.byte(i)
+        let ok = (b >= 97 && b <= 122) || (b >= 65 && b <= 90)
+            || (b >= 48 && b <= 57) || b == 45 || b == 95 || b == 46 || b == 43
+        if !ok { return false }
+        i = i + 1
+    }
+    s.byte(0) != 46
+}
+
+// Byte-wise strict less-than (artifact sort order is byte order).
+fn rsign_name_lt(a: str, b: str) -> bool {
+    let n = if a.len() < b.len() { a.len() } else { b.len() }
+    let i: u64 = 0
+    loop {
+        if i >= n { break }
+        if a.byte(i) < b.byte(i) { return true }
+        if a.byte(i) > b.byte(i) { return false }
+        i = i + 1
+    }
+    a.len() < b.len()
+}
+
+fn rsign_no_cr_or_nul(s: str) -> bool {
+    let i: u64 = 0
+    loop {
+        if i >= s.len() { break }
+        let b = s.byte(i)
+        if b == 13 || b == 0 { return false }
+        i = i + 1
+    }
+    true
+}
+
+// Parse a manifest and return "package version" only when the text
+// is byte-for-byte the canonical form: header, package, version,
+// then one "<sha256>  <artifact>" line per artifact sorted strictly
+// by artifact name, LF endings, final newline, nothing else.
+pub fn rsign_check_manifest(manifest: str) -> Result<str, str> {
+    if manifest.is_empty() || manifest.len() > 1048576 { return .Err("manifest size invalid") }
+    if !manifest.ends_with("\n") { return .Err("manifest must end with a newline") }
+    if !rsign_no_cr_or_nul(manifest) { return .Err("manifest contains CR or NUL") }
+    let lines = manifest.lines()
+    if lines.len() < 4 { return .Err("manifest needs header, package, version, and at least one artifact") }
+    if lines[0] != "bloodstack-release-manifest-v1" { return .Err("manifest header invalid") }
+    if !lines[1].starts_with("package: ") { return .Err("manifest package line invalid") }
+    if !lines[2].starts_with("version: ") { return .Err("manifest version line invalid") }
+    let package = lines[1][9..lines[1].len()]
+    let version = lines[2][9..lines[2].len()]
+    if !rsign_valid_package(package) { return .Err("manifest package name invalid") }
+    if !rsign_valid_version(version) { return .Err("manifest version invalid") }
+    let rebuilt = "bloodstack-release-manifest-v1\npackage: ${package}\nversion: ${version}\n"
+    let prev_name = ""
+    let i: u64 = 3
+    loop {
+        if i >= lines.len() { break }
+        let line = lines[i]
+        if line.len() < 67 { return .Err("manifest artifact line invalid") }
+        let hash = line[0..64]
+        if !rsign_is_lower_hex(hash, 64) { return .Err("manifest artifact hash invalid") }
+        if line.byte(64) != 32 || line.byte(65) != 32 { return .Err("manifest artifact separator invalid") }
+        let name = line[66..line.len()]
+        if !rsign_valid_artifact_name(name) { return .Err("manifest artifact name invalid") }
+        if i > 3 && !rsign_name_lt(prev_name, name) {
+            return .Err("manifest artifacts must be sorted strictly by name, no duplicates")
+        }
+        prev_name = name.clone()
+        rebuilt.push("${hash}  ${name}\n")
+        i = i + 1
+    }
+    if rebuilt != manifest { return .Err("manifest is not in canonical form") }
+    .Ok("${package} ${version}")
+}
+
+fn rsign_sha256_hex(text: str) -> Result<str, str> {
+    let digest = std.crypto.sha256(std.bytes.of_str(text))
+    let bytes = Vec.new<u8>()
+    for b in digest { bytes.push(b) }
+    rsign_hex_encode(bytes)
+}
+
+fn rsign_signing_input(manifest: str) -> str {
+    "bloodstack-signed-release-v1\u{0}${manifest.len()}:${manifest}"
+}
+
+fn rsign_seed_array(seed_hex: str) -> Result<[u8; 32], str> {
+    let decoded = rsign_hex_decode(seed_hex, 32)
+    if decoded is .Err(e) { return .Err(e.clone()) }
+    let bytes = match decoded { .Ok(v) => v, .Err(_) => Vec.new<u8>() }
+    let seed: [u8; 32] = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    let i: u64 = 0
+    loop {
+        if i >= 32 { break }
+        seed[i] = bytes[i]
+        i = i + 1
+    }
+    .Ok(seed)
+}
+
+pub fn rsign_public_key_hex(seed_hex: str) -> Result<str, str> {
+    let seed_result = rsign_seed_array(seed_hex)
+    if seed_result is .Err(e) { return .Err(e.clone()) }
+    let seed = match seed_result {
+        .Ok(v) => v,
+        .Err(_) => rsign_zero_seed(),
+    }
+    let public = std.crypto.ed25519_public(seed)
+    let bytes = Vec.new<u8>()
+    for b in public { bytes.push(b) }
+    if !rsign_point_valid(bytes) { return .Err("derived public key is not a valid point") }
+    rsign_hex_encode(bytes)
+}
+
+// Sign a canonical manifest; returns the signature-file text. The
+// seed never appears in the output.
+pub fn rsign_sign(seed_hex: str, manifest: str) -> Result<str, str> {
+    let checked = rsign_check_manifest(manifest)
+    if checked is .Err(e) { return .Err(e.clone()) }
+    let seed_result = rsign_seed_array(seed_hex)
+    if seed_result is .Err(e) { return .Err(e.clone()) }
+    let seed = match seed_result {
+        .Ok(v) => v,
+        .Err(_) => rsign_zero_seed(),
+    }
+    let pub_result = rsign_public_key_hex(seed_hex)
+    if pub_result is .Err(e) { return .Err(e.clone()) }
+    let public_hex = match pub_result { .Ok(v) => v.clone(), .Err(_) => "" }
+    let raw_sig = std.crypto.ed25519_sign_bytes(seed, std.bytes.of_str(rsign_signing_input(manifest)))
+    let sig = Vec.new<u8>()
+    for b in raw_sig { sig.push(b) }
+    if !rsign_signature_canonical(sig) { return .Err("produced signature is not canonical") }
+    let sig_result = rsign_hex_encode(sig)
+    if sig_result is .Err(e) { return .Err(e.clone()) }
+    let sig_hex = match sig_result { .Ok(v) => v.clone(), .Err(_) => "" }
+    let hash_result = rsign_sha256_hex(manifest)
+    if hash_result is .Err(e) { return .Err(e.clone()) }
+    let hash_hex = match hash_result { .Ok(v) => v.clone(), .Err(_) => "" }
+    .Ok("bloodstack-release-signature-v1\nalg: ed25519\npublic-key: ${public_hex}\nmanifest-sha256: ${hash_hex}\nsignature: ${sig_hex}\n")
+}
+
+// Verify a manifest + signature file against a public key pinned
+// out of band. The key inside the signature file is never trusted
+// on its own: it must equal the pinned key exactly. Returns
+// "package version" on success; Err (nothing trusted) otherwise.
+pub fn rsign_verify(pinned_public_hex: str, manifest: str, signature_text: str) -> Result<str, str> {
+    let checked = rsign_check_manifest(manifest)
+    if checked is .Err(e) { return .Err(e.clone()) }
+    let identity = match checked { .Ok(v) => v.clone(), .Err(_) => "" }
+    if signature_text.is_empty() || signature_text.len() > 4096 {
+        return .Err("signature file size invalid")
+    }
+    if !signature_text.ends_with("\n") { return .Err("signature file must end with a newline") }
+    if !rsign_no_cr_or_nul(signature_text) { return .Err("signature file contains CR or NUL") }
+    let lines = signature_text.lines()
+    if lines.len() != 5 { return .Err("signature file must have exactly five lines") }
+    if lines[0] != "bloodstack-release-signature-v1" { return .Err("signature header invalid") }
+    if lines[1] != "alg: ed25519" { return .Err("signature alg invalid") }
+    if !lines[2].starts_with("public-key: ") { return .Err("signature public-key line invalid") }
+    if !lines[3].starts_with("manifest-sha256: ") { return .Err("signature manifest-sha256 line invalid") }
+    if !lines[4].starts_with("signature: ") { return .Err("signature line invalid") }
+    let file_public_hex = lines[2][12..lines[2].len()]
+    let file_hash_hex = lines[3][17..lines[3].len()]
+    let sig_hex = lines[4][11..lines[4].len()]
+    if file_public_hex != pinned_public_hex {
+        return .Err("signature public key does not match the pinned key")
+    }
+    let hash_result = rsign_sha256_hex(manifest)
+    if hash_result is .Err(e) { return .Err(e.clone()) }
+    let hash_hex = match hash_result { .Ok(v) => v.clone(), .Err(_) => "" }
+    if file_hash_hex != hash_hex { return .Err("manifest hash does not match signature file") }
+    let public_decoded = rsign_hex_decode(pinned_public_hex, 32)
+    if public_decoded is .Err(_) { return .Err("pinned public key invalid") }
+    let public_key = match public_decoded { .Ok(v) => v, .Err(_) => Vec.new<u8>() }
+    if !rsign_point_valid(public_key) { return .Err("pinned public key invalid") }
+    let sig_decoded = rsign_hex_decode(sig_hex, 64)
+    if sig_decoded is .Err(_) { return .Err("signature invalid") }
+    let sig = match sig_decoded { .Ok(v) => v, .Err(_) => Vec.new<u8>() }
+    if !rsign_signature_canonical(sig) { return .Err("signature invalid") }
+    let raw_key: [u8; 32] = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    let i: u64 = 0
+    loop {
+        if i >= 32 { break }
+        raw_key[i] = public_key[i]
+        i = i + 1
+    }
+    let input = rsign_signing_input(manifest)
+    if !(std.crypto.ed25519_verify_bytes(raw_key, std.bytes.of_str(input), sig) is .Valid) {
+        return .Err("signature does not verify")
+    }
+    .Ok(identity)
+}
+
+fn rsign_usage() -> str {
+    "usage:\n  release-signing pubkey <seed-hex-file>\n  release-signing sign <seed-hex-file> <manifest-file> <signature-out-file>\n  release-signing verify <pinned-public-key-hex> <manifest-file> <signature-file>\n"
+}
+
+fn rsign_zero_seed() -> [u8; 32] {
+    let seed: [u8; 32] = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    seed
+}
+
+fn rsign_read_seed(path: str) -> Result<str, str> needs { std.sys.Fs } {
+    let read: Option<str> = try std.sys.Fs.read_text(path)
+    if read is .None { return .Err("cannot read seed file") }
+    let text = match read { .Some(v) => v.clone(), .None => "" }
+    let trimmed = if text.ends_with("\n") { text[0..text.len() - 1].clone() } else { text.clone() }
+    if !rsign_is_lower_hex(trimmed, 64) {
+        return .Err("seed file must contain exactly 64 lowercase hex chars (32-byte seed)")
+    }
+    .Ok(trimmed)
+}
+
+fn rsign_read_file(path: str, what: str) -> Result<str, str> needs { std.sys.Fs } {
+    let read: Option<str> = try std.sys.Fs.read_text(path)
+    match read { .Some(v) => .Ok(v.clone()), .None => .Err("cannot read ${what} file") }
+}
+
+fn rsign_fail(message: str) -> std.sys.IoError needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("FAIL: ${message}")
+    std.sys.IoError { kind: .Invalid, path: "release-signing" }
+}
+
+pub fn main() needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() < 1 {
+        std.sys.Stdio.eprintln(rsign_usage())
+        fail rsign_fail("no command given")
+    }
+    let command = args[0]
+    if command == "pubkey" && args.len() == 2 {
+        let seed = match rsign_read_seed(args[1]) {
+            .Ok(v) => v.clone(),
+            .Err(m) => fail rsign_fail(m),
+        }
+        match rsign_public_key_hex(seed) {
+            .Ok(v) => std.sys.Stdio.write_out("${v}\n")?,
+            .Err(m) => fail rsign_fail(m),
+        }
+    } else if command == "sign" && args.len() == 4 {
+        let seed = match rsign_read_seed(args[1]) {
+            .Ok(v) => v.clone(),
+            .Err(m) => fail rsign_fail(m),
+        }
+        let manifest = match rsign_read_file(args[2], "manifest") {
+            .Ok(v) => v.clone(),
+            .Err(m) => fail rsign_fail(m),
+        }
+        let exists = match try std.sys.Fs.exists(args[3]) {
+            .Ok(v) => v,
+            .Err(_) => fail rsign_fail("cannot stat signature output file"),
+        }
+        if exists { fail rsign_fail("signature output file already exists; refusing to overwrite") }
+        match rsign_sign(seed, manifest) {
+            .Ok(v) => {
+                std.sys.write_text(args[3], v)?
+                std.sys.Stdio.write_out("signed ${args[2]} -> ${args[3]}\n")?
+            },
+            .Err(m) => fail rsign_fail(m),
+        }
+    } else if command == "verify" && args.len() == 4 {
+        let manifest = match rsign_read_file(args[2], "manifest") {
+            .Ok(v) => v.clone(),
+            .Err(m) => fail rsign_fail(m),
+        }
+        let signature_text = match rsign_read_file(args[3], "signature") {
+            .Ok(v) => v.clone(),
+            .Err(m) => fail rsign_fail(m),
+        }
+        match rsign_verify(args[1], manifest, signature_text) {
+            .Ok(v) => std.sys.Stdio.write_out("OK: ${v} signature verifies against the pinned key\n")?,
+            .Err(m) => fail rsign_fail(m),
+        }
+    } else {
+        std.sys.Stdio.eprintln(rsign_usage())
+        fail rsign_fail("unknown command or wrong argument count")
+    }
+}

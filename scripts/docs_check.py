@@ -66,7 +66,7 @@ for dp, dns, fns in os.walk(ROOT):
     for fn in fns:
         if os.path.join(dp, fn) == os.path.join(ROOT, "scripts", "docs_check.py"):
             continue  # this gate contains the banned patterns as data
-        if fn.endswith((".md", ".html", ".yml", ".yaml", ".sh", ".json", ".txt", ".py")):
+        if fn.endswith((".md", ".html", ".yml", ".yaml", ".sh", ".json", ".txt", ".py", ".blood")):
             alldocs += open(os.path.join(dp, fn), encoding="utf-8").read()
 for pat, why in [
     (r"curl[^\n]*" + chr(92)+chr(124) + r"\s*(" + "s"+"h" + chr(124) + "ba"+"sh)", "no pipe-to-shell install"),
@@ -79,6 +79,10 @@ for pat, why in [
     (r"\|\s*`(?:blood-security|bloodstack-[a-z0-9-]+)`[^\n]*\|\s*✅ Shipped\s*\|", "no package-row shipped label"),
     (r"[1-9]\d*\s+QC_PASSED", "no nonzero QC_PASSED count claim"),
     (r"QC_PASSED\s*[:=]\s*[1-9]", "no nonzero QC_PASSED assignment claim"),
+    (r"(?i)\b[1-9]\d*\s+of\s+\d+\b[^\n]{0,40}\bshipped\b", "no N-of-M shipped claim (any case)"),
+    (r"(?i)\b[1-9]\d*\s+(?:listed\s+)?packages?\s+(?:are\s+)?shipped\b", "no N-packages shipped claim (any case)"),
+    (r"(?i)\b[1-9]\d*\s+shipped\b", "no nonzero shipped count claim"),
+    (r"(?i)shipped\s*[:=]\s*[1-9]", "no nonzero shipped assignment claim"),
     (r"13 pass", "no stale 13-pass CI snapshot"),
     (r"blood pkg add bloodstack_\w+\s*\n", "no short-name pkg add command"),
 ]:

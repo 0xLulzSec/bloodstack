@@ -1,11 +1,14 @@
 #!/bin/sh
-# Umbrella smoke: this repo has no package.blood, so there is no
-# blood check/test to run here. What runs: docs/link/median/bench
-# gate, python syntax of bench collector, SHA256SUMS completeness +
-# verify, script executable bits, and the pinned Blood toolchain
-# version check. Fail-closed: a missing SHA256SUMS, an incomplete
-# manifest, a non-executable gate script, or a missing/wrong Blood
-# toolchain fails the run (no warn-and-continue).
+# Umbrella smoke: the umbrella root has no package.blood, so there
+# is no root blood check/test; the one Blood package in-tree,
+# tools/release-signing, is checked and tested here. What runs:
+# docs/link/median/bench gate, python syntax of bench collector,
+# SHA256SUMS completeness + verify, script executable bits, the
+# pinned Blood toolchain version check, and blood check/test of
+# tools/release-signing. Fail-closed: a missing SHA256SUMS, an
+# incomplete manifest, a non-executable gate script, a
+# missing/wrong Blood toolchain, or a red signing-tool check/test
+# fails the run (no warn-and-continue).
 set -eu
 cd "$(dirname "$0")"
 for s in ci-smoke.sh release-gate.sh; do
@@ -55,4 +58,5 @@ fi
 v="$(blood --version)"
 echo "blood: $v"
 case "$v" in *0.0.28*) ;; *) echo "FAIL: expected Blood 0.0.28" >&2; exit 1;; esac
+(cd tools/release-signing && blood check . && blood test .)
 echo "ci-smoke: 0 failure(s)"

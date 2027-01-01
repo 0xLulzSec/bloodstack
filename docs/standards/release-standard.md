@@ -58,7 +58,9 @@ itself.
   algorithm named.
 - Artifacts are built from the tagged source of that release, and the
   tag points at the exact commit the changelog describes.
-- Signed releases are a roadmap item. Until signing ships, no release
+- The signed-release tool exists in the umbrella repository
+  (`tools/release-signing/`, IN_QC); until a release is actually
+  signed and its key pinned through a trusted channel, no release
   claims to be signed; checksums are the integrity mechanism, and
   their limits are stated plainly: a checksum proves the download
   matches what was published, not who published it.
