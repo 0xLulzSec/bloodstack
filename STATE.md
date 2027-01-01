@@ -14,68 +14,68 @@ gate state;
 change without notice (it is not a package label);
 **🗓️ Planned** for roadmap items with no package yet.
 
-- **Snapshot:** 2027-01-01, Blood toolchain 0.0.28 (pre-alpha, no
+- **Snapshot:** 2027-01-01, Blood toolchain 0.0.29 (pre-alpha, no
   compatibility guarantee; upstream cryptography and TLS unaudited).
-- **Shipped gate: 31 of 33 listed packages ✅ Shipped** — public
+- **Shipped gate: 33 of 33 listed packages ✅ Shipped** — public
   repository, green public CI on the tagged commit, git tag,
   published release, and `SHA256SUMS`, verified 2027-01-01
   (release links in the README ecosystem map).
-- **Pending (2):** `bloodstack-queue` (0.4.0) and
-  `bloodstack-mail` (0.2.0) are 📦 Published (pre-release) /
-  🔨 In progress — tag, release, and final gate verification
-  still to close; neither is labeled Shipped yet.
-- Public CI (`.github/workflows/ci.yml`, Blood 0.0.28,
+- 32 packages carry their Blood 0.0.29 patch release tag.
+  `bloodstack-crdt` 0.1.2 (Blood 0.0.29 pin, changelog and
+  `SHA256SUMS` on `main`) awaits its `v0.1.2` tag; its row
+  links the shipped `v0.1.1` release until that tag lands.
+- Public CI (`.github/workflows/ci.yml`, Blood 0.0.29,
   `blood check` + `blood test`) is landed across the public
   repositories, including the reference app and this umbrella
   (docs check).
 
-## Listed packages — 31 ✅ Shipped, 2 gate pending
+## Listed packages — 33 ✅ Shipped
 
-Tag links point at the published release; each repository's Actions tab carries the green public CI run on the tagged commit. Pending rows close when their tag, release, and final gate verification land.
+Tag links point at the published release; each repository's Actions tab carries the green public CI run on the tagged commit.
 
 | Package | Label | Version | Tag |
 |---|---|---|---|
-| `blood-security` | ✅ Shipped | 0.4.0 | [`v0.4.0`](https://github.com/0xLulzSec/blood-security/releases/tag/v0.4.0) |
-| `bloodstack-ai` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-ai/releases/tag/v0.1.0) |
-| `bloodstack-auth` | ✅ Shipped | 0.5.0 | [`v0.5.0`](https://github.com/0xLulzSec/bloodstack-auth/releases/tag/v0.5.0) |
-| `bloodstack-authz` | ✅ Shipped | 0.2.0 | [`v0.2.0`](https://github.com/0xLulzSec/bloodstack-authz/releases/tag/v0.2.0) |
-| `bloodstack-crdt` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-crdt/releases/tag/v0.1.0) |
-| `bloodstack-dbtools` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-dbtools/releases/tag/v0.1.0) |
-| `bloodstack-deploy` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-deploy/releases/tag/v0.1.0) |
-| `bloodstack-edge` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-edge/releases/tag/v0.1.0) |
-| `bloodstack-genui` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-genui/releases/tag/v0.1.0) |
-| `bloodstack-graphql` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-graphql/releases/tag/v0.1.0) |
-| `bloodstack-grpc` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-grpc/releases/tag/v0.1.0) |
-| `bloodstack-i18n` | ✅ Shipped | 0.3.0 | [`v0.3.0`](https://github.com/0xLulzSec/bloodstack-i18n/releases/tag/v0.3.0) |
-| `bloodstack-image` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-image/releases/tag/v0.1.0) |
-| `bloodstack-lint` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-lint/releases/tag/v0.1.0) |
-| `bloodstack-mail` | 📦 Published (pre-release) · 🔨 gate pending | 0.2.0 | pending |
-| `bloodstack-orm` | ✅ Shipped | 0.3.0 | [`v0.3.0`](https://github.com/0xLulzSec/bloodstack-orm/releases/tag/v0.3.0) |
-| `bloodstack-otel` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-otel/releases/tag/v0.1.0) |
-| `bloodstack-payments` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-payments/releases/tag/v0.1.0) |
-| `bloodstack-pdf` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-pdf/releases/tag/v0.1.0) |
-| `bloodstack-queue` | 📦 Published (pre-release) · 🔨 gate pending | 0.4.0 | pending |
-| `bloodstack-realtime` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-realtime/releases/tag/v0.1.0) |
-| `bloodstack-release` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-release/releases/tag/v0.1.0) |
-| `bloodstack-rpc` | ✅ Shipped | 0.2.0 | [`v0.2.0`](https://github.com/0xLulzSec/bloodstack-rpc/releases/tag/v0.2.0) |
-| `bloodstack-search` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-search/releases/tag/v0.1.0) |
-| `bloodstack-ssh` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-ssh/releases/tag/v0.1.0) |
-| `bloodstack-sso` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-sso/releases/tag/v0.1.0) |
-| `bloodstack-storage` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-storage/releases/tag/v0.1.0) |
-| `bloodstack-sync` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-sync/releases/tag/v0.1.0) |
-| `bloodstack-template` | ✅ Shipped | 0.4.0 | [`v0.4.0`](https://github.com/0xLulzSec/bloodstack-template/releases/tag/v0.4.0) |
-| `bloodstack-test` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-test/releases/tag/v0.1.0) |
-| `bloodstack-wasm` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-wasm/releases/tag/v0.1.0) |
-| `bloodstack-workflow` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/bloodstack-workflow/releases/tag/v0.1.0) |
-| `create-bloodstack` | ✅ Shipped | 0.1.0 | [`v0.1.0`](https://github.com/0xLulzSec/create-bloodstack/releases/tag/v0.1.0) |
+| `blood-security` | ✅ Shipped | 0.4.1 | [`v0.4.1`](https://github.com/0xLulzSec/blood-security/releases/tag/v0.4.1) |
+| `bloodstack-ai` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-ai/releases/tag/v0.1.1) |
+| `bloodstack-auth` | ✅ Shipped | 0.5.1 | [`v0.5.1`](https://github.com/0xLulzSec/bloodstack-auth/releases/tag/v0.5.1) |
+| `bloodstack-authz` | ✅ Shipped | 0.2.1 | [`v0.2.1`](https://github.com/0xLulzSec/bloodstack-authz/releases/tag/v0.2.1) |
+| `bloodstack-crdt` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-crdt/releases/tag/v0.1.1) |
+| `bloodstack-dbtools` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-dbtools/releases/tag/v0.1.1) |
+| `bloodstack-deploy` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-deploy/releases/tag/v0.1.2) |
+| `bloodstack-edge` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-edge/releases/tag/v0.1.1) |
+| `bloodstack-genui` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-genui/releases/tag/v0.1.1) |
+| `bloodstack-graphql` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-graphql/releases/tag/v0.1.2) |
+| `bloodstack-grpc` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-grpc/releases/tag/v0.1.2) |
+| `bloodstack-i18n` | ✅ Shipped | 0.3.2 | [`v0.3.2`](https://github.com/0xLulzSec/bloodstack-i18n/releases/tag/v0.3.2) |
+| `bloodstack-image` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-image/releases/tag/v0.1.2) |
+| `bloodstack-lint` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-lint/releases/tag/v0.1.1) |
+| `bloodstack-mail` | ✅ Shipped | 0.2.2 | [`v0.2.2`](https://github.com/0xLulzSec/bloodstack-mail/releases/tag/v0.2.2) |
+| `bloodstack-orm` | ✅ Shipped | 0.3.1 | [`v0.3.1`](https://github.com/0xLulzSec/bloodstack-orm/releases/tag/v0.3.1) |
+| `bloodstack-otel` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-otel/releases/tag/v0.1.1) |
+| `bloodstack-payments` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-payments/releases/tag/v0.1.2) |
+| `bloodstack-pdf` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-pdf/releases/tag/v0.1.1) |
+| `bloodstack-queue` | ✅ Shipped | 0.4.1 | [`v0.4.1`](https://github.com/0xLulzSec/bloodstack-queue/releases/tag/v0.4.1) |
+| `bloodstack-realtime` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-realtime/releases/tag/v0.1.1) |
+| `bloodstack-release` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-release/releases/tag/v0.1.2) |
+| `bloodstack-rpc` | ✅ Shipped | 0.2.1 | [`v0.2.1`](https://github.com/0xLulzSec/bloodstack-rpc/releases/tag/v0.2.1) |
+| `bloodstack-search` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-search/releases/tag/v0.1.2) |
+| `bloodstack-ssh` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-ssh/releases/tag/v0.1.1) |
+| `bloodstack-sso` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-sso/releases/tag/v0.1.2) |
+| `bloodstack-storage` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-storage/releases/tag/v0.1.1) |
+| `bloodstack-sync` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-sync/releases/tag/v0.1.2) |
+| `bloodstack-template` | ✅ Shipped | 0.4.1 | [`v0.4.1`](https://github.com/0xLulzSec/bloodstack-template/releases/tag/v0.4.1) |
+| `bloodstack-test` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-test/releases/tag/v0.1.1) |
+| `bloodstack-wasm` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-wasm/releases/tag/v0.1.1) |
+| `bloodstack-workflow` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-workflow/releases/tag/v0.1.2) |
+| `create-bloodstack` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/create-bloodstack/releases/tag/v0.1.2) |
 
-## Reference app — 🔨 In progress
+## Reference app — ✅ Shipped
 
-Counted separately from the 33 packages; public with CI landed, 🔨 shipped gate not claimed for it.
+Counted separately from the 33 packages; shipped at `v0.1.1` on Blood 0.0.29.
 
 | Package | Label | Version | Tag |
 |---|---|---|---|---|
-| `bloodstack-reference-app` | 🔨 In progress | 0.1.0 | pending |
+| `bloodstack-reference-app` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-reference-app/releases/tag/v0.1.1) |
 
 Internal support directories, not packages: `bloodstack-ci`
 (private CI runner), `bloodstack-tuning` (benchmark loop state),
@@ -92,16 +92,14 @@ Codecs/cores with caller-owned or no transport: `bloodstack-grpc`
 `bloodstack-ai` (client core, caller transport),
 `bloodstack-graphql` (no network I/O), `bloodstack-payments`
 (no-network core, no real charges). Network clients:
-`bloodstack-mail` (SMTP/IMAP) and `bloodstack-queue` 0.4.0
-(blocking AMQP/Kafka TCP clients) — both gate pending, so
-neither carries a release tag yet; vendor those or use a path
-dependency. The 31 shipped packages install from their
-published tags (README ecosystem map).
+`bloodstack-mail` (SMTP/IMAP) and `bloodstack-queue` 0.4.1
+(blocking AMQP/Kafka TCP clients). The 33 shipped packages
+install from their published tags (README ecosystem map).
 
 Benchmark claim state: the template ~6× claim is retired
 (provisional tuning round, carried-over comparator). Template
 0.3.0's canonical cached render was a 4.54× loss (deep-clone
-regression); template 0.4.0 (released as v0.4.0) fixes it and the dedicated-machine
+regression); template 0.4.0 (current release v0.4.1) fixes it and the dedicated-machine
 rerun figures are preliminary (single machine); canonical table in BENCHMARKS.md (mirrored,
 preliminary, in the benchmark guide and site) — no headline claim. SHA-256 loses 4.08× at 64 KiB and
 wins 0.84× at 64 B, preliminary — not a general hashing win.
@@ -138,7 +136,7 @@ binaries, ORM backends beyond SQLite. Phases and exit criteria:
 - **Benchmarks have one canonical figure per metric:** the
   dedicated-machine canonical rerun table at the top of
   [BENCHMARKS.md](BENCHMARKS.md) (template 0.3.0 cached render
-  was a 4.54× loss there; template 0.4.0's fix rerun is
+  was a 4.54× loss there; template 0.4.x's fix rerun is
   preliminary, single-machine, and labeled as such). First-run, second-machine, tuning-round, and
   own-workload sections are labeled historical/provisional in
   their headings.
@@ -163,15 +161,15 @@ binaries, ORM backends beyond SQLite. Phases and exit criteria:
 
 ## Blockers
 
-1. **Queue + mail gate closure.** `bloodstack-queue` (0.4.0)
-   and `bloodstack-mail` (0.2.0) still need their tag, release,
-   and final gate verification (green public CI on the tagged
-   commit + `SHA256SUMS`) before either is labeled ✅ Shipped.
-2. **Blood is pre-alpha (0.0.28).** Every shipped release states
+1. **`bloodstack-crdt` v0.1.2 tag.** Version, changelog,
+   `SHA256SUMS`, and the Blood 0.0.29 pin are on `main`; the
+   `v0.1.2` tag/release still needs to be created. The shipped
+   `v0.1.1` release remains the linked release until then.
+2. **Blood is pre-alpha (0.0.29).** Every shipped release states
    its tested toolchain; cryptography and TLS are unaudited
    upstream, and package READMEs that use them say so.
 3. **Registry submission** waits on explicit owner go-ahead.
-   Release tags now exist for the 31 shipped packages, which
+   Release tags now exist for all 33 shipped packages, which
    registry indexing uses. Nothing has been submitted to
    awesome-blood/HOL, bloodbank, or blood.supply yet. Detail:
    [docs/REGISTRY.md](docs/REGISTRY.md).
