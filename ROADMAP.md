@@ -1,6 +1,6 @@
 # Bloodstack Roadmap
 
-Shipped-gate status verified 2027-01-01: **31 of 33 listed packages ✅ Shipped** (tag + release + green public CI on the tagged commit + `SHA256SUMS`); `bloodstack-queue` and `bloodstack-mail` pending. Gate definition: [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
+Shipped-gate status verified 2027-01-01: **33 of 33 listed packages ✅ Shipped** on Blood 0.0.29 (tag + release + green public CI on the tagged commit + `SHA256SUMS`); `bloodstack-queue` v0.4.1 and `bloodstack-mail` v0.2.2 closed the gate. Gate definition: [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
 
 <p align="center">
   <picture>
@@ -27,12 +27,12 @@ Every item carries an honest status. Nothing is claimed before it is proven.
 | Label | Meaning |
 |---|---|
 | ✅ Shipped | Public repo + green public CI on the tagged commit + git tag + published release + `SHA256SUMS` manifest, all publicly checkable ([canonical gate](docs/RELEASE-GATE.md); [evidence](docs/CI-EVIDENCE.md)) |
-| 📦 Published (pre-release) | Public repository whose shipped gate is not yet fully met (currently `bloodstack-queue`, `bloodstack-mail`) |
+| 📦 Published (pre-release) | Public repository whose shipped gate is not yet fully met (no listed package is in this state) |
 | 🔨 In progress | Shipped gate not yet met, whatever the publication state |
 | 🗓️ Planned | Scoped, phased, not started |
 | ⚠️ Experimental | Works, but may change without notice |
 
-A checked box below means the item exists as listed. **As of 2027-01-01, 31 of the 33 listed packages meet the full shipped gate** (public repo, green public CI on the tagged commit, git tag, published release, `SHA256SUMS` — release links in the [README ecosystem map](README.md#ecosystem-map)); `bloodstack-queue` and `bloodstack-mail` remain 📦 Published (pre-release) / 🔨 In progress with tag, release, and final gate verification pending. The reference app is counted separately and carries no Shipped claim. Public CI is landed across the public repositories. Canonical gate: [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md); dated evidence: [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md). Nothing has been submitted to any registry yet; submission waits on an explicit maintainer go-ahead.
+A checked box below means the item exists as listed. **As of 2027-01-01, all 33 of the 33 listed packages meet the full shipped gate** on Blood 0.0.29 (public repo, green public CI on the tagged commit, git tag, published release, `SHA256SUMS` — release links in the [README ecosystem map](README.md#ecosystem-map)). The reference app is counted separately and is ✅ Shipped at `v0.1.1`. Public CI (Blood 0.0.29) is landed across the public repositories. Canonical gate: [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md); dated evidence: [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md). Nothing has been submitted to any registry yet; submission waits on an explicit maintainer go-ahead.
 
 Each phase ends with **exit criteria**: the verifiable conditions that must hold before the phase is called done. Phases are order, not walls — a contribution that ships a later-phase package early is welcome.
 
@@ -50,7 +50,7 @@ Establish Bloodstack as the named, trusted home of the application layer.
 - [ ] Submit Bloodstack to awesome-blood / HOL Blood Registry (submission drafts prepared locally in `bloodstack-submissions`; not submitted, awaiting owner go-ahead)
 - [ ] Sponsor links live in umbrella and package repositories
 
-**Exit criteria:** a newcomer can land on this repository and answer, in one page: what Bloodstack is, what is ✅ Shipped versus gate-pending versus planned, what standard every package is held to, and how to contribute or sponsor.
+**Exit criteria:** a newcomer can land on this repository and answer, in one page: what Bloodstack is, what is ✅ Shipped versus planned, what standard every package is held to, and how to contribute or sponsor.
 
 ## Phase 1 — Core packages 🔨
 
@@ -59,17 +59,17 @@ The web-application core every product needs, in production shape.
 - [x] 🔨 Full-stack framework layer (generic layer; identity/gate evidence not recorded in this roadmap, so no Published/Shipped claim is made here — see docs/FREEZE.md) — file routing, SSR/SSG, typed API + OpenAPI, SQLite/Postgres, auth/CSRF/rate-limit, persistent queues, channels/LiveView, HTTP/2 + in-binary TLS 1.3
 - [x] 🔨 Static site generation layer (generic layer; identity/gate evidence not recorded here, no Published/Shipped claim)
 - [x] 🔨 Crypto tooling layer (generic layer; identity/gate evidence not recorded here, no Published/Shipped claim) (audit status stated honestly; see Security in README)
-- [x] ✅ Template engine (Shipped, `bloodstack-template` v0.4.0) — autoescape, filters, loops, inheritance, includes; test suite in-repo
+- [x] ✅ Template engine (Shipped, `bloodstack-template` v0.4.1) — autoescape, filters, loops, inheritance, includes; test suite in-repo
 - [x] ✅ CSRF + session auth as a standalone package (Shipped) — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): signed session cookies, synchronizer + double-submit CSRF, Origin / Fetch Metadata checks
-- [x] ✅ OAuth2 / OIDC (Shipped, `bloodstack-auth` v0.5.0) — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): authorization code + PKCE (S256), OIDC discovery, ID-token verification (HS256 only with a privately held secret — never an `oct` key from a public/fetched JWKS, which anyone could forge HS256 tokens with; EdDSA for JWKS-sourced keys)
+- [x] ✅ OAuth2 / OIDC (Shipped, `bloodstack-auth` v0.5.1) — [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth): authorization code + PKCE (S256), OIDC discovery, ID-token verification (HS256 only with a privately held secret — never an `oct` key from a public/fetched JWKS, which anyone could forge HS256 tokens with; EdDSA for JWKS-sourced keys)
 - [ ] 🔨 SAML — messages implemented in `bloodstack-auth` (public) and `bloodstack-sso` (✅ Shipped), `bloodstack-auth` verifies SAML responses (XML signature) within its supported profile; `bloodstack-sso` response checks remain fail-closed
-- [x] ✅ GraphQL parser/validation/execution (no network server/client transport) — [`bloodstack-graphql`](https://github.com/0xLulzSec/bloodstack-graphql) Shipped at v0.1.0, maintainer local run failure to chase (recorded in docs/CI-EVIDENCE.md, not public CI evidence)
-- [x] ✅ ORM (Shipped, `bloodstack-orm` v0.3.0) — [`bloodstack-orm`](https://github.com/0xLulzSec/bloodstack-orm): SQLite query builder + model layer, schema builder, migrations, relations, transactions; values always bound parameters, never interpolated
+- [x] ✅ GraphQL parser/validation/execution (no network server/client transport) — [`bloodstack-graphql`](https://github.com/0xLulzSec/bloodstack-graphql) Shipped at v0.1.2
+- [x] ✅ ORM (Shipped, `bloodstack-orm` v0.3.1) — [`bloodstack-orm`](https://github.com/0xLulzSec/bloodstack-orm): SQLite query builder + model layer, schema builder, migrations, relations, transactions; values always bound parameters, never interpolated
 - [ ] 🗓️ ORM backends beyond SQLite (`pg` / Postgres)
-- [x] ✅ Security layer (Shipped, `blood-security` v0.4.0) — [`blood-security`](https://github.com/0xLulzSec/blood-security): Argon2id password hashing by default at OWASP minimum parameters (RFC 9106 vectors, not an RFC 9106 profile claim; scrypt/PBKDF2 legacy verify), SHA-256 / HMAC, CSRF, signed sessions, rate limiting, security headers, input validation + output encoding
-- [ ] 🔨 Coordinated releases: 31 of 33 packages shipped through the gate (semver + changelog + tested-toolchain note + public CI + tag + release + `SHA256SUMS`); `bloodstack-queue` and `bloodstack-mail` remain to close
+- [x] ✅ Security layer (Shipped, `blood-security` v0.4.1) — [`blood-security`](https://github.com/0xLulzSec/blood-security): Argon2id password hashing by default at OWASP minimum parameters (RFC 9106 vectors, not an RFC 9106 profile claim; scrypt/PBKDF2 legacy verify), SHA-256 / HMAC, CSRF, signed sessions, rate limiting, security headers, input validation + output encoding
+- [x] ✅ Coordinated releases: 33 of 33 packages shipped through the gate on Blood 0.0.29 (semver + changelog + tested-toolchain note + public CI + tag + release + `SHA256SUMS`)
 
-**Exit criteria (31/33 met ecosystem-wide; Phase 1 packages shipped):** every Phase 1 package installs from its documented, tagged source, passes its `blood test` suite on the stated toolchain in public CI, and ships a changelog and `SHA256SUMS`. Public listing/registry submission remains, awaiting maintainer go-ahead. A new web product can be built end-to-end in Blood without leaving the ecosystem.
+**Exit criteria (33/33 met ecosystem-wide on Blood 0.0.29; Phase 1 packages shipped):** every Phase 1 package installs from its documented, tagged source, passes its `blood test` suite on the stated toolchain in public CI, and ships a changelog and `SHA256SUMS`. Public listing/registry submission remains, awaiting maintainer go-ahead. A new web product can be built end-to-end in Blood without leaving the ecosystem.
 
 ## Phase 2 — Media + AI 🔨
 
@@ -94,18 +94,18 @@ The modern media stack and the AI runtime, native to Blood.
 
 The integrations real products bill, notify, and localize with.
 
-- [x] 🔨 Email: SMTP send (Published pre-release, gate pending) — [`bloodstack-mail`](https://github.com/0xLulzSec/bloodstack-mail): text + HTML mail, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN / LOGIN
-- [ ] 🔨 Email: IMAP read — implemented in `bloodstack-mail` 0.2.0 — a real SMTP/IMAP network client, not only codecs; tag/release/gate verification pending
-- [x] 🔨 Queues: persistent job queue (Published pre-release, 0.4.0; gate pending) — [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue): WAL persistence, lease / ack, exponential-backoff retry, dead-lettering, delayed jobs, worker loop
-- [ ] 🔨 Queues: Kafka / AMQP wire codecs plus blocking AMQP/Kafka TCP clients in `bloodstack-queue` 0.4.0 — codec and client are separate claims; gate pending
+- [x] ✅ Email: SMTP send (Shipped, `bloodstack-mail` v0.2.2) — [`bloodstack-mail`](https://github.com/0xLulzSec/bloodstack-mail): text + HTML mail, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN / LOGIN
+- [x] ✅ Email: IMAP read — shipped in `bloodstack-mail` v0.2.2 — a real SMTP/IMAP network client, not only codecs
+- [x] ✅ Queues: persistent job queue (Shipped, `bloodstack-queue` v0.4.1) — [`bloodstack-queue`](https://github.com/0xLulzSec/bloodstack-queue): WAL persistence, lease / ack, exponential-backoff retry, dead-lettering, delayed jobs, worker loop
+- [x] ✅ Queues: Kafka / AMQP wire codecs plus blocking AMQP/Kafka TCP clients shipped in `bloodstack-queue` v0.4.1 — codec and client are separate claims
 - [ ] 🗓️ MySQL / MongoDB / Elasticsearch clients
-- [x] ✅ Payments — [`bloodstack-payments`](https://github.com/0xLulzSec/bloodstack-payments) ✅ Shipped at v0.1.0; provider-agnostic no-network core only — hosted checkout/subscriptions/real charges still to build
-- [x] ✅ i18n / locale (Shipped, `bloodstack-i18n` v0.3.0) — [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n): JSON catalogs, fallback chain, plural rules, interpolation, number / date / time / currency formatting (`id-ID`, `en-US`, generic rules for other locales)
+- [x] ✅ Payments — [`bloodstack-payments`](https://github.com/0xLulzSec/bloodstack-payments) ✅ Shipped at v0.1.2; provider-agnostic no-network core only — hosted checkout/subscriptions/real charges still to build
+- [x] ✅ i18n / locale (Shipped, `bloodstack-i18n` v0.3.2) — [`bloodstack-i18n`](https://github.com/0xLulzSec/bloodstack-i18n): JSON catalogs, fallback chain, plural rules, interpolation, number / date / time / currency formatting (`id-ID`, `en-US`, generic rules for other locales)
 - [x] ✅ gettext catalogs — in `bloodstack-i18n` (Shipped)
-- [x] ✅ SSH codecs — [`bloodstack-ssh`](https://github.com/0xLulzSec/bloodstack-ssh) ✅ Shipped at v0.1.0, maintainer local run failure to chase (recorded in docs/CI-EVIDENCE.md, not public CI evidence); wire/KEX codecs only, opens no sockets — an SSH client/session layer, FTP / LDAP / WebRTC still planned
+- [x] ✅ SSH codecs — [`bloodstack-ssh`](https://github.com/0xLulzSec/bloodstack-ssh) ✅ Shipped at v0.1.1; wire/KEX codecs only, opens no sockets — an SSH client/session layer, FTP / LDAP / WebRTC still planned
 - [ ] 🗓️ Bluetooth / USB / serial
 - [ ] 🗓️ DOCX / XLSX / PPTX read + write
-- [x] ✅ PDF — [`bloodstack-pdf`](https://github.com/0xLulzSec/bloodstack-pdf) ✅ Shipped at v0.1.0 (writer + basic parser); full rendering still planned
+- [x] ✅ PDF — [`bloodstack-pdf`](https://github.com/0xLulzSec/bloodstack-pdf) ✅ Shipped at v0.1.1 (writer + basic parser); full rendering still planned
 
 **Exit criteria:** a typical SaaS checklist — send email, take payment, queue jobs, localize UI, export documents — is covered by Bloodstack packages with integration tests against real services, and credentials handled only through declared capabilities.
 
@@ -118,8 +118,8 @@ Make Blood pleasant to develop in, and Bloodstack packages trivial to publish, v
 - [ ] 🗓️ VS Code extension
 - [ ] 🗓️ Disassembler / decompiler frontend on upstream `binfmt`
 - [ ] 🗓️ Game engine / ECS / physics
-- [x] 🔨 Developer-tool packages ✅ Shipped: `bloodstack-lint`, `bloodstack-test`, `bloodstack-release`, `create-bloodstack` (wave 3 below; lint maintainer local run failure to chase (recorded in docs/CI-EVIDENCE.md, not public CI evidence), shipped )
-- [ ] 🔨 Registry readiness: rules, metadata standard, and submission drafts prepared ([docs/REGISTRY.md](docs/REGISTRY.md)); release tags now exist for the 31 shipped packages, so submission waits only on explicit maintainer go-ahead. The thirty-two library packages are library-shaped; `create-bloodstack` is a CLI program, not a library-registry entry
+- [x] ✅ Developer-tool packages ✅ Shipped: `bloodstack-lint`, `bloodstack-test`, `bloodstack-release`, `create-bloodstack` (wave 3 below)
+- [ ] 🔨 Registry readiness: rules, metadata standard, and submission drafts prepared ([docs/REGISTRY.md](docs/REGISTRY.md)); release tags now exist for all 33 shipped packages, so submission waits only on explicit maintainer go-ahead. The thirty-two library packages are library-shaped; `create-bloodstack` is a CLI program, not a library-registry entry
 - [ ] 🗓️ Registry publishing flow for community packages, with signed releases and checksums
 - [ ] 🗓️ Package discovery portal
 - [ ] 🗓️ Prebuilt multi-platform binaries for Bloodstack packages
@@ -179,16 +179,16 @@ to cover every row below in pure Blood, in one binary, with honest status.
 | Capability | Table stakes | Most-advanced differentiator | Bloodstack status |
 |---|---|---|---|
 | Rendering | SSR + SSG + CSR per route, streaming | Islands / partial hydration, resumability, HTML-over-wire mode, compiler auto-memoization | ✅ Generic full-stack/SSG layers carry SSR/SSG + islands (identity/gate evidence not recorded here, so no Published/Shipped claim for those layers); `bloodstack-template` is ✅ Shipped; `bloodstack-genui` is ✅ Shipped; per-route modes, streaming, resumability planned |
-| API / types | Typed RPC / server functions + runtime validation, OpenAPI export | End-to-end types database → UI, generated clients, contract tests | 🔨 Generic framework layer carries typed API + OpenAPI (identity/gate evidence not recorded here, no Published/Shipped claim); `bloodstack-rpc` (typed server functions, generated client stubs) and `bloodstack-graphql` are ✅ Shipped, both maintainer local run failure to chase (recorded in docs/CI-EVIDENCE.md, not public CI evidence) |
-| Data | Relational database, migrations, pooling, backups / PITR | Branching / preview databases, row-level tenant isolation, logical-replication sync, vector search | ✅ `bloodstack-orm` (SQLite + migrations) is ✅ Shipped; `bloodstack-dbtools` (snapshot/branch/backup) is ✅ Shipped, both maintainer local run failure to chase (recorded in docs/CI-EVIDENCE.md, not public CI evidence); Postgres backend planned; `bloodstack-sync` (local-first sync) is ✅ Shipped |
+| API / types | Typed RPC / server functions + runtime validation, OpenAPI export | End-to-end types database → UI, generated clients, contract tests | 🔨 Generic framework layer carries typed API + OpenAPI (identity/gate evidence not recorded here, no Published/Shipped claim); `bloodstack-rpc` (typed server functions, generated client stubs) and `bloodstack-graphql` are ✅ Shipped |
+| Data | Relational database, migrations, pooling, backups / PITR | Branching / preview databases, row-level tenant isolation, logical-replication sync, vector search | ✅ `bloodstack-orm` (SQLite + migrations) is ✅ Shipped; `bloodstack-dbtools` (snapshot/branch/backup) is ✅ Shipped; Postgres backend planned; `bloodstack-sync` (local-first sync) is ✅ Shipped |
 | Auth | OAuth / OIDC, magic link, MFA, sessions | Passkey-first, organizations / RBAC / ABAC, SAML / SCIM, audit logs, ASVS L2 | ✅ `bloodstack-auth` (OAuth2 + PKCE, OIDC, sessions, CSRF, passkeys, SAML messages — public responses not accepted) is ✅ Shipped; `bloodstack-authz` (RBAC/ABAC) and `bloodstack-sso` (SCIM/SAML messages — public responses not accepted) are ✅ Shipped; magic link, organizations, audit logs planned;  |
-| Async | Queue, cron, retries, dead-letter | Durable execution, sagas, human-in-the-loop waits, workflow versioning / replay UI | 🔨 `bloodstack-queue` (persistent queue; 0.3.0 public, blocking AMQP/Kafka clients local 0.4.0 only) is ✅ Shipped; `bloodstack-workflow` (durable workflow engine: event log, replay, saga compensation, timers, signals) is ✅ Shipped |
+| Async | Queue, cron, retries, dead-letter | Durable execution, sagas, human-in-the-loop waits, workflow versioning / replay UI | ✅ `bloodstack-queue` (persistent queue v0.4.1, blocking AMQP/Kafka clients) is ✅ Shipped; `bloodstack-workflow` (durable workflow engine: event log, replay, saga compensation, timers, signals) is ✅ Shipped |
 | Realtime | WebSockets / SSE, presence | Rooms / CRDT collaboration, local-first offline writes, stateful edge objects | 🔨 Generic framework layer carries channels/LiveView (identity/gate evidence not recorded here, no Published/Shipped claim); `bloodstack-realtime` (rooms/presence/pub-sub core), `bloodstack-crdt` and `bloodstack-sync` are ✅ Shipped |
 | AI | Streaming chat, tool calling, structured output | Tool-protocol client + server, agent loop with approval, evals, model gateway, generative UI | ✅ `bloodstack-ai` (tool-protocol client core, schema pinning, tool-call approval gate, chat types, eval harness) and `bloodstack-genui` are ✅ Shipped; streaming, gateway planned |
 | Edge / deploy | Preview deploys, CDN, TLS, rollback | Isolate + container hybrid, multi-region, self-host parity, GitOps | 🔨 Generic framework layer carries single-binary + container deploy (identity/gate evidence not recorded here, no Published/Shipped claim); `bloodstack-deploy` (preview deploy tooling: naming, image config, healthchecks, rollback plans) and `bloodstack-edge` (edge isolates) are ✅ Shipped |
 | Observability | Traces / logs / metrics, error tracking | SLOs, real-user monitoring, LLM evals / cost, audit trail | ✅ `bloodstack-otel` (traces/spans, metrics, structured logs, export payload builders) is ✅ Shipped; error tracking, SLOs planned |
-| Security / supply chain | Strong password hashing, CSP, rate limits, dependency audit | Provenance / trusted publishing, SBOM, sandboxing, ASVS attestation | 🔨 `blood-security` (Argon2id by default, v0.4.0) is ✅ Shipped; `bloodstack-release` (provenance/checksum/SBOM tooling) is ✅ Shipped; generic crypto-tooling layer carries no Published/Shipped claim here |
-| Developer experience | Hot reload, lint / format, test runner, docs | One-command dev (database + queue + mail seeded), agent-friendly docs, codemods, latency simulator | ✅ `bloodstack-test`, `bloodstack-lint` and `create-bloodstack` are ✅ Shipped (lint maintainer local run failure to chase (recorded in docs/CI-EVIDENCE.md, not public CI evidence)); documentation standards live in this umbrella repository; one-command dev planned |
+| Security / supply chain | Strong password hashing, CSP, rate limits, dependency audit | Provenance / trusted publishing, SBOM, sandboxing, ASVS attestation | ✅ `blood-security` (Argon2id by default, v0.4.1) is ✅ Shipped; `bloodstack-release` (provenance/checksum/SBOM tooling) is ✅ Shipped; generic crypto-tooling layer carries no Published/Shipped claim here |
+| Developer experience | Hot reload, lint / format, test runner, docs | One-command dev (database + queue + mail seeded), agent-friendly docs, codemods, latency simulator | ✅ `bloodstack-test`, `bloodstack-lint` and `create-bloodstack` are ✅ Shipped; documentation standards live in this umbrella repository; one-command dev planned |
 
 ### Priority order
 

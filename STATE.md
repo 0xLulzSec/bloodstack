@@ -20,10 +20,8 @@ change without notice (it is not a package label);
   repository, green public CI on the tagged commit, git tag,
   published release, and `SHA256SUMS`, verified 2027-01-01
   (release links in the README ecosystem map).
-- 32 packages carry their Blood 0.0.29 patch release tag.
-  `bloodstack-crdt` 0.1.2 (Blood 0.0.29 pin, changelog and
-  `SHA256SUMS` on `main`) awaits its `v0.1.2` tag; its row
-  links the shipped `v0.1.1` release until that tag lands.
+- All 33 packages carry their Blood 0.0.29 patch release tag,
+  including `bloodstack-crdt` `v0.1.2`.
 - Public CI (`.github/workflows/ci.yml`, Blood 0.0.29,
   `blood check` + `blood test`) is landed across the public
   repositories, including the reference app and this umbrella
@@ -39,7 +37,7 @@ Tag links point at the published release; each repository's Actions tab carries 
 | `bloodstack-ai` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-ai/releases/tag/v0.1.1) |
 | `bloodstack-auth` | ✅ Shipped | 0.5.1 | [`v0.5.1`](https://github.com/0xLulzSec/bloodstack-auth/releases/tag/v0.5.1) |
 | `bloodstack-authz` | ✅ Shipped | 0.2.1 | [`v0.2.1`](https://github.com/0xLulzSec/bloodstack-authz/releases/tag/v0.2.1) |
-| `bloodstack-crdt` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-crdt/releases/tag/v0.1.1) |
+| `bloodstack-crdt` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-crdt/releases/tag/v0.1.2) |
 | `bloodstack-dbtools` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-dbtools/releases/tag/v0.1.1) |
 | `bloodstack-deploy` | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-deploy/releases/tag/v0.1.2) |
 | `bloodstack-edge` | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-edge/releases/tag/v0.1.1) |
@@ -161,14 +159,10 @@ binaries, ORM backends beyond SQLite. Phases and exit criteria:
 
 ## Blockers
 
-1. **`bloodstack-crdt` v0.1.2 tag.** Version, changelog,
-   `SHA256SUMS`, and the Blood 0.0.29 pin are on `main`; the
-   `v0.1.2` tag/release still needs to be created. The shipped
-   `v0.1.1` release remains the linked release until then.
-2. **Blood is pre-alpha (0.0.29).** Every shipped release states
+1. **Blood is pre-alpha (0.0.29).** Every shipped release states
    its tested toolchain; cryptography and TLS are unaudited
    upstream, and package READMEs that use them say so.
-3. **Registry submission** waits on explicit owner go-ahead.
+2. **Registry submission** waits on explicit owner go-ahead.
    Release tags now exist for all 33 shipped packages, which
    registry indexing uses. Nothing has been submitted to
    awesome-blood/HOL, bloodbank, or blood.supply yet. Detail:

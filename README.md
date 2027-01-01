@@ -97,7 +97,7 @@ Blood is early pre-alpha: it changes a lot and offers no backward compatibility 
 | 🗓️ **Planned** | On the roadmap with a phase and exit criteria; not started |
 | ⚠️ **Experimental** | Works, but API or behavior may change without notice |
 
-**As of 2027-01-01, all 33 listed packages meet the full shipped gate** — public repository, green public CI on the tagged commit, git tag, published release, and `SHA256SUMS` checksums manifest, all publicly checkable from each package row below (release and Actions links). Public CI (`.github/workflows/ci.yml`, Blood 0.0.29, `blood check` + `blood test`) is landed across the public repositories, including the reference app and this umbrella (docs check). 32 packages carry their Blood 0.0.29 patch release tag; `bloodstack-crdt` 0.1.2 (Blood 0.0.29 pin, changelog and `SHA256SUMS` on `main`) awaits its `v0.1.2` tag, so its row still links the shipped `v0.1.1` release. The dated private CI run recorded in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md) remains historical engineering evidence only.
+**As of 2027-01-01, all 33 listed packages meet the full shipped gate** — public repository, green public CI on the tagged commit, git tag, published release, and `SHA256SUMS` checksums manifest, all publicly checkable from each package row below (release and Actions links). Public CI (`.github/workflows/ci.yml`, Blood 0.0.29, `blood check` + `blood test`) is landed across the public repositories, including the reference app and this umbrella (docs check). All 33 packages carry their Blood 0.0.29 patch release tag, including `bloodstack-crdt` `v0.1.2`. The dated private CI run recorded in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md) remains historical engineering evidence only.
 
 No label, no claim. If a package says it is fast, the benchmark and its methodology are in the repository. If it depends on FFI or an external service, that is stated up front with the pinned version.
 
@@ -111,7 +111,7 @@ Listed packages (status verified 2027-01-01; ✅ Shipped rows link the published
 | [`bloodstack-ai`](https://github.com/0xLulzSec/bloodstack-ai) | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-ai/releases/tag/v0.1.1) | Tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, eval harness |
 | [`bloodstack-auth`](https://github.com/0xLulzSec/bloodstack-auth) | ✅ Shipped | 0.5.1 | [`v0.5.1`](https://github.com/0xLulzSec/bloodstack-auth/releases/tag/v0.5.1) | Signed session cookies, CSRF, Origin/Fetch-Metadata checks, OAuth2 + PKCE, OIDC, ID-token verification, passkeys, SAML messages (responses are accepted only after XML signature verification; see package README for the supported profile) |
 | [`bloodstack-authz`](https://github.com/0xLulzSec/bloodstack-authz) | ✅ Shipped | 0.2.1 | [`v0.2.1`](https://github.com/0xLulzSec/bloodstack-authz/releases/tag/v0.2.1) | Authorization policy engine: RBAC + ABAC, deny-overrides, obligations, explain traces |
-| [`bloodstack-crdt`](https://github.com/0xLulzSec/bloodstack-crdt) | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-crdt/releases/tag/v0.1.1) | Conflict-free replicated data types: counters, LWW register, OR-set, RGA text |
+| [`bloodstack-crdt`](https://github.com/0xLulzSec/bloodstack-crdt) | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-crdt/releases/tag/v0.1.2) | Conflict-free replicated data types: counters, LWW register, OR-set, RGA text |
 | [`bloodstack-dbtools`](https://github.com/0xLulzSec/bloodstack-dbtools) | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-dbtools/releases/tag/v0.1.1) | Database snapshot, branch, and backup tooling: manifests, checksum-verified backup/restore, migration ledger, schema-dump diff |
 | [`bloodstack-deploy`](https://github.com/0xLulzSec/bloodstack-deploy) | ✅ Shipped | 0.1.2 | [`v0.1.2`](https://github.com/0xLulzSec/bloodstack-deploy/releases/tag/v0.1.2) | Preview deploy tooling: preview environment naming, container image-config generation, healthchecks, rollback plans, manifest validation |
 | [`bloodstack-edge`](https://github.com/0xLulzSec/bloodstack-edge) | ✅ Shipped | 0.1.1 | [`v0.1.1`](https://github.com/0xLulzSec/bloodstack-edge/releases/tag/v0.1.1) | Edge isolates: per-request contexts, capability grants, resource budgets |
@@ -243,7 +243,7 @@ Then pick a layer from the ecosystem map and follow its package documentation. T
 blood pkg add github:0xLulzSec/bloodstack-template@v0.4.1
 ```
 
-Pin your Blood toolchain version (the current shipped releases state Blood 0.0.29; `bloodstack-crdt` links `v0.1.1` until its `v0.1.2` tag lands) — pre-alpha means the ground moves.
+Pin your Blood toolchain version (the current shipped releases state Blood 0.0.29) — pre-alpha means the ground moves.
 
 > **Pre-alpha warning:** Blood will change a lot before 1.0, with no backward-compatibility guarantee, and its cryptography and TLS are unaudited. Bloodstack inherits those caveats. Evaluate accordingly, pin versions, and read each package's stated limitations.
 
