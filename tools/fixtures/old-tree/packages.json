@@ -1,0 +1,2469 @@
+{
+  "$schema": "packages.schema.json",
+  "schema_version": "2.0.0",
+  "taxonomy_version": 2,
+  "taxonomy": "two-axis publication x derived-gate (y17/z14); labels/counts/pending-tag derived, never stored",
+  "as_of": "2026-12-01T00:00:00+07:00",
+  "toolchain_current": "0.0.28",
+  "packages": [
+    {
+      "id": "blood-security",
+      "kind": "core",
+      "repo": "0xLulzSec/blood-security",
+      "publication": "public",
+      "version_claimed": "0.3.0",
+      "version_released": null,
+      "local_ahead": {
+        "version": "0.4.0",
+        "note": "local manifest ahead of public head; label local wherever cited"
+      },
+      "head_observed": {
+        "sha": "178b3c1209e19c4f1e4420288b873ff35a5c90bf",
+        "observed_at": "2026-12-31T16:53:00+07:00",
+        "source": "wave6 z02 / wave5 crawl"
+      },
+      "tags_recorded": [],
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 56,
+        "declared_static": 56,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": true
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [
+          "sha256-64kib",
+          "sha256-64b",
+          "sha256-32b",
+          "hmac-sha256-32b",
+          "pbkdf2-hmac-sha256-10k",
+          "scrypt-n1024"
+        ],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-auth",
+      "kind": "core",
+      "repo": "0xLulzSec/bloodstack-auth",
+      "publication": "public",
+      "version_claimed": "0.3.0",
+      "version_released": null,
+      "local_ahead": {
+        "version": "0.4.0",
+        "note": "local manifest ahead of public head; label local wherever cited"
+      },
+      "head_observed": {
+        "sha": "5581e277e62a1de31eb3ce3361c7541d1df582bc",
+        "observed_at": "2026-12-31T16:53:00+07:00",
+        "source": "wave6 z02 / wave5 crawl"
+      },
+      "tags_recorded": [],
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 89,
+        "declared_static": 89,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": true
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ],
+      "capabilities": {
+        "caps": [],
+        "needs": [
+          ".Random"
+        ]
+      }
+    },
+    {
+      "id": "bloodstack-i18n",
+      "kind": "core",
+      "repo": "0xLulzSec/bloodstack-i18n",
+      "publication": "public",
+      "version_claimed": "0.2.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": "e9334b684e3352bfa9a2784d1db62da4ca7297a0",
+        "observed_at": "2026-12-31T16:53:00+07:00",
+        "source": "wave6 z02 / wave5 crawl"
+      },
+      "tags_recorded": [],
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 117,
+        "declared_static": 117,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-mail",
+      "kind": "core",
+      "repo": "0xLulzSec/bloodstack-mail",
+      "publication": "public",
+      "version_claimed": "0.2.0",
+      "version_released": "0.2.0",
+      "local_ahead": null,
+      "head_observed": {
+        "sha": "167c4d3018a4f657e524cfe54231959ab49d33d0",
+        "observed_at": "2026-12-31T16:53:00+07:00",
+        "source": "wave6 z02 / wave5 crawl"
+      },
+      "tags_recorded": [],
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 105,
+        "declared_static": 105,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "fail",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "present",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ],
+      "changelog_version": "0.1.0"
+    },
+    {
+      "id": "bloodstack-orm",
+      "kind": "core",
+      "repo": "0xLulzSec/bloodstack-orm",
+      "publication": "public",
+      "version_claimed": "0.2.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": "7409f5d40f9752604a6973739397f76c83254d2a",
+        "observed_at": "2026-12-31T16:53:00+07:00",
+        "source": "wave6 z02 / wave5 crawl"
+      },
+      "tags_recorded": [],
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.27",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 101,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "fail",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-queue",
+      "kind": "core",
+      "repo": "0xLulzSec/bloodstack-queue",
+      "publication": "public",
+      "version_claimed": "0.3.0",
+      "version_released": null,
+      "local_ahead": {
+        "version": "0.4.0",
+        "note": "local manifest ahead of public head; label local wherever cited"
+      },
+      "head_observed": {
+        "sha": "b0fc7e76efa0d2afbdfee3146383fb4c077ee461",
+        "observed_at": "2026-12-31T16:53:00+07:00",
+        "source": "wave6 z02 / wave5 crawl"
+      },
+      "tags_recorded": [],
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 75,
+        "declared_static": 108,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-template",
+      "kind": "core",
+      "repo": "0xLulzSec/bloodstack-template",
+      "publication": "public",
+      "version_claimed": "0.3.0",
+      "version_released": null,
+      "local_ahead": {
+        "version": "0.4.0",
+        "note": "local manifest ahead of public head; label local wherever cited"
+      },
+      "head_observed": {
+        "sha": "cdf8682",
+        "observed_at": "2026-12-31",
+        "source": "stale"
+      },
+      "tags_recorded": [],
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 116,
+        "declared_static": 125,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [
+          "template-cached-render",
+          "template-fresh-parse-render",
+          "template-cached-0-3-0-historical",
+          "template-6x-retired"
+        ],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ],
+      "label": "✅ Shipped",
+      "unknown_field": 1
+    },
+    {
+      "id": "bloodstack-ai",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-ai",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 68,
+        "declared_static": 68,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-authz",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-authz",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": {
+        "version": "0.2.0",
+        "note": "local manifest ahead of public head; label local wherever cited"
+      },
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 96,
+        "declared_static": 96,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-crdt",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-crdt",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 79,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-dbtools",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-dbtools",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 48,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "fail",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-deploy",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-deploy",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 58,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-edge",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-edge",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 31,
+        "declared_static": 31,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-genui",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-genui",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 45,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-graphql",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-graphql",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 95,
+        "declared_static": 95,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "fail",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-grpc",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-grpc",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 88,
+        "declared_static": 93,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-image",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-image",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "tag",
+        "pin": "v0.1.0",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-image@v0.1.0 --name bloodstack_image",
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 53,
+        "declared_static": 59,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-lint",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-lint",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 99,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "fail",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": true
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-otel",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-otel",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 56,
+        "declared_static": 63,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": true
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-payments",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-payments",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 78,
+        "declared_static": 78,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-pdf",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-pdf",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 18,
+        "declared_static": 18,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": true
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-realtime",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-realtime",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 118,
+        "declared_static": 118,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-release",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-release",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 50,
+        "declared_static": 55,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-rpc",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-rpc",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": {
+        "version": "0.2.0",
+        "note": "local manifest ahead of public head; label local wherever cited"
+      },
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 97,
+        "declared_static": 97,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "fail",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-search",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-search",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 63,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "fail",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-ssh",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-ssh",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 28,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "fail",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": true
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-sso",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-sso",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 54,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-storage",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-storage",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 48,
+        "declared_static": 48,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-sync",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-sync",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 85,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-test",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-test",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 74,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": true
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "bloodstack-workflow",
+      "kind": "extended",
+      "repo": "0xLulzSec/bloodstack-workflow",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 99,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "pass",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "create-bloodstack",
+      "kind": "extended",
+      "repo": "0xLulzSec/create-bloodstack",
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": 48,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    },
+    {
+      "id": "generic-api-tooling",
+      "kind": "generic-layer",
+      "repo": null,
+      "publication": "public",
+      "version_claimed": null,
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": null,
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": null,
+        "declared_at_sha": null,
+        "declared_basis": null,
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": null,
+        "note": "not in dated private run"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "API tooling layer; repository identity not recorded in umbrella table"
+      ]
+    },
+    {
+      "id": "generic-audio",
+      "kind": "generic-layer",
+      "repo": null,
+      "publication": "unrecorded",
+      "version_claimed": null,
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": null,
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": null,
+        "declared_at_sha": null,
+        "declared_basis": null,
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": null,
+        "note": "not in dated private run"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "Audio layer; repository identity not recorded in umbrella table"
+      ]
+    },
+    {
+      "id": "generic-crypto-tooling",
+      "kind": "generic-layer",
+      "repo": null,
+      "publication": "unrecorded",
+      "version_claimed": null,
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": null,
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": null,
+        "declared_at_sha": null,
+        "declared_basis": null,
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": null,
+        "note": "not in dated private run"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "Crypto tooling layer; repository identity not recorded in umbrella table"
+      ]
+    },
+    {
+      "id": "generic-full-stack-framework",
+      "kind": "generic-layer",
+      "repo": null,
+      "publication": "unrecorded",
+      "version_claimed": null,
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": null,
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": null,
+        "declared_at_sha": null,
+        "declared_basis": null,
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": null,
+        "note": "not in dated private run"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "Full-stack framework layer; repository identity not recorded in umbrella table"
+      ]
+    },
+    {
+      "id": "generic-static-site-generation",
+      "kind": "generic-layer",
+      "repo": null,
+      "publication": "unrecorded",
+      "version_claimed": null,
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": null,
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": null,
+        "declared_at_sha": null,
+        "declared_basis": null,
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": null,
+        "note": "not in dated private run"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "Static site generation layer; repository identity not recorded in umbrella table"
+      ]
+    },
+    {
+      "id": "bloodstack-ci",
+      "kind": "internal",
+      "repo": null,
+      "publication": "local",
+      "version_claimed": null,
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": null,
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": null,
+        "declared_at_sha": null,
+        "declared_basis": null,
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": null,
+        "note": "not in dated private run"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "internal support directory; never counted as a package"
+      ]
+    },
+    {
+      "id": "bloodstack-submissions",
+      "kind": "internal",
+      "repo": null,
+      "publication": "local",
+      "version_claimed": null,
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": null,
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": null,
+        "declared_at_sha": null,
+        "declared_basis": null,
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": null,
+        "note": "not in dated private run"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "internal support directory; never counted as a package"
+      ]
+    },
+    {
+      "id": "bloodstack-tuning",
+      "kind": "internal",
+      "repo": null,
+      "publication": "local",
+      "version_claimed": null,
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": null,
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": null,
+        "declared_static": null,
+        "declared_at_sha": null,
+        "declared_basis": null,
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": null,
+        "note": "not in dated private run"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "internal support directory; never counted as a package"
+      ]
+    },
+    {
+      "id": "bloodstack-reference-app",
+      "kind": "local",
+      "repo": null,
+      "publication": "unrecorded",
+      "version_claimed": "0.1.0",
+      "version_released": null,
+      "local_ahead": null,
+      "head_observed": {
+        "sha": null,
+        "observed_at": null,
+        "source": null
+      },
+      "tags_recorded": null,
+      "tag": null,
+      "install": {
+        "pin_type": "none",
+        "pin": null,
+        "command": null,
+        "resolvable": false,
+        "verified_at": null
+      },
+      "toolchain": {
+        "pin": "0.0.28",
+        "tested": null,
+        "artifact_sha256": null
+      },
+      "tests": {
+        "claimed_readme": 72,
+        "declared_static": 72,
+        "declared_at_sha": null,
+        "declared_basis": "local filesystem scan, uncommitted tree",
+        "env_gated": null,
+        "ci": null,
+        "integration": null
+      },
+      "private_ci": {
+        "result": "not-in-run",
+        "run_date": "2026-12-31",
+        "note": "dated private run; not public CI evidence"
+      },
+      "security": {
+        "security_md": false
+      },
+      "package_lock": "absent",
+      "registries": {
+        "bloodbank": "not-listed",
+        "blood_supply": "not-listed",
+        "awesome_blood": "not-listed"
+      },
+      "benchmark": {
+        "claims_ref": [],
+        "headline_allowed": false
+      },
+      "feature_status": {},
+      "evidence_notes": [
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T10:59:35Z); single-axis status_claimed dropped, publication is the typed axis"
+      ]
+    }
+  ],
+  "waivers": []
+}
