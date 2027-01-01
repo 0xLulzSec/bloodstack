@@ -133,7 +133,7 @@ exactly which controls those are.
 
 | ASVS | Control | Verdict | Evidence |
 |---|---|---|---|
-| V5.3 | Output encoding / XSS | Partial | HTML autoescaping by default; unescaped output only via explicit `raw`/`safe` filter. Escaping is HTML-context only — no URL, JavaScript, or CSS context encoding, so placing a value inside `href="javascript:..."`, a script block, or a style block is not made safe by autoescaping. README does not state this boundary. |
+| V5.3 | Output encoding / XSS | Partial | HTML autoescaping by default; unescaped output only via explicit `raw`/`safe` filter. Escaping is HTML-context only — no URL, JavaScript, or CSS context encoding, so placing a value inside a `javascript:` URL in an `href` attribute, a script block, or a style block is not made safe by autoescaping. README does not state this boundary. |
 | V5.1/V5.5 | Input handling, template injection | Partial | Templates are developer-supplied and compiled from a name registry (includes/extends resolve to registered names, not filesystem paths); render errors are values, never panics; recursion capped at depth 32 (`template.blood` render paths). No output-size, loop-iteration, or template-size cap, so untrusted templates or huge collections can exhaust memory/CPU. |
 | V1/V4/V8 | Architecture, access, data | N/A (caller) | No I/O beyond `.Stdio`, no dependencies, no FFI; what data enters the context is the caller's decision. |
 | V7.4 | Error handling | Pass | Unknown tag, unclosed tag, absent include/parent, and excessive recursion return errors with messages. |

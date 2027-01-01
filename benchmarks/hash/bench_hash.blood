@@ -1,13 +1,13 @@
 namespace hash_bench
 
-fn now_ns() -> i64 { std.perf.now_ns().to_i64() }
+fn hash_now_ns() -> i64 { std.perf.now_ns().to_i64() }
 
 // security 0.4.0 KDFs return Result; unwrap fail-closed (empty vec
 // makes the correctness line mismatch and dk[0] guarded below).
-fn unwrap_bytes(r: Result<Vec<u8>, str>) -> Vec<u8> {
+fn hash_unwrap_bytes(r: Result<Vec<u8>, str>) -> Vec<u8> {
     match r { .Ok(v) => v.clone(), .Err(_) => Vec.new<u8>() }
 }
-fn first_byte(v: Vec<u8>) -> u64 { if v.len() > 0 { v[0].to_u64() } else { 0 } }
+fn hash_first_byte(v: Vec<u8>) -> u64 { if v.len() > 0 { v[0].to_u64() } else { 0 } }
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     // correctness vectors
@@ -31,7 +31,7 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     }
     let n: u64 = 200
     let acc: u64 = 0
-    let t0 = now_ns()
+    let t0 = hash_now_ns()
     let j: u64 = 0
     loop {
         if j >= n { break }
@@ -39,7 +39,7 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
         acc = acc + d[0].to_u64()
         j = j + 1
     }
-    let t1 = now_ns()
+    let t1 = hash_now_ns()
     std.sys.Stdio.write_out("sha256_64k_ns_per_hash=${(t1 - t0) / n.to_i64()} acc=${acc}\n")?
     // small input: 64 bytes
     let small = Vec.new<u8>()
@@ -51,7 +51,7 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     }
     let n2: u64 = 20000
     let acc2: u64 = 0
-    let t2 = now_ns()
+    let t2 = hash_now_ns()
     let m: u64 = 0
     loop {
         if m >= n2 { break }
@@ -59,23 +59,23 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
         acc2 = acc2 + d[0].to_u64()
         m = m + 1
     }
-    let t3 = now_ns()
+    let t3 = hash_now_ns()
     std.sys.Stdio.write_out("sha256_64b_ns_per_hash=${(t3 - t2) / n2.to_i64()} acc=${acc2}\n")?
     // pbkdf2-sha256, 10000 iterations, 32-byte dk
     let pw = blood_security.bytes_of("correct horse battery staple")
     let salt = blood_security.bytes_of("0123456789abcdef")
-    std.sys.Stdio.write_out("pbkdf2_10k=${blood_security.hex_encode(unwrap_bytes(blood_security.pbkdf2_sha256(pw, salt, 10000, 32)))}\n")?
+    std.sys.Stdio.write_out("pbkdf2_10k=${blood_security.hex_encode(hash_unwrap_bytes(blood_security.pbkdf2_sha256(pw, salt, 10000, 32)))}\n")?
     let n3: u64 = 20
     let acc3: u64 = 0
-    let t4 = now_ns()
+    let t4 = hash_now_ns()
     let q: u64 = 0
     loop {
         if q >= n3 { break }
-        let dk = unwrap_bytes(blood_security.pbkdf2_sha256(pw, salt, 10000, 32))
-        acc3 = acc3 + first_byte(dk)
+        let dk = hash_unwrap_bytes(blood_security.pbkdf2_sha256(pw, salt, 10000, 32))
+        acc3 = acc3 + hash_first_byte(dk)
         q = q + 1
     }
-    let t5 = now_ns()
+    let t5 = hash_now_ns()
     std.sys.Stdio.write_out("pbkdf2_10k_ns_per_hash=${(t5 - t4) / n3.to_i64()} acc=${acc3}\n")?
     // small input: 32 bytes (same deterministic pattern)
     let small32 = Vec.new<u8>()
@@ -88,7 +88,7 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     std.sys.Stdio.write_out("sha256_32b=${blood_security.hex_encode(blood_security.sha256(small32))}\n")?
     let n4: u64 = 20000
     let acc4: u64 = 0
-    let t6 = now_ns()
+    let t6 = hash_now_ns()
     let m4: u64 = 0
     loop {
         if m4 >= n4 { break }
@@ -96,13 +96,13 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
         acc4 = acc4 + d[0].to_u64()
         m4 = m4 + 1
     }
-    let t7 = now_ns()
+    let t7 = hash_now_ns()
     std.sys.Stdio.write_out("sha256_32b_ns_per_hash=${(t7 - t6) / n4.to_i64()} acc=${acc4}\n")?
     // HMAC-SHA256, 32-byte key and 32-byte data (same pattern)
     std.sys.Stdio.write_out("hmac_sha256_32b=${blood_security.hex_encode(blood_security.hmac_sha256(small32, small32))}\n")?
     let n5: u64 = 20000
     let acc5: u64 = 0
-    let t8 = now_ns()
+    let t8 = hash_now_ns()
     let m5: u64 = 0
     loop {
         if m5 >= n5 { break }
@@ -110,20 +110,20 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
         acc5 = acc5 + d[0].to_u64()
         m5 = m5 + 1
     }
-    let t9 = now_ns()
+    let t9 = hash_now_ns()
     std.sys.Stdio.write_out("hmac_sha256_32b_ns_per_hash=${(t9 - t8) / n5.to_i64()} acc=${acc5}\n")?
     // scrypt, n=1024, r=8, p=1, 32-byte dk, same pw/salt as PBKDF2
-    std.sys.Stdio.write_out("scrypt_n1024=${blood_security.hex_encode(unwrap_bytes(blood_security.scrypt(pw, salt, 1024, 8, 1, 32)))}\n")?
+    std.sys.Stdio.write_out("scrypt_n1024=${blood_security.hex_encode(hash_unwrap_bytes(blood_security.scrypt(pw, salt, 1024, 8, 1, 32)))}\n")?
     let n6: u64 = 20
     let acc6: u64 = 0
-    let t10 = now_ns()
+    let t10 = hash_now_ns()
     let m6: u64 = 0
     loop {
         if m6 >= n6 { break }
-        let dk = unwrap_bytes(blood_security.scrypt(pw, salt, 1024, 8, 1, 32))
-        acc6 = acc6 + first_byte(dk)
+        let dk = hash_unwrap_bytes(blood_security.scrypt(pw, salt, 1024, 8, 1, 32))
+        acc6 = acc6 + hash_first_byte(dk)
         m6 = m6 + 1
     }
-    let t11 = now_ns()
+    let t11 = hash_now_ns()
     std.sys.Stdio.write_out("scrypt_n1024_ns_per_hash=${(t11 - t10) / n6.to_i64()} acc=${acc6}\n")?
 }

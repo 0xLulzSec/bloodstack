@@ -7,6 +7,7 @@ are not releases and carry no tag.
 ## Unreleased
 
 - Tested toolchain: Blood 0.0.28.
+- QC cycle-2 honesty pass (2027-01-01): **0 shipped, 0 QC_PASSED** until Luna QC returns PASS; the `main` `1c719ba` 31-of-33 shipped claim is not adopted (not re-verified in this lane, contradicts Luna QC cycle 2); public-CI counts are a dated 2026-12-31 snapshot, not a current recount (Luna reported 27/13, not re-verified here). `ci-smoke.sh`/`release-gate.sh` are executable (mode 100755) and ci-smoke is fail-closed (missing `SHA256SUMS` or missing/wrong Blood toolchain fails); `scripts/docs_check.py` now gates shipped/QC_PASSED numeric claims, `DECISIONS.md`/`SECURITY.md` presence, `SHA256SUMS` completeness, and script executable bits. `SHA256SUMS` regenerated last. See [DECISIONS.md](DECISIONS.md). No tag, no release.
 - Honest-status pass (audit 2026-12-31): public CI snapshot updated
   (35/35 repos carry ci.yml, 15 pass check+test only, 20 fail at
   install on a 404 Blood asset; local hardening IN_QC, pdf/wasm
