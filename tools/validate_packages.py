@@ -61,6 +61,36 @@ class F:
                            "non_waivable": rule in NON_WAIVABLE})
 
 
+def shipped_claim_backed(line, by_id, data):
+    """A ✅ Shipped line is backed only by recorded gate evidence.
+
+    Backed when every listed package named on the line meets the
+    six-item gate (gate_met) and every version token on the line is
+    that package's released version or the current toolchain; or,
+    for aggregate/phase lines naming no package, when all 33 listed
+    packages meet the gate. A named package without gate evidence,
+    or a version that is not its released version, is never backed.
+    """
+    named = [pid for pid in by_id if pid in line]
+    listed_named = [pid for pid in named
+                    if by_id[pid].get("kind") in ("core", "extended", "local")]
+    versions = re.findall(r"v?(\d+\.\d+\.\d+)", line)
+    toolchain = str(data.get("toolchain_current") or "")
+    if listed_named:
+        if not all(gate_met(by_id[pid]) for pid in listed_named):
+            return False
+        allowed = {by_id[pid].get("version_released")
+                   for pid in listed_named} | {toolchain}
+        return all(v in allowed for v in versions)
+    listed = [p for p in by_id.values()
+              if p.get("kind") in ("core", "extended")]
+    if len(listed) == 33 and all(gate_met(p) for p in listed):
+        allowed = {p.get("version_released") for p in by_id.values()} \
+            | {toolchain}
+        return all(v in allowed for v in versions)
+    return False
+
+
 def validate(umbrella: Path, today, minimal=False):
     f = F()
     coverage = {"surfaces": 0, "packages": 0, "links": 0, "pins": 0,
@@ -262,12 +292,17 @@ def validate(umbrella: Path, today, minimal=False):
             shipped_def = bool(re.search(
                 r"only when|only through|nothing is|none yet|not ✅|"
                 r"gate|definition|label.*only|flip|only then|rows to|responsible disclosure", low))
-            if re.search(r"✅\s*shipped|shipped 0\.1\.0", low) and not hist \
-                    and not shipped_def:
-                f.add("BS-VAL-10", None, loc, "Shipped claim without gate",
-                      "no Shipped until 6-item gate", line.strip())
+            if re.search(r"shipped 0\.1\.0", low) and not hist:
                 f.add("BS-VAL-33", None, loc, "forbidden phrase Shipped 0.1.0",
                       "absent outside labelled history", line.strip())
+            if re.search(r"✅\s*shipped", low) and not hist \
+                    and not shipped_def \
+                    and "no published/shipped claim" not in low \
+                    and not shipped_claim_backed(line, by_id, data):
+                f.add("BS-VAL-10", None, loc, "Shipped claim without gate",
+                      "gate evidence in packages.json for the named "
+                      "package/version (or all 33 listed shipped)",
+                      line.strip())
             if "argon2id is not implemented" in low and not hist:
                 f.add("BS-VAL-33", None, loc, "forbidden stale Argon2id phrase",
                       "absent", line.strip())

@@ -3,38 +3,42 @@
   "schema_version": "2.0.0",
   "taxonomy_version": 2,
   "taxonomy": "two-axis publication x derived-gate (y17/z14); labels/counts/pending-tag derived, never stored",
-  "as_of": "2026-12-31T17:32:27+07:00",
-  "toolchain_current": "0.0.28",
+  "as_of": "2027-01-01T16:21:50+07:00",
+  "toolchain_current": "0.0.29",
   "packages": [
     {
       "id": "blood-security",
       "kind": "core",
       "repo": "0xLulzSec/blood-security",
       "publication": "public",
-      "version_claimed": "0.3.0",
-      "version_released": null,
-      "local_ahead": {
-        "version": "0.4.0",
-        "note": "local manifest ahead of public head; label local wherever cited"
-      },
+      "version_claimed": "0.4.1",
+      "version_released": "0.4.1",
+      "local_ahead": null,
       "head_observed": {
-        "sha": "178b3c1209e19c4f1e4420288b873ff35a5c90bf",
-        "observed_at": "2026-12-31T16:53:00+07:00",
-        "source": "wave6 z02 / wave5 crawl"
+        "sha": "1182612687fbab99ae848b1e62ef41fe97738cb2",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": [],
-      "tag": null,
+      "tags_recorded": [
+        "v0.4.1"
+      ],
+      "tag": {
+        "name": "v0.4.1",
+        "commit": "1182612687fbab99ae848b1e62ef41fe97738cb2",
+        "release_url": "https://github.com/0xLulzSec/blood-security/releases/tag/v0.4.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/blood-security/blob/v0.4.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.4.1",
+        "command": "blood pkg add github:0xLulzSec/blood-security@v0.4.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 67,
@@ -42,7 +46,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/blood-security/actions/runs/53108633509",
+          "run_id": "53108633509",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.4.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -72,7 +82,8 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.4.1 at 1182612, public CI success on refs/tags/v0.4.1 (https://github.com/0xLulzSec/blood-security/actions/runs/53108633509), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
@@ -80,30 +91,34 @@
       "kind": "core",
       "repo": "0xLulzSec/bloodstack-auth",
       "publication": "public",
-      "version_claimed": "0.3.0",
-      "version_released": null,
-      "local_ahead": {
-        "version": "0.5.0",
-        "note": "local manifest ahead of public head; label local wherever cited"
-      },
+      "version_claimed": "0.5.1",
+      "version_released": "0.5.1",
+      "local_ahead": null,
       "head_observed": {
-        "sha": "5581e277e62a1de31eb3ce3361c7541d1df582bc",
-        "observed_at": "2026-12-31T16:53:00+07:00",
-        "source": "wave6 z02 / wave5 crawl"
+        "sha": "402b9f6914f097371e2ed6b971ca023bd04162c4",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": [],
-      "tag": null,
+      "tags_recorded": [
+        "v0.5.1"
+      ],
+      "tag": {
+        "name": "v0.5.1",
+        "commit": "402b9f6914f097371e2ed6b971ca023bd04162c4",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-auth/releases/tag/v0.5.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-auth/blob/v0.5.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.5.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-auth@v0.5.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 96,
@@ -111,7 +126,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-auth/actions/runs/53108674320",
+          "run_id": "53108674320",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.5.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -134,7 +155,8 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.5.1 at 402b9f6, public CI success on refs/tags/v0.5.1 (https://github.com/0xLulzSec/bloodstack-auth/actions/runs/53108674320), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
@@ -142,30 +164,34 @@
       "kind": "core",
       "repo": "0xLulzSec/bloodstack-i18n",
       "publication": "public",
-      "version_claimed": "0.2.0",
-      "version_released": null,
-      "local_ahead": {
-        "version": "0.3.0",
-        "note": "local manifest ahead of public head; label local wherever cited"
-      },
+      "version_claimed": "0.3.2",
+      "version_released": "0.3.2",
+      "local_ahead": null,
       "head_observed": {
-        "sha": "e9334b684e3352bfa9a2784d1db62da4ca7297a0",
-        "observed_at": "2026-12-31T16:53:00+07:00",
-        "source": "wave6 z02 / wave5 crawl"
+        "sha": "d12a10266c79a55a69c86824b752b802c358721f",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": [],
-      "tag": null,
+      "tags_recorded": [
+        "v0.3.2"
+      ],
+      "tag": {
+        "name": "v0.3.2",
+        "commit": "d12a10266c79a55a69c86824b752b802c358721f",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-i18n/releases/tag/v0.3.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-i18n/blob/v0.3.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.3.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-i18n@v0.3.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 148,
@@ -173,7 +199,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-i18n/actions/runs/53108774599",
+          "run_id": "53108774599",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.3.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -196,7 +228,8 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.3.2 at d12a102, public CI success on refs/tags/v0.3.2 (https://github.com/0xLulzSec/bloodstack-i18n/actions/runs/53108774599), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
@@ -204,27 +237,34 @@
       "kind": "core",
       "repo": "0xLulzSec/bloodstack-mail",
       "publication": "public",
-      "version_claimed": "0.2.0",
-      "version_released": null,
+      "version_claimed": "0.2.2",
+      "version_released": "0.2.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": "167c4d3018a4f657e524cfe54231959ab49d33d0",
-        "observed_at": "2026-12-31T16:53:00+07:00",
-        "source": "wave6 z02 / wave5 crawl"
+        "sha": "ed3a0671fa62e457396cd214a866ae5f36a1404b",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": [],
-      "tag": null,
+      "tags_recorded": [
+        "v0.2.2"
+      ],
+      "tag": {
+        "name": "v0.2.2",
+        "commit": "ed3a0671fa62e457396cd214a866ae5f36a1404b",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-mail/releases/tag/v0.2.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-mail/blob/v0.2.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.2.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-mail@v0.2.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 134,
@@ -232,7 +272,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-mail/actions/runs/53108654129",
+          "run_id": "53108654129",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.2.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -255,7 +301,8 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.2.2 at ed3a067, public CI success on refs/tags/v0.2.2 (https://github.com/0xLulzSec/bloodstack-mail/actions/runs/53108654129), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
@@ -263,30 +310,34 @@
       "kind": "core",
       "repo": "0xLulzSec/bloodstack-orm",
       "publication": "public",
-      "version_claimed": "0.2.0",
-      "version_released": null,
-      "local_ahead": {
-        "version": "0.3.0",
-        "note": "local manifest ahead of public head; label local wherever cited"
-      },
+      "version_claimed": "0.3.1",
+      "version_released": "0.3.1",
+      "local_ahead": null,
       "head_observed": {
-        "sha": "7409f5d40f9752604a6973739397f76c83254d2a",
-        "observed_at": "2026-12-31T16:53:00+07:00",
-        "source": "wave6 z02 / wave5 crawl"
+        "sha": "4f04f8efb3633ac367805ffec26d10290e30e8c6",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": [],
-      "tag": null,
+      "tags_recorded": [
+        "v0.3.1"
+      ],
+      "tag": {
+        "name": "v0.3.1",
+        "commit": "4f04f8efb3633ac367805ffec26d10290e30e8c6",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-orm/releases/tag/v0.3.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-orm/blob/v0.3.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.3.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-orm@v0.3.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -294,7 +345,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-orm/actions/runs/53108663458",
+          "run_id": "53108663458",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.3.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -317,7 +374,8 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.3.1 at 4f04f8e, public CI success on refs/tags/v0.3.1 (https://github.com/0xLulzSec/bloodstack-orm/actions/runs/53108663458), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
@@ -325,30 +383,34 @@
       "kind": "core",
       "repo": "0xLulzSec/bloodstack-queue",
       "publication": "public",
-      "version_claimed": "0.3.0",
-      "version_released": null,
-      "local_ahead": {
-        "version": "0.4.0",
-        "note": "local manifest ahead of public head; label local wherever cited"
-      },
+      "version_claimed": "0.4.1",
+      "version_released": "0.4.1",
+      "local_ahead": null,
       "head_observed": {
-        "sha": "b0fc7e76efa0d2afbdfee3146383fb4c077ee461",
-        "observed_at": "2026-12-31T16:53:00+07:00",
-        "source": "wave6 z02 / wave5 crawl"
+        "sha": "eb6a79ec01c880c46be811c50b7dbbba6db68c4e",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": [],
-      "tag": null,
+      "tags_recorded": [
+        "v0.4.1"
+      ],
+      "tag": {
+        "name": "v0.4.1",
+        "commit": "eb6a79ec01c880c46be811c50b7dbbba6db68c4e",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-queue/releases/tag/v0.4.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-queue/blob/v0.4.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.4.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-queue@v0.4.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -356,7 +418,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-queue/actions/runs/53108763222",
+          "run_id": "53108763222",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.4.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -379,7 +447,8 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.4.1 at eb6a79e, public CI success on refs/tags/v0.4.1 (https://github.com/0xLulzSec/bloodstack-queue/actions/runs/53108763222), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
@@ -387,30 +456,34 @@
       "kind": "core",
       "repo": "0xLulzSec/bloodstack-template",
       "publication": "public",
-      "version_claimed": "0.3.0",
-      "version_released": null,
-      "local_ahead": {
-        "version": "0.4.0",
-        "note": "local manifest ahead of public head; label local wherever cited"
-      },
+      "version_claimed": "0.4.1",
+      "version_released": "0.4.1",
+      "local_ahead": null,
       "head_observed": {
-        "sha": "8708a1e131a929b14a122fa55114fa015df48e61",
-        "observed_at": "2026-12-31T16:53:00+07:00",
-        "source": "wave6 z02 / wave5 crawl"
+        "sha": "d5418027088920a6224053809d5b70b992823f8b",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": [],
-      "tag": null,
+      "tags_recorded": [
+        "v0.4.1"
+      ],
+      "tag": {
+        "name": "v0.4.1",
+        "commit": "d5418027088920a6224053809d5b70b992823f8b",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-template/releases/tag/v0.4.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-template/blob/v0.4.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.4.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-template@v0.4.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 209,
@@ -418,7 +491,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-template/actions/runs/53108644145",
+          "run_id": "53108644145",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.4.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -446,35 +525,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.4.1 at d541802, public CI success on refs/tags/v0.4.1 (https://github.com/0xLulzSec/bloodstack-template/actions/runs/53108644145), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-ai",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-ai",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "de00a2c96f620927733c1140b3414dec6265e55f",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "de00a2c96f620927733c1140b3414dec6265e55f",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-ai/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-ai/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-ai@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 116,
@@ -482,7 +569,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-ai/actions/runs/53108807730",
+          "run_id": "53108807730",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -505,35 +598,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at de00a2c, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-ai/actions/runs/53108807730), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-authz",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-authz",
-      "publication": "unrecorded",
-      "version_claimed": "0.2.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.2.1",
+      "version_released": "0.2.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "fbdb453fca49a797f2f00a5a45e38914a7218d69",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.2.1"
+      ],
+      "tag": {
+        "name": "v0.2.1",
+        "commit": "fbdb453fca49a797f2f00a5a45e38914a7218d69",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-authz/releases/tag/v0.2.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-authz/blob/v0.2.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.2.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-authz@v0.2.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 126,
@@ -541,7 +642,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-authz/actions/runs/53108920310",
+          "run_id": "53108920310",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.2.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -564,35 +671,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.2.1 at fbdb453, public CI success on refs/tags/v0.2.1 (https://github.com/0xLulzSec/bloodstack-authz/actions/runs/53108920310), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-crdt",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-crdt",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "cb34df5639b2593103921bed2a7d4b31ac083365",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "cb34df5639b2593103921bed2a7d4b31ac083365",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-crdt/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-crdt/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-crdt@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -600,7 +715,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-crdt/actions/runs/53113920814",
+          "run_id": "53113920814",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -623,35 +744,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at cb34df5, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-crdt/actions/runs/53113920814), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-dbtools",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-dbtools",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "1dba053e7753e39ef97b1bd7d1b3c5f1fe103f82",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "1dba053e7753e39ef97b1bd7d1b3c5f1fe103f82",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-dbtools/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-dbtools/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-dbtools@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -659,7 +788,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-dbtools/actions/runs/53109118903",
+          "run_id": "53109118903",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -682,35 +817,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 1dba053, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-dbtools/actions/runs/53109118903), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-deploy",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-deploy",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "d2e210c384e84665ac8662b1a21a62ad7fa03351",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "d2e210c384e84665ac8662b1a21a62ad7fa03351",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-deploy/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-deploy/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-deploy@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -718,7 +861,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-deploy/actions/runs/53108973389",
+          "run_id": "53108973389",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -741,35 +890,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at d2e210c, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-deploy/actions/runs/53108973389), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-edge",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-edge",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "f306f0bd06d8d47a0e782c48923cf859857e8071",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "f306f0bd06d8d47a0e782c48923cf859857e8071",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-edge/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-edge/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-edge@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 31,
@@ -777,7 +934,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-edge/actions/runs/53109020828",
+          "run_id": "53109020828",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -800,35 +963,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at f306f0b, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-edge/actions/runs/53109020828), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-genui",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-genui",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "0b09702b9c9a4fbbe95d38da3c05d42b1bb105cc",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "0b09702b9c9a4fbbe95d38da3c05d42b1bb105cc",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-genui/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-genui/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-genui@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -836,7 +1007,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-genui/actions/runs/53109265344",
+          "run_id": "53109265344",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -859,35 +1036,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 0b09702, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-genui/actions/runs/53109265344), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-graphql",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-graphql",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "29e42144dc904f58ac47dcd1658ca791f1160ba5",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "29e42144dc904f58ac47dcd1658ca791f1160ba5",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-graphql/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-graphql/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-graphql@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 110,
@@ -895,7 +1080,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-graphql/actions/runs/53109323005",
+          "run_id": "53109323005",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -918,35 +1109,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at 29e4214, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-graphql/actions/runs/53109323005), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-grpc",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-grpc",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "37c35f86c0faa738301c787be66bd5db0df69aa3",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "37c35f86c0faa738301c787be66bd5db0df69aa3",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-grpc/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-grpc/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-grpc@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 109,
@@ -954,7 +1153,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-grpc/actions/runs/53109382864",
+          "run_id": "53109382864",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -977,35 +1182,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at 37c35f8, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-grpc/actions/runs/53109382864), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-image",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-image",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "433e875d0e9d1c140d4985cddbdbfa01a59d9d3c",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "433e875d0e9d1c140d4985cddbdbfa01a59d9d3c",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-image/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-image/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-image@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 60,
@@ -1013,7 +1226,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-image/actions/runs/53109434516",
+          "run_id": "53109434516",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1036,35 +1255,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at 433e875, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-image/actions/runs/53109434516), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-lint",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-lint",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "5f93b462947263aa844d7b119814526f1e25ccd8",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "5f93b462947263aa844d7b119814526f1e25ccd8",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-lint/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-lint/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-lint@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1072,7 +1299,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-lint/actions/runs/53109487602",
+          "run_id": "53109487602",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1095,35 +1328,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 5f93b46, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-lint/actions/runs/53109487602), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-otel",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-otel",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "530d316810d777d79676081ded1d611ae3260dea",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "530d316810d777d79676081ded1d611ae3260dea",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-otel/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-otel/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-otel@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 66,
@@ -1131,7 +1372,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-otel/actions/runs/53109623523",
+          "run_id": "53109623523",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1154,35 +1401,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 530d316, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-otel/actions/runs/53109623523), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-payments",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-payments",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "e0b09a0a99f315e660f36140fefc66b5337154fd",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "e0b09a0a99f315e660f36140fefc66b5337154fd",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-payments/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-payments/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-payments@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 92,
@@ -1190,7 +1445,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-payments/actions/runs/53109682407",
+          "run_id": "53109682407",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1213,35 +1474,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at e0b09a0, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-payments/actions/runs/53109682407), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-pdf",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-pdf",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "7f03ffb23a891503c69ddcfc8f80af32de5db8fc",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "7f03ffb23a891503c69ddcfc8f80af32de5db8fc",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-pdf/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-pdf/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-pdf@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 20,
@@ -1249,7 +1518,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-pdf/actions/runs/53109730937",
+          "run_id": "53109730937",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1272,35 +1547,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 7f03ffb, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-pdf/actions/runs/53109730937), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-realtime",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-realtime",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "19e275a1638fe8f3c8437f74d3b97a0d51407186",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "19e275a1638fe8f3c8437f74d3b97a0d51407186",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-realtime/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-realtime/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-realtime@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 152,
@@ -1308,7 +1591,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-realtime/actions/runs/53109778934",
+          "run_id": "53109778934",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1331,35 +1620,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 19e275a, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-realtime/actions/runs/53109778934), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-release",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-release",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "259f1a98096e426e7412f3965ca630bac8affa32",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "259f1a98096e426e7412f3965ca630bac8affa32",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-release/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-release/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-release@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 57,
@@ -1367,7 +1664,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-release/actions/runs/53109834754",
+          "run_id": "53109834754",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1390,35 +1693,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at 259f1a9, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-release/actions/runs/53109834754), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-rpc",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-rpc",
-      "publication": "unrecorded",
-      "version_claimed": "0.2.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.2.1",
+      "version_released": "0.2.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "1062773f6ccf45fa80f4c8bf095261de1d0b7774",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.2.1"
+      ],
+      "tag": {
+        "name": "v0.2.1",
+        "commit": "1062773f6ccf45fa80f4c8bf095261de1d0b7774",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-rpc/releases/tag/v0.2.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-rpc/blob/v0.2.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.2.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-rpc@v0.2.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 100,
@@ -1426,7 +1737,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-rpc/actions/runs/53109932156",
+          "run_id": "53109932156",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.2.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1449,35 +1766,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.2.1 at 1062773, public CI success on refs/tags/v0.2.1 (https://github.com/0xLulzSec/bloodstack-rpc/actions/runs/53109932156), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-search",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-search",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "e465f7e585b47bf94a78a1c446fd5daec5517ddf",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "e465f7e585b47bf94a78a1c446fd5daec5517ddf",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-search/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-search/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-search@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1485,7 +1810,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-search/actions/runs/53109988097",
+          "run_id": "53109988097",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1508,35 +1839,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at e465f7e, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-search/actions/runs/53109988097), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-ssh",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-ssh",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "d54e64a3f1f2c6a8645922b5de0f063a21eaf1fc",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "d54e64a3f1f2c6a8645922b5de0f063a21eaf1fc",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-ssh/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-ssh/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-ssh@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1544,7 +1883,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-ssh/actions/runs/53110039183",
+          "run_id": "53110039183",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1567,35 +1912,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at d54e64a, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-ssh/actions/runs/53110039183), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-sso",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-sso",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "176cb7bae3ce6ffd6972d253c16cb1199366cf60",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "176cb7bae3ce6ffd6972d253c16cb1199366cf60",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-sso/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-sso/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-sso@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1603,7 +1956,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-sso/actions/runs/53110102515",
+          "run_id": "53110102515",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1626,35 +1985,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at 176cb7b, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-sso/actions/runs/53110102515), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-storage",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-storage",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "84ae3d265930888e470edd741d2c8bb4940a83f7",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "84ae3d265930888e470edd741d2c8bb4940a83f7",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-storage/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-storage/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-storage@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 57,
@@ -1662,7 +2029,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-storage/actions/runs/53110148210",
+          "run_id": "53110148210",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1685,35 +2058,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 84ae3d2, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-storage/actions/runs/53110148210), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-sync",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-sync",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "42662fda88439dc635b22a753e161cfb500edcf9",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "42662fda88439dc635b22a753e161cfb500edcf9",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-sync/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-sync/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-sync@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1721,7 +2102,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-sync/actions/runs/53110304413",
+          "run_id": "53110304413",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1744,35 +2131,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at 42662fd, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-sync/actions/runs/53110304413), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-test",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-test",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "012c9e7eeb1a5a3a411af12a4e6c8394da2c5b11",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "012c9e7eeb1a5a3a411af12a4e6c8394da2c5b11",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-test/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-test/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-test@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1780,7 +2175,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-test/actions/runs/53110363106",
+          "run_id": "53110363106",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1803,35 +2204,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 012c9e7, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-test/actions/runs/53110363106), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-wasm",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-wasm",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "de654b1701ddc8bd8b2a3c1abe93a4c333fcadee",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "de654b1701ddc8bd8b2a3c1abe93a4c333fcadee",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-wasm/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-wasm/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-wasm@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1839,7 +2248,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-wasm/actions/runs/53110421994",
+          "run_id": "53110421994",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1862,35 +2277,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at de654b1, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-wasm/actions/runs/53110421994), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "bloodstack-workflow",
       "kind": "extended",
       "repo": "0xLulzSec/bloodstack-workflow",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "45cafe40c3c4c15e0dcbf8208f3d77bb966846ce",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "45cafe40c3c4c15e0dcbf8208f3d77bb966846ce",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-workflow/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-workflow/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-workflow@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1898,7 +2321,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-workflow/actions/runs/53110478845",
+          "run_id": "53110478845",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1921,35 +2350,43 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at 45cafe4, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/bloodstack-workflow/actions/runs/53110478845), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
       "id": "create-bloodstack",
       "kind": "extended",
       "repo": "0xLulzSec/create-bloodstack",
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "publication": "public",
+      "version_claimed": "0.1.2",
+      "version_released": "0.1.2",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "1e04803dd4b98b1130bdf0f506762ef27d2f6d60",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.2"
+      ],
+      "tag": {
+        "name": "v0.1.2",
+        "commit": "1e04803dd4b98b1130bdf0f506762ef27d2f6d60",
+        "release_url": "https://github.com/0xLulzSec/create-bloodstack/releases/tag/v0.1.2",
+        "sha256sums_url": "https://github.com/0xLulzSec/create-bloodstack/blob/v0.1.2/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.2",
+        "command": "blood pkg add github:0xLulzSec/create-bloodstack@v0.1.2",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": null,
@@ -1957,7 +2394,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/create-bloodstack/actions/runs/53108797577",
+          "run_id": "53108797577",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.2",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -1980,7 +2423,8 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.2 at 1e04803, public CI success on refs/tags/v0.1.2 (https://github.com/0xLulzSec/create-bloodstack/actions/runs/53108797577), release + SHA256SUMS at tag HTTP 200/200"
       ]
     },
     {
@@ -2458,29 +2902,36 @@
     {
       "id": "bloodstack-reference-app",
       "kind": "local",
-      "repo": null,
-      "publication": "unrecorded",
-      "version_claimed": "0.1.0",
-      "version_released": null,
+      "repo": "0xLulzSec/bloodstack-reference-app",
+      "publication": "public",
+      "version_claimed": "0.1.1",
+      "version_released": "0.1.1",
       "local_ahead": null,
       "head_observed": {
-        "sha": null,
-        "observed_at": null,
-        "source": null
+        "sha": "865a60cc0a9664ed3b9e65d6a35720b4d914b3f4",
+        "observed_at": "2027-01-01T16:21:50+07:00",
+        "source": "gate-evidence.json (git ls-remote HEAD)"
       },
-      "tags_recorded": null,
-      "tag": null,
+      "tags_recorded": [
+        "v0.1.1"
+      ],
+      "tag": {
+        "name": "v0.1.1",
+        "commit": "865a60cc0a9664ed3b9e65d6a35720b4d914b3f4",
+        "release_url": "https://github.com/0xLulzSec/bloodstack-reference-app/releases/tag/v0.1.1",
+        "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-reference-app/blob/v0.1.1/SHA256SUMS"
+      },
       "install": {
-        "pin_type": "none",
-        "pin": null,
-        "command": null,
-        "resolvable": false,
-        "verified_at": null
+        "pin_type": "tag",
+        "pin": "v0.1.1",
+        "command": "blood pkg add github:0xLulzSec/bloodstack-reference-app@v0.1.1",
+        "resolvable": true,
+        "verified_at": "2027-01-01T16:21:50+07:00"
       },
       "toolchain": {
-        "pin": "0.0.28",
-        "tested": null,
-        "artifact_sha256": null
+        "pin": "0.0.29",
+        "tested": "0.0.29",
+        "artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
       },
       "tests": {
         "claimed_readme": 87,
@@ -2488,7 +2939,13 @@
         "declared_at_sha": null,
         "declared_basis": "local filesystem scan, uncommitted tree",
         "env_gated": null,
-        "ci": null,
+        "ci": {
+          "run_url": "https://github.com/0xLulzSec/bloodstack-reference-app/actions/runs/53108786616",
+          "run_id": "53108786616",
+          "conclusion": "success",
+          "ref": "refs/tags/v0.1.1",
+          "failed": 0
+        },
         "integration": null
       },
       "private_ci": {
@@ -2511,7 +2968,8 @@
       },
       "feature_status": {},
       "evidence_notes": [
-        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis"
+        "integrated from bloodstack-packages-manifest/packages.json (updated_at 2026-12-31T16:42:08Z); single-axis status_claimed dropped, publication is the typed axis",
+        "shipped gate evidence collected 2027-01-01T16:21:50+07:00: tag v0.1.1 at 865a60c, public CI success on refs/tags/v0.1.1 (https://github.com/0xLulzSec/bloodstack-reference-app/actions/runs/53108786616), release + SHA256SUMS at tag HTTP 200/200"
       ]
     }
   ],

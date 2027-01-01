@@ -1,0 +1,620 @@
+{
+  "collected_at": "2027-01-01T16:21:50+07:00",
+  "toolchain": "0.0.29",
+  "toolchain_artifact_sha256": "9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083",
+  "method": "git ls-remote tag/HEAD; public Actions workflow page embedded run data (success run on refs/tags/<tag>); release page and raw SHA256SUMS at tag HTTP status",
+  "packages": {
+    "blood-security": {
+      "version": "0.4.1",
+      "tag": "v0.4.1",
+      "tag_commit": "1182612687fbab99ae848b1e62ef41fe97738cb2",
+      "head": "1182612687fbab99ae848b1e62ef41fe97738cb2",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/blood-security/actions/runs/53108633509",
+        "run_id": "53108633509",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.4.1",
+        "created_at": "2027-01-01T07:44:38Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/blood-security/releases/tag/v0.4.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/blood-security/blob/v0.4.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-ai": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "de00a2c96f620927733c1140b3414dec6265e55f",
+      "head": "de00a2c96f620927733c1140b3414dec6265e55f",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-ai/actions/runs/53108807730",
+        "run_id": "53108807730",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:46:19Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-ai/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-ai/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-auth": {
+      "version": "0.5.1",
+      "tag": "v0.5.1",
+      "tag_commit": "402b9f6914f097371e2ed6b971ca023bd04162c4",
+      "head": "402b9f6914f097371e2ed6b971ca023bd04162c4",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-auth/actions/runs/53108674320",
+        "run_id": "53108674320",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.5.1",
+        "created_at": "2027-01-01T07:45:03Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-auth/releases/tag/v0.5.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-auth/blob/v0.5.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-authz": {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "tag_commit": "fbdb453fca49a797f2f00a5a45e38914a7218d69",
+      "head": "fbdb453fca49a797f2f00a5a45e38914a7218d69",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-authz/actions/runs/53108920310",
+        "run_id": "53108920310",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.2.1",
+        "created_at": "2027-01-01T07:47:27Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-authz/releases/tag/v0.2.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-authz/blob/v0.2.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-crdt": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "cb34df5639b2593103921bed2a7d4b31ac083365",
+      "head": "cb34df5639b2593103921bed2a7d4b31ac083365",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-crdt/actions/runs/53113920814",
+        "run_id": "53113920814",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T08:35:25Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-crdt/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-crdt/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-dbtools": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "1dba053e7753e39ef97b1bd7d1b3c5f1fe103f82",
+      "head": "1dba053e7753e39ef97b1bd7d1b3c5f1fe103f82",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-dbtools/actions/runs/53109118903",
+        "run_id": "53109118903",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:49:26Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-dbtools/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-dbtools/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-deploy": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "d2e210c384e84665ac8662b1a21a62ad7fa03351",
+      "head": "d2e210c384e84665ac8662b1a21a62ad7fa03351",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-deploy/actions/runs/53108973389",
+        "run_id": "53108973389",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:47:59Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-deploy/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-deploy/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-edge": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "f306f0bd06d8d47a0e782c48923cf859857e8071",
+      "head": "f306f0bd06d8d47a0e782c48923cf859857e8071",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-edge/actions/runs/53109020828",
+        "run_id": "53109020828",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:48:27Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-edge/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-edge/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-genui": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "0b09702b9c9a4fbbe95d38da3c05d42b1bb105cc",
+      "head": "0b09702b9c9a4fbbe95d38da3c05d42b1bb105cc",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-genui/actions/runs/53109265344",
+        "run_id": "53109265344",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:50:50Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-genui/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-genui/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-graphql": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "29e42144dc904f58ac47dcd1658ca791f1160ba5",
+      "head": "29e42144dc904f58ac47dcd1658ca791f1160ba5",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-graphql/actions/runs/53109323005",
+        "run_id": "53109323005",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:51:24Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-graphql/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-graphql/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-grpc": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "37c35f86c0faa738301c787be66bd5db0df69aa3",
+      "head": "37c35f86c0faa738301c787be66bd5db0df69aa3",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-grpc/actions/runs/53109382864",
+        "run_id": "53109382864",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:52:01Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-grpc/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-grpc/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-i18n": {
+      "version": "0.3.2",
+      "tag": "v0.3.2",
+      "tag_commit": "d12a10266c79a55a69c86824b752b802c358721f",
+      "head": "d12a10266c79a55a69c86824b752b802c358721f",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-i18n/actions/runs/53108774599",
+        "run_id": "53108774599",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.3.2",
+        "created_at": "2027-01-01T07:45:59Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-i18n/releases/tag/v0.3.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-i18n/blob/v0.3.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-image": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "433e875d0e9d1c140d4985cddbdbfa01a59d9d3c",
+      "head": "433e875d0e9d1c140d4985cddbdbfa01a59d9d3c",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-image/actions/runs/53109434516",
+        "run_id": "53109434516",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:52:32Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-image/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-image/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-lint": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "5f93b462947263aa844d7b119814526f1e25ccd8",
+      "head": "5f93b462947263aa844d7b119814526f1e25ccd8",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-lint/actions/runs/53109487602",
+        "run_id": "53109487602",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:53:06Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-lint/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-lint/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-mail": {
+      "version": "0.2.2",
+      "tag": "v0.2.2",
+      "tag_commit": "ed3a0671fa62e457396cd214a866ae5f36a1404b",
+      "head": "ed3a0671fa62e457396cd214a866ae5f36a1404b",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-mail/actions/runs/53108654129",
+        "run_id": "53108654129",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.2.2",
+        "created_at": "2027-01-01T07:44:51Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-mail/releases/tag/v0.2.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-mail/blob/v0.2.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-orm": {
+      "version": "0.3.1",
+      "tag": "v0.3.1",
+      "tag_commit": "4f04f8efb3633ac367805ffec26d10290e30e8c6",
+      "head": "4f04f8efb3633ac367805ffec26d10290e30e8c6",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-orm/actions/runs/53108663458",
+        "run_id": "53108663458",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.3.1",
+        "created_at": "2027-01-01T07:44:57Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-orm/releases/tag/v0.3.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-orm/blob/v0.3.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-otel": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "530d316810d777d79676081ded1d611ae3260dea",
+      "head": "530d316810d777d79676081ded1d611ae3260dea",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-otel/actions/runs/53109623523",
+        "run_id": "53109623523",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:54:31Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-otel/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-otel/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-payments": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "e0b09a0a99f315e660f36140fefc66b5337154fd",
+      "head": "e0b09a0a99f315e660f36140fefc66b5337154fd",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-payments/actions/runs/53109682407",
+        "run_id": "53109682407",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:55:07Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-payments/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-payments/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-pdf": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "7f03ffb23a891503c69ddcfc8f80af32de5db8fc",
+      "head": "7f03ffb23a891503c69ddcfc8f80af32de5db8fc",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-pdf/actions/runs/53109730937",
+        "run_id": "53109730937",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:55:34Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-pdf/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-pdf/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-queue": {
+      "version": "0.4.1",
+      "tag": "v0.4.1",
+      "tag_commit": "eb6a79ec01c880c46be811c50b7dbbba6db68c4e",
+      "head": "eb6a79ec01c880c46be811c50b7dbbba6db68c4e",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-queue/actions/runs/53108763222",
+        "run_id": "53108763222",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.4.1",
+        "created_at": "2027-01-01T07:45:53Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-queue/releases/tag/v0.4.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-queue/blob/v0.4.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-realtime": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "19e275a1638fe8f3c8437f74d3b97a0d51407186",
+      "head": "19e275a1638fe8f3c8437f74d3b97a0d51407186",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-realtime/actions/runs/53109778934",
+        "run_id": "53109778934",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:56:03Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-realtime/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-realtime/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-release": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "259f1a98096e426e7412f3965ca630bac8affa32",
+      "head": "259f1a98096e426e7412f3965ca630bac8affa32",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-release/actions/runs/53109834754",
+        "run_id": "53109834754",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:56:38Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-release/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-release/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-rpc": {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "tag_commit": "1062773f6ccf45fa80f4c8bf095261de1d0b7774",
+      "head": "1062773f6ccf45fa80f4c8bf095261de1d0b7774",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-rpc/actions/runs/53109932156",
+        "run_id": "53109932156",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.2.1",
+        "created_at": "2027-01-01T07:57:40Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-rpc/releases/tag/v0.2.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-rpc/blob/v0.2.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-search": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "e465f7e585b47bf94a78a1c446fd5daec5517ddf",
+      "head": "e465f7e585b47bf94a78a1c446fd5daec5517ddf",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-search/actions/runs/53109988097",
+        "run_id": "53109988097",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:58:15Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-search/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-search/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-ssh": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "d54e64a3f1f2c6a8645922b5de0f063a21eaf1fc",
+      "head": "d54e64a3f1f2c6a8645922b5de0f063a21eaf1fc",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-ssh/actions/runs/53110039183",
+        "run_id": "53110039183",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:58:48Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-ssh/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-ssh/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-sso": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "176cb7bae3ce6ffd6972d253c16cb1199366cf60",
+      "head": "176cb7bae3ce6ffd6972d253c16cb1199366cf60",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-sso/actions/runs/53110102515",
+        "run_id": "53110102515",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:59:29Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-sso/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-sso/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-storage": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "84ae3d265930888e470edd741d2c8bb4940a83f7",
+      "head": "84ae3d265930888e470edd741d2c8bb4940a83f7",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-storage/actions/runs/53110148210",
+        "run_id": "53110148210",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:59:57Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-storage/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-storage/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-sync": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "42662fda88439dc635b22a753e161cfb500edcf9",
+      "head": "42662fda88439dc635b22a753e161cfb500edcf9",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-sync/actions/runs/53110304413",
+        "run_id": "53110304413",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T08:01:12Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-sync/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-sync/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-template": {
+      "version": "0.4.1",
+      "tag": "v0.4.1",
+      "tag_commit": "d5418027088920a6224053809d5b70b992823f8b",
+      "head": "d5418027088920a6224053809d5b70b992823f8b",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-template/actions/runs/53108644145",
+        "run_id": "53108644145",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.4.1",
+        "created_at": "2027-01-01T07:44:45Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-template/releases/tag/v0.4.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-template/blob/v0.4.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-test": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "012c9e7eeb1a5a3a411af12a4e6c8394da2c5b11",
+      "head": "012c9e7eeb1a5a3a411af12a4e6c8394da2c5b11",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-test/actions/runs/53110363106",
+        "run_id": "53110363106",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T08:01:45Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-test/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-test/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-wasm": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "de654b1701ddc8bd8b2a3c1abe93a4c333fcadee",
+      "head": "de654b1701ddc8bd8b2a3c1abe93a4c333fcadee",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-wasm/actions/runs/53110421994",
+        "run_id": "53110421994",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T08:02:20Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-wasm/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-wasm/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-workflow": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "45cafe40c3c4c15e0dcbf8208f3d77bb966846ce",
+      "head": "45cafe40c3c4c15e0dcbf8208f3d77bb966846ce",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-workflow/actions/runs/53110478845",
+        "run_id": "53110478845",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T08:02:54Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-workflow/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-workflow/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "create-bloodstack": {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "tag_commit": "1e04803dd4b98b1130bdf0f506762ef27d2f6d60",
+      "head": "1e04803dd4b98b1130bdf0f506762ef27d2f6d60",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/create-bloodstack/actions/runs/53108797577",
+        "run_id": "53108797577",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.2",
+        "created_at": "2027-01-01T07:46:13Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/create-bloodstack/releases/tag/v0.1.2",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/create-bloodstack/blob/v0.1.2/SHA256SUMS",
+      "sha256sums_http": 200
+    },
+    "bloodstack-reference-app": {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "tag_commit": "865a60cc0a9664ed3b9e65d6a35720b4d914b3f4",
+      "head": "865a60cc0a9664ed3b9e65d6a35720b4d914b3f4",
+      "ci": {
+        "run_url": "https://github.com/0xLulzSec/bloodstack-reference-app/actions/runs/53108786616",
+        "run_id": "53108786616",
+        "conclusion": "success",
+        "ref": "refs/tags/v0.1.1",
+        "created_at": "2027-01-01T07:46:06Z",
+        "failed": 0
+      },
+      "release_url": "https://github.com/0xLulzSec/bloodstack-reference-app/releases/tag/v0.1.1",
+      "release_http": 200,
+      "sha256sums_url": "https://github.com/0xLulzSec/bloodstack-reference-app/blob/v0.1.1/SHA256SUMS",
+      "sha256sums_http": 200
+    }
+  }
+}

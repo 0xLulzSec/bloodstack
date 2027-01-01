@@ -37,7 +37,7 @@ def rules(findings):
 packages = json.loads((UMB / "packages.json").read_text())
 claims = json.loads((UMB / "benchmarks" / "claims.json").read_text())
 by = {p["id"]: p for p in packages["packages"]}
-today = datetime.date(2026, 12, 31)
+today = datetime.date(2027, 1, 1)
 
 # U05 two-axis structure
 check("u05_coverage_42", len(packages["packages"]) == 42)
@@ -49,16 +49,19 @@ check("u05_kinds_7_26_1_5_3",
 check("u05_publication_only_typed_axis",
       all("status_claimed" not in p and "label" not in p
           for p in packages["packages"]))
-check("u05_core_public_26_unrecorded",
-      sum(1 for p in packages["packages"] if p["publication"] == "public") == 7
-      and sum(1 for p in packages["packages"]
-              if p["kind"] == "extended"
-              and p["publication"] == "unrecorded") == 26)
-check("u05_no_shipped_derived",
-      not any(gate_met(p) for p in packages["packages"]))
-check("u05_core_label_published_gate",
-      derive_labels(by["bloodstack-i18n"])[:2] ==
-      ["📦 Published (pre-release)", "🔨 gate not met"])
+# Gate evidence collected 2027-01-01 (gate-evidence.json): all 33
+# listed packages + reference app public with tag/release/CI/
+# SHA256SUMS evidence, so shipped derives for exactly those 34.
+check("u05_all_listed_public",
+      sum(1 for p in packages["packages"] if p["publication"] == "public") == 34
+      and all(p["publication"] == "public" for p in packages["packages"]
+              if p["kind"] in ("core", "extended", "local")))
+check("u05_shipped_derived_34",
+      sum(1 for p in packages["packages"] if gate_met(p)) == 34
+      and all(gate_met(p) for p in packages["packages"]
+              if p["kind"] in ("core", "extended", "local")))
+check("u05_core_label_shipped",
+      derive_labels(by["bloodstack-i18n"]) == ["✅ Shipped"])
 # Mail's dated private-CI FAIL was superseded: it shipped (README
 # ecosystem table, v0.2.2) and the README no longer carries a
 # private-CI column, so no FAIL label is derived for it.
@@ -67,19 +70,21 @@ check("u05_mail_no_fail_label",
 # Manifest drift since the first snapshot: auth local moved
 # 0.4.0 -> 0.5.0; authz/rpc local 0.2.0 became the claimed version,
 # so they no longer carry a local_ahead entry.
-check("u05_local_ahead_labelled",
-      by["bloodstack-auth"]["version_claimed"] == "0.3.0"
-      and by["bloodstack-auth"]["local_ahead"]["version"] == "0.5.0"
-      and by["bloodstack-authz"]["version_claimed"] == "0.2.0"
-      and by["bloodstack-authz"]["local_ahead"] is None
-      and by["bloodstack-rpc"]["version_claimed"] == "0.2.0"
-      and by["bloodstack-rpc"]["local_ahead"] is None)
+check("u05_released_versions_match_tags",
+      by["bloodstack-auth"]["version_claimed"] == "0.5.1"
+      and by["bloodstack-auth"]["version_released"] == "0.5.1"
+      and by["bloodstack-auth"]["tag"]["name"] == "v0.5.1"
+      and by["bloodstack-crdt"]["version_released"] == "0.1.2"
+      and by["bloodstack-template"]["install"]["pin"] == "v0.4.1"
+      and all(p["local_ahead"] is None for p in packages["packages"]
+              if gate_met(p)))
 check("u05_heads_40hex_or_null",
       all(p["head_observed"]["sha"] is None or
           len(p["head_observed"]["sha"]) == 40
           for p in packages["packages"]))
-check("u05_version_released_null",
-      all(p["version_released"] is None for p in packages["packages"]))
+check("u05_version_released_only_shipped",
+      all((p["version_released"] is not None) == gate_met(p)
+          for p in packages["packages"]))
 
 # U06 generator --check deterministic + drift detection
 outs = outputs(UMB.parent, UMB,
@@ -165,7 +170,7 @@ with tempfile.TemporaryDirectory() as td:
               "tools/generated/packages-table.md"]:
         dest = td / s
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text("# clean\n33 listed packages, none Shipped.\n")
+        dest.write_text("# clean\n33 listed packages.\n")
     findings, cov, _ = validate(td, today)
     check("u08_clean_green_coverage", not findings.items
           and cov["packages"] == 42 and cov["surfaces"] >= 15,
@@ -191,10 +196,12 @@ errs = apply_waivers(f, [{"id": "W3", "rule": "BS-VAL-24",
                      today)
 check("u08_waiver_valid_applies", not errs and "waived_by" in f.items[0])
 
-# current tree honest red is small and named (not hidden, not green-washed)
+# current tree: gate evidence recorded, validator green in gate mode
 findings, cov, _ = validate(UMB, today)
 check("u08_current_coverage", cov["packages"] == 42 and cov["claims"] == 11
       and cov["surfaces"] >= 15, str(cov))
+check("u08_current_tree_gate_green", not findings.items,
+      str(findings.items[:3]))
 print(f"current tree findings: {len(findings.items)} "
       f"groups={sorted(rules(findings))}")
 print(f"{passed} passed, {failed} failed")

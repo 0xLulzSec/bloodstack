@@ -42,6 +42,20 @@ PUBLIC_VERSION = {"blood-security": "0.3.0", "bloodstack-auth": "0.3.0",
                   "bloodstack-template": "0.3.0"}
 
 
+def load_gate_evidence(umbrella):
+    """Collected public gate evidence (gate-evidence.json), if present.
+
+    Each entry was observed from public sources at collection time:
+    git ls-remote tag/HEAD, a successful public Actions run on
+    refs/tags/<tag>, the release page, and SHA256SUMS at the tag.
+    Absent evidence = no shipped derivation (unknown != pass).
+    """
+    path = umbrella / "gate-evidence.json"
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text())
+
+
 def gate_met(p):
     """Six-item shipped gate, same version, all verified (z14/z15)."""
     tag = p.get("tag") or {}
@@ -96,6 +110,8 @@ def build_packages(root, umbrella, manifest_path):
     for r in baseline["repos"]:
         base_by_repo[r["repo"].split("/")[-1]] = r
     rows = readme_rows(umbrella)
+    evidence = load_gate_evidence(umbrella)
+    ev_pkgs = evidence.get("packages") or {}
     pkgs = []
     for pid in sorted(by_id):
         src = by_id[pid]
@@ -116,7 +132,8 @@ def build_packages(root, umbrella, manifest_path):
             local_ahead = {"version": local_version,
                            "note": "local manifest ahead of public head; "
                                    "label local wherever cited"}
-        pkgs.append({
+        ev = ev_pkgs.get(pid)
+        entry = {
             "id": pid, "kind": kind,
             "repo": f"0xLulzSec/{pid}" if not is_ref else None,
             "publication": publication,
@@ -144,7 +161,48 @@ def build_packages(root, umbrella, manifest_path):
                 "integrated from bloodstack-packages-manifest/packages.json "
                 f"(updated_at {existing.get('updated_at')}); single-axis "
                 "status_claimed dropped, publication is the typed axis"],
-        })
+        }
+        if ev:
+            # Public shipped-gate evidence supersedes the pre-gate
+            # manifest snapshot for this package (see gate-evidence.json
+            # method/collected_at). Only observed values are recorded.
+            entry["repo"] = f"0xLulzSec/{pid}"
+            entry["publication"] = "public"
+            entry["version_claimed"] = ev["version"]
+            entry["version_released"] = ev["version"]
+            entry["local_ahead"] = None
+            entry["head_observed"] = {
+                "sha": ev.get("head"),
+                "observed_at": evidence.get("collected_at"),
+                "source": "gate-evidence.json (git ls-remote HEAD)"}
+            entry["tags_recorded"] = [ev["tag"]]
+            entry["tag"] = {"name": ev["tag"], "commit": ev.get("tag_commit"),
+                            "release_url": ev.get("release_url"),
+                            "sha256sums_url": ev.get("sha256sums_url")}
+            entry["install"] = {
+                "pin_type": "tag", "pin": ev["tag"],
+                "command": f"blood pkg add github:0xLulzSec/{pid}@{ev['tag']}",
+                "resolvable": bool(ev.get("tag_commit")),
+                "verified_at": evidence.get("collected_at")}
+            entry["toolchain"] = {
+                "pin": evidence.get("toolchain"),
+                "tested": evidence.get("toolchain"),
+                "artifact_sha256": evidence.get("toolchain_artifact_sha256")}
+            tests = dict(src.get("tests") or {})
+            ci = ev.get("ci") or {}
+            tests["ci"] = {"run_url": ci.get("run_url"),
+                           "run_id": ci.get("run_id"),
+                           "conclusion": ci.get("conclusion"),
+                           "ref": ci.get("ref"), "failed": ci.get("failed")}
+            entry["tests"] = tests
+            entry["evidence_notes"] = entry["evidence_notes"] + [
+                f"shipped gate evidence collected "
+                f"{evidence.get('collected_at')}: tag {ev['tag']} at "
+                f"{(ev.get('tag_commit') or '')[:7]}, public CI success "
+                f"on refs/tags/{ev['tag']} ({ci.get('run_url')}), "
+                f"release + SHA256SUMS at tag HTTP "
+                f"{ev.get('release_http')}/{ev.get('sha256sums_http')}"]
+        pkgs.append(entry)
     for gid, note in GENERIC:
         pkgs.append(_blank(gid, "generic-layer", "unrecorded", note))
     for iid in INTERNAL:
@@ -169,8 +227,9 @@ def build_packages(root, umbrella, manifest_path):
         "taxonomy_version": 2,
         "taxonomy": "two-axis publication x derived-gate (y17/z14); "
                     "labels/counts/pending-tag derived, never stored",
-        "as_of": baseline["as_of"],
-        "toolchain_current": baseline["toolchain"]["version"],
+        "as_of": evidence.get("collected_at") or baseline["as_of"],
+        "toolchain_current": evidence.get("toolchain")
+        or baseline["toolchain"]["version"],
         "packages": pkgs,
         "waivers": [],
     }

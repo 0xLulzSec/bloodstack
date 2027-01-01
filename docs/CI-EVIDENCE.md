@@ -2,13 +2,29 @@
 
 Status labels in this repository follow evidence, not intention.
 The canonical gate definition is [RELEASE-GATE.md](RELEASE-GATE.md);
-this file records the evidence checked against it on 2026-12-31
-and gives the owner checklist. Counts in the dated private-run
+this file records the current gate evidence (2027-01-01) and,
+below it, the dated 2026-12-31 evidence snapshot and owner
+checklist. Counts in the dated private-run
 snapshot below describe that run only: suites have grown since,
 so do not quote those counts as current suite sizes (run
 `blood test --list` in a package for its current suite).
 
-Heads in the run tables below are historical run heads from the dated private run, not current verified heads (current core heads: ../BASELINE.json; non-core: null/unverified).
+## Current evidence — 2027-01-01 (Blood 0.0.29)
+
+All 33 listed packages and the separately counted reference app
+meet the gate: public repository, tag at the released version,
+published release, `SHA256SUMS` at the tag, and a successful
+public CI run on `refs/tags/<tag>`. The per-package evidence
+(tag commit, head, CI run URL, release and checksum URLs) is
+recorded in [../gate-evidence.json](../gate-evidence.json),
+collected from public sources by
+`tools/collect_gate_evidence.py`, and folded into
+[../packages.json](../packages.json) by
+`tools/gen_packages_docs.py`; `tools/validate_packages.py
+--mode gate` verifies every Shipped claim on the scanned
+surfaces against that recorded evidence.
+
+Heads in the run tables below are historical run heads from the dated private run, not current verified heads.
 
 ## The shipped gate
 
@@ -39,16 +55,17 @@ Until all six hold, the honest labels are:
 
 | Label | Meaning |
 |---|---|
-| 📦 **Published (pre-release)** | Public repository exists; the shipped gate is not yet fully met |
+| 📦 **Published (pre-release)** | Verified public repository (7 core packages only, heads in BASELINE.json); the shipped gate is not yet fully met. Non-core and reference-app listings are listed, head unverified, not Published |
 | 🔨 **In progress** | Shipped gate not yet met, whatever the publication state (including a red result to chase); a verified public package is also 📦 Published, an unverified listing is labeled listed/head-unverified |
 | 🗓️ **Planned** | On the roadmap with a phase and exit criteria; not started |
 | ⚠️ **Experimental** | Works, but API or behavior may change without notice |
 | ✅ **Shipped** | Every gate item above holds and is publicly checkable |
 
-**As of 2026-12-31, no Bloodstack package meets the full gate, so
-none is labeled Shipped.** Seven core packages are verified Published (pre-release); 26 listed packages are head-unverified (docs/FREEZE.md); none is Shipped.
+**Historical snapshot, 2026-12-31: at that date no Bloodstack
+package met the full gate, so none was labeled Shipped**
+(superseded by the 2027-01-01 evidence above). Seven core packages are verified Published (pre-release); 26 listed packages are head-unverified (docs/FREEZE.md); none is Shipped.
 (pre-release) — wave 3's eighteen landed 2026-12-31 — and the
-reference app is a public pre-release (gate not met). Public-CI
+reference app is listed, head unverified (🔨 gate not met, version/head unrecorded). Public-CI
 update (audit 2026-12-31 18:49 WIB): 15 of 35 public repos carry
 `.github/workflows/ci.yml` — 13 pass, 2 fail
 (`bloodstack-deploy`, `bloodstack-release`) — and 20 have none.

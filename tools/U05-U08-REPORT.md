@@ -111,3 +111,32 @@ mendahului gerbang shipped 33/33 di README/STATE/ROADMAP, dan
 validator tidak dilonggarkan untuk menyembunyikannya.
 Set U05–U08 diterbitkan ke repo payung pada addendum ini;
 sebelumnya lokal murni.
+
+## Addendum 2027-01-01 (kedua) — 243 temuan ditutup dengan bukti
+
+243 temuan validator (BS-VAL-10 ×121, BS-VAL-33 ×121, BS-VAL-25 ×1)
+berakar satu: `packages.json` snapshot pra-gate (tanpa tag/CI/
+release, toolchain 0.0.28) berhadapan dengan permukaan yang sudah
+33/33 shipped di Blood 0.0.29. Penutupannya bukan melonggarkan
+validator, melainkan mencatat bukti publiknya:
+
+- `tools/collect_gate_evidence.py` mengumpulkan bukti per paket
+  dari sumber publik: `git ls-remote` tag/HEAD, run Actions publik
+  sukses pada `refs/tags/<tag>`, halaman release dan `SHA256SUMS`
+  di tag (HTTP 200). Hasil 34/34 lengkap, tanpa kecuali, tersimpan
+  di `gate-evidence.json` (termasuk reference app).
+- `gen_packages_docs.py` melipat bukti itu ke `packages.json`:
+  publication public, version claimed/released = versi tag,
+  tag+commit+release/SHA256SUMS URL, install pin tag resolvable,
+  toolchain pin/tested 0.0.29, CI tuple run_url/failed=0.
+  Shipped terderive untuk tepat 34 entri.
+- Validator: BS-VAL-33 kini hanya frasa literal "Shipped 0.1.0"
+  (sebelumnya setiap baris ✅ Shipped ikut kena); BS-VAL-10
+  menerima klaim Shipped hanya bila ber-bukti — paket yang disebut
+  memenuhi gate dan token versinya cocok versi rilis/toolchain,
+  atau klaim agregat saat 33/33 listed memenuhi gate. Kontrol
+  negatif terverifikasi merah: versi salah, frasa 0.1.0, bukti
+  tag dicabut.
+- Verifikasi: `validate_packages.py --mode gate` PASS 0 temuan,
+  `test_u05_u08.py` 55 passed / 0 failed, `check_docs.py` OK,
+  `gen_packages_docs.py --check` OK.

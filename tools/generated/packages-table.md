@@ -2,39 +2,39 @@
 
 | Package | Kind | Derived label | Version | Head |
 |---|---|---|---|---|
-| `blood-security` | core | 📦 Published (pre-release) · 🔨 gate not met | 0.3.0 (local 0.4.0) | `178b3c1` |
-| `bloodstack-auth` | core | 📦 Published (pre-release) · 🔨 gate not met | 0.3.0 (local 0.5.0) | `5581e27` |
-| `bloodstack-i18n` | core | 📦 Published (pre-release) · 🔨 gate not met | 0.2.0 (local 0.3.0) | `e9334b6` |
-| `bloodstack-mail` | core | 📦 Published (pre-release) · 🔨 gate not met | 0.2.0 | `167c4d3` |
-| `bloodstack-orm` | core | 📦 Published (pre-release) · 🔨 gate not met | 0.2.0 (local 0.3.0) | `7409f5d` |
-| `bloodstack-queue` | core | 📦 Published (pre-release) · 🔨 gate not met | 0.3.0 (local 0.4.0) | `b0fc7e7` |
-| `bloodstack-template` | core | 📦 Published (pre-release) · 🔨 gate not met | 0.3.0 (local 0.4.0) | `8708a1e` |
-| `bloodstack-ai` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-authz` | extended | listed, head unverified · 🔨 gate not met | 0.2.0 | `null (unverified)` |
-| `bloodstack-crdt` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-dbtools` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-deploy` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-edge` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-genui` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-graphql` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-grpc` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-image` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-lint` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-otel` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-payments` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-pdf` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-realtime` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-release` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-rpc` | extended | listed, head unverified · 🔨 gate not met | 0.2.0 | `null (unverified)` |
-| `bloodstack-search` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-ssh` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-sso` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-storage` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-sync` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-test` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-wasm` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `bloodstack-workflow` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
-| `create-bloodstack` | extended | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
+| `blood-security` | core | ✅ Shipped | 0.4.1 | `1182612` |
+| `bloodstack-auth` | core | ✅ Shipped | 0.5.1 | `402b9f6` |
+| `bloodstack-i18n` | core | ✅ Shipped | 0.3.2 | `d12a102` |
+| `bloodstack-mail` | core | ✅ Shipped | 0.2.2 | `ed3a067` |
+| `bloodstack-orm` | core | ✅ Shipped | 0.3.1 | `4f04f8e` |
+| `bloodstack-queue` | core | ✅ Shipped | 0.4.1 | `eb6a79e` |
+| `bloodstack-template` | core | ✅ Shipped | 0.4.1 | `d541802` |
+| `bloodstack-ai` | extended | ✅ Shipped | 0.1.1 | `de00a2c` |
+| `bloodstack-authz` | extended | ✅ Shipped | 0.2.1 | `fbdb453` |
+| `bloodstack-crdt` | extended | ✅ Shipped | 0.1.2 | `cb34df5` |
+| `bloodstack-dbtools` | extended | ✅ Shipped | 0.1.1 | `1dba053` |
+| `bloodstack-deploy` | extended | ✅ Shipped | 0.1.2 | `d2e210c` |
+| `bloodstack-edge` | extended | ✅ Shipped | 0.1.1 | `f306f0b` |
+| `bloodstack-genui` | extended | ✅ Shipped | 0.1.1 | `0b09702` |
+| `bloodstack-graphql` | extended | ✅ Shipped | 0.1.2 | `29e4214` |
+| `bloodstack-grpc` | extended | ✅ Shipped | 0.1.2 | `37c35f8` |
+| `bloodstack-image` | extended | ✅ Shipped | 0.1.2 | `433e875` |
+| `bloodstack-lint` | extended | ✅ Shipped | 0.1.1 | `5f93b46` |
+| `bloodstack-otel` | extended | ✅ Shipped | 0.1.1 | `530d316` |
+| `bloodstack-payments` | extended | ✅ Shipped | 0.1.2 | `e0b09a0` |
+| `bloodstack-pdf` | extended | ✅ Shipped | 0.1.1 | `7f03ffb` |
+| `bloodstack-realtime` | extended | ✅ Shipped | 0.1.1 | `19e275a` |
+| `bloodstack-release` | extended | ✅ Shipped | 0.1.2 | `259f1a9` |
+| `bloodstack-rpc` | extended | ✅ Shipped | 0.2.1 | `1062773` |
+| `bloodstack-search` | extended | ✅ Shipped | 0.1.2 | `e465f7e` |
+| `bloodstack-ssh` | extended | ✅ Shipped | 0.1.1 | `d54e64a` |
+| `bloodstack-sso` | extended | ✅ Shipped | 0.1.2 | `176cb7b` |
+| `bloodstack-storage` | extended | ✅ Shipped | 0.1.1 | `84ae3d2` |
+| `bloodstack-sync` | extended | ✅ Shipped | 0.1.2 | `42662fd` |
+| `bloodstack-test` | extended | ✅ Shipped | 0.1.1 | `012c9e7` |
+| `bloodstack-wasm` | extended | ✅ Shipped | 0.1.1 | `de654b1` |
+| `bloodstack-workflow` | extended | ✅ Shipped | 0.1.2 | `45cafe4` |
+| `create-bloodstack` | extended | ✅ Shipped | 0.1.2 | `1e04803` |
 | `generic-api-tooling` | generic-layer | listed, head unverified · 🔨 gate not met | unrecorded | `null (unverified)` |
 | `generic-audio` | generic-layer | listed, head unverified · 🔨 gate not met | unrecorded | `null (unverified)` |
 | `generic-crypto-tooling` | generic-layer | listed, head unverified · 🔨 gate not met | unrecorded | `null (unverified)` |
@@ -43,7 +43,7 @@
 | `bloodstack-ci` | internal | 🔨 gate not met | unrecorded | `null (unverified)` |
 | `bloodstack-submissions` | internal | 🔨 gate not met | unrecorded | `null (unverified)` |
 | `bloodstack-tuning` | internal | 🔨 gate not met | unrecorded | `null (unverified)` |
-| `bloodstack-reference-app` | local | listed, head unverified · 🔨 gate not met | 0.1.0 | `null (unverified)` |
+| `bloodstack-reference-app` | local | ✅ Shipped | 0.1.1 | `865a60c` |
 
-Derived counts: {'core': 7, 'extended': 26, 'generic-layer': 5, 'internal': 3, 'local': 1}; listed packages = 33; shipped = 0.
+Derived counts: {'core': 7, 'extended': 26, 'generic-layer': 5, 'internal': 3, 'local': 1}; listed packages = 33; shipped = 34.
 <!-- /bloodstack:generated -->
