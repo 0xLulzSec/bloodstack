@@ -2,39 +2,39 @@
 
 | Package | Kind | Derived label | Version | Head |
 |---|---|---|---|---|
-| `blood-security` | core | ✅ Shipped | 0.4.1 | `1182612` |
-| `bloodstack-auth` | core | ✅ Shipped | 0.5.1 | `402b9f6` |
-| `bloodstack-i18n` | core | ✅ Shipped | 0.3.2 | `d12a102` |
-| `bloodstack-mail` | core | ✅ Shipped | 0.2.2 | `ed3a067` |
-| `bloodstack-orm` | core | ✅ Shipped | 0.3.1 | `4f04f8e` |
-| `bloodstack-queue` | core | ✅ Shipped | 0.4.1 | `eb6a79e` |
-| `bloodstack-template` | core | ✅ Shipped | 0.4.1 | `d541802` |
-| `bloodstack-ai` | extended | ✅ Shipped | 0.1.1 | `de00a2c` |
-| `bloodstack-authz` | extended | ✅ Shipped | 0.2.1 | `fbdb453` |
-| `bloodstack-crdt` | extended | ✅ Shipped | 0.1.2 | `cb34df5` |
-| `bloodstack-dbtools` | extended | ✅ Shipped | 0.1.1 | `1dba053` |
-| `bloodstack-deploy` | extended | ✅ Shipped | 0.1.2 | `d2e210c` |
-| `bloodstack-edge` | extended | ✅ Shipped | 0.1.1 | `f306f0b` |
-| `bloodstack-genui` | extended | ✅ Shipped | 0.1.1 | `0b09702` |
-| `bloodstack-graphql` | extended | ✅ Shipped | 0.1.2 | `29e4214` |
-| `bloodstack-grpc` | extended | ✅ Shipped | 0.1.2 | `37c35f8` |
-| `bloodstack-image` | extended | ✅ Shipped | 0.1.2 | `433e875` |
-| `bloodstack-lint` | extended | ✅ Shipped | 0.1.1 | `5f93b46` |
-| `bloodstack-otel` | extended | ✅ Shipped | 0.1.1 | `530d316` |
-| `bloodstack-payments` | extended | ✅ Shipped | 0.1.2 | `e0b09a0` |
-| `bloodstack-pdf` | extended | ✅ Shipped | 0.1.1 | `7f03ffb` |
-| `bloodstack-realtime` | extended | ✅ Shipped | 0.1.1 | `19e275a` |
-| `bloodstack-release` | extended | ✅ Shipped | 0.1.2 | `259f1a9` |
-| `bloodstack-rpc` | extended | ✅ Shipped | 0.2.1 | `1062773` |
-| `bloodstack-search` | extended | ✅ Shipped | 0.1.2 | `e465f7e` |
-| `bloodstack-ssh` | extended | ✅ Shipped | 0.1.1 | `d54e64a` |
-| `bloodstack-sso` | extended | ✅ Shipped | 0.1.2 | `176cb7b` |
-| `bloodstack-storage` | extended | ✅ Shipped | 0.1.1 | `84ae3d2` |
-| `bloodstack-sync` | extended | ✅ Shipped | 0.1.2 | `42662fd` |
-| `bloodstack-test` | extended | ✅ Shipped | 0.1.1 | `012c9e7` |
-| `bloodstack-wasm` | extended | ✅ Shipped | 0.1.1 | `de654b1` |
-| `bloodstack-workflow` | extended | ✅ Shipped | 0.1.2 | `45cafe4` |
-| `create-bloodstack` | extended | ✅ Shipped | 0.1.2 | `1e04803` |
+| `blood-security` | core | ✅ Shipped | 0.4.2 | `b9877f7` |
+| `bloodstack-auth` | core | ✅ Shipped | 0.5.2 | `2040e04` |
+| `bloodstack-i18n` | core | ✅ Shipped | 0.3.3 | `22e9390` |
+| `bloodstack-mail` | core | ✅ Shipped | 0.2.3 | `651bce7` |
+| `bloodstack-orm` | core | ✅ Shipped | 0.3.2 | `6b38f19` |
+| `bloodstack-queue` | core | ✅ Shipped | 0.4.2 | `01a9384` |
+| `bloodstack-template` | core | ✅ Shipped | 0.4.2 | `ffa6dcf` |
+| `bloodstack-ai` | extended | ✅ Shipped | 0.1.2 | `668e33b` |
+| `bloodstack-authz` | extended | ✅ Shipped | 0.2.2 | `37bd1fe` |
+| `bloodstack-crdt` | extended | ✅ Shipped | 0.1.3 | `d07d6b7` |
+| `bloodstack-dbtools` | extended | ✅ Shipped | 0.1.2 | `9831a7a` |
+| `bloodstack-deploy` | extended | ✅ Shipped | 0.1.3 | `bbe9ada` |
+| `bloodstack-edge` | extended | ✅ Shipped | 0.1.2 | `34c2558` |
+| `bloodstack-genui` | extended | ✅ Shipped | 0.1.2 | `8549a89` |
+| `bloodstack-graphql` | extended | ✅ Shipped | 0.1.3 | `c5a7f2a` |
+| `bloodstack-grpc` | extended | ✅ Shipped | 0.1.3 | `54855a1` |
+| `bloodstack-image` | extended | ✅ Shipped | 0.1.3 | `faf251a` |
+| `bloodstack-lint` | extended | ✅ Shipped | 0.1.2 | `0fe18ac` |
+| `bloodstack-otel` | extended | ✅ Shipped | 0.1.2 | `ff8e19c` |
+| `bloodstack-payments` | extended | ✅ Shipped | 0.1.3 | `7ac75c4` |
+| `bloodstack-pdf` | extended | ✅ Shipped | 0.1.2 | `f41a4b7` |
+| `bloodstack-realtime` | extended | ✅ Shipped | 0.1.2 | `73cb5e4` |
+| `bloodstack-release` | extended | ✅ Shipped | 0.1.3 | `bf28603` |
+| `bloodstack-rpc` | extended | ✅ Shipped | 0.2.2 | `24e4218` |
+| `bloodstack-search` | extended | ✅ Shipped | 0.1.3 | `d642f85` |
+| `bloodstack-ssh` | extended | ✅ Shipped | 0.1.2 | `07c49e0` |
+| `bloodstack-sso` | extended | ✅ Shipped | 0.1.3 | `dc4de11` |
+| `bloodstack-storage` | extended | ✅ Shipped | 0.1.2 | `c1dae12` |
+| `bloodstack-sync` | extended | ✅ Shipped | 0.1.3 | `8b5a651` |
+| `bloodstack-test` | extended | ✅ Shipped | 0.1.2 | `e64b2be` |
+| `bloodstack-wasm` | extended | ✅ Shipped | 0.1.2 | `2fd1988` |
+| `bloodstack-workflow` | extended | ✅ Shipped | 0.1.3 | `b5c53b0` |
+| `create-bloodstack` | extended | ✅ Shipped | 0.1.3 | `8749542` |
 | `generic-api-tooling` | generic-layer | listed, head unverified · 🔨 gate not met | unrecorded | `null (unverified)` |
 | `generic-audio` | generic-layer | listed, head unverified · 🔨 gate not met | unrecorded | `null (unverified)` |
 | `generic-crypto-tooling` | generic-layer | listed, head unverified · 🔨 gate not met | unrecorded | `null (unverified)` |
@@ -43,7 +43,7 @@
 | `bloodstack-ci` | internal | 🔨 gate not met | unrecorded | `null (unverified)` |
 | `bloodstack-submissions` | internal | 🔨 gate not met | unrecorded | `null (unverified)` |
 | `bloodstack-tuning` | internal | 🔨 gate not met | unrecorded | `null (unverified)` |
-| `bloodstack-reference-app` | local | ✅ Shipped | 0.1.1 | `865a60c` |
+| `bloodstack-reference-app` | local | ✅ Shipped | 0.1.2 | `77a53c2` |
 
 Derived counts: {'core': 7, 'extended': 26, 'generic-layer': 5, 'internal': 3, 'local': 1}; listed packages = 33; shipped = 34.
 <!-- /bloodstack:generated -->

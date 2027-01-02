@@ -10,7 +10,7 @@ without a successful tag CI run records ci=null and will not derive
 Shipped. Network required; run deliberately, not in CI.
 """
 import json,re,html,subprocess,urllib.request,datetime,sys
-SHIPPED={"blood-security":"0.4.1","bloodstack-ai":"0.1.1","bloodstack-auth":"0.5.1","bloodstack-authz":"0.2.1","bloodstack-crdt":"0.1.2","bloodstack-dbtools":"0.1.1","bloodstack-deploy":"0.1.2","bloodstack-edge":"0.1.1","bloodstack-genui":"0.1.1","bloodstack-graphql":"0.1.2","bloodstack-grpc":"0.1.2","bloodstack-i18n":"0.3.2","bloodstack-image":"0.1.2","bloodstack-lint":"0.1.1","bloodstack-mail":"0.2.2","bloodstack-orm":"0.3.1","bloodstack-otel":"0.1.1","bloodstack-payments":"0.1.2","bloodstack-pdf":"0.1.1","bloodstack-queue":"0.4.1","bloodstack-realtime":"0.1.1","bloodstack-release":"0.1.2","bloodstack-rpc":"0.2.1","bloodstack-search":"0.1.2","bloodstack-ssh":"0.1.1","bloodstack-sso":"0.1.2","bloodstack-storage":"0.1.1","bloodstack-sync":"0.1.2","bloodstack-template":"0.4.1","bloodstack-test":"0.1.1","bloodstack-wasm":"0.1.1","bloodstack-workflow":"0.1.2","create-bloodstack":"0.1.2","bloodstack-reference-app":"0.1.1"}
+SHIPPED={"blood-security":"0.4.2","bloodstack-ai":"0.1.2","bloodstack-auth":"0.5.2","bloodstack-authz":"0.2.2","bloodstack-crdt":"0.1.3","bloodstack-dbtools":"0.1.2","bloodstack-deploy":"0.1.3","bloodstack-edge":"0.1.2","bloodstack-genui":"0.1.2","bloodstack-graphql":"0.1.3","bloodstack-grpc":"0.1.3","bloodstack-i18n":"0.3.3","bloodstack-image":"0.1.3","bloodstack-lint":"0.1.2","bloodstack-mail":"0.2.3","bloodstack-orm":"0.3.2","bloodstack-otel":"0.1.2","bloodstack-payments":"0.1.3","bloodstack-pdf":"0.1.2","bloodstack-queue":"0.4.2","bloodstack-realtime":"0.1.2","bloodstack-release":"0.1.3","bloodstack-rpc":"0.2.2","bloodstack-search":"0.1.3","bloodstack-ssh":"0.1.2","bloodstack-sso":"0.1.3","bloodstack-storage":"0.1.2","bloodstack-sync":"0.1.3","bloodstack-template":"0.4.2","bloodstack-test":"0.1.2","bloodstack-wasm":"0.1.2","bloodstack-workflow":"0.1.3","create-bloodstack":"0.1.3","bloodstack-reference-app":"0.1.2"}
 def get(url):
     req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
     with urllib.request.urlopen(req,timeout=30) as r: return r.status,r.read().decode('utf-8','replace')
@@ -38,7 +38,7 @@ for pid,ver in SHIPPED.items():
       'sha256sums_url':f'https://github.com/{repo}/blob/{tag}/SHA256SUMS','sha256sums_http':sums_status}
     print(pid,ver,tag_commit[:7] if tag_commit else None,'head',head[:7] if head else None,'ci',ci['run_id'] if ci else None,rel_status,sums_status,flush=True)
 doc={'collected_at':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).isoformat(timespec='seconds'),
- 'toolchain':'0.0.29','toolchain_artifact_sha256':'9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083',
+ 'toolchain':'0.0.30','toolchain_artifact_sha256':'634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab',
  'method':'git ls-remote tag/HEAD; public Actions workflow page embedded run data (success run on refs/tags/<tag>); release page and raw SHA256SUMS at tag HTTP status',
  'packages':out}
 import pathlib; out_path=pathlib.Path(__file__).parent.parent/'gate-evidence.json'; json.dump(doc,open(out_path,'w'),indent=2); print('wrote',out_path)

@@ -2,14 +2,14 @@
 
 Status labels in this repository follow evidence, not intention.
 The canonical gate definition is [RELEASE-GATE.md](RELEASE-GATE.md);
-this file records the current gate evidence (2027-01-01) and,
+this file records the current gate evidence (2027-01-02) and,
 below it, the dated 2026-12-31 evidence snapshot and owner
 checklist. Counts in the dated private-run
 snapshot below describe that run only: suites have grown since,
 so do not quote those counts as current suite sizes (run
 `blood test --list` in a package for its current suite).
 
-## Current evidence — 2027-01-01 (Blood 0.0.29)
+## Current evidence — 2027-01-02 (Blood 0.0.30)
 
 All 33 listed packages and the separately counted reference app
 meet the gate: public repository, tag at the released version,

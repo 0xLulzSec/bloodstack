@@ -71,11 +71,11 @@ check("u05_mail_no_fail_label",
 # 0.4.0 -> 0.5.0; authz/rpc local 0.2.0 became the claimed version,
 # so they no longer carry a local_ahead entry.
 check("u05_released_versions_match_tags",
-      by["bloodstack-auth"]["version_claimed"] == "0.5.1"
-      and by["bloodstack-auth"]["version_released"] == "0.5.1"
-      and by["bloodstack-auth"]["tag"]["name"] == "v0.5.1"
-      and by["bloodstack-crdt"]["version_released"] == "0.1.2"
-      and by["bloodstack-template"]["install"]["pin"] == "v0.4.1"
+      by["bloodstack-auth"]["version_claimed"] == "0.5.2"
+      and by["bloodstack-auth"]["version_released"] == "0.5.2"
+      and by["bloodstack-auth"]["tag"]["name"] == "v0.5.2"
+      and by["bloodstack-crdt"]["version_released"] == "0.1.3"
+      and by["bloodstack-template"]["install"]["pin"] == "v0.4.2"
       and all(p["local_ahead"] is None for p in packages["packages"]
               if gate_met(p)))
 check("u05_heads_40hex_or_null",

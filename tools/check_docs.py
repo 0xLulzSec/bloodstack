@@ -11,24 +11,24 @@ SURFACES = ["README.md","BENCHMARKS.md","STATE.md","ROADMAP.md","CONTRIBUTING.md
  "docs/RELEASE-GATE.md","docs/CI-EVIDENCE.md","docs/FREEZE.md","site/index.html",
  "docs/REGISTRY.md","docs/REGISTRY-DESIGN.md"] + \
  [f"docs/guides/{n}.md" for n in ["auth","i18n","mail","orm","queue","security","template"]]
-# Current shipped gate (verified 2027-01-01, Blood 0.0.29): all 33 listed
+# Current shipped gate (verified 2027-01-02, Blood 0.0.30): all 33 listed
 # packages plus the separately counted reference app. README/STATE rows,
 # versioned Shipped claims, and install pins must match this table exactly;
 # a Shipped claim for anything else, or at any other version, fails.
 SHIPPED = {
- "blood-security":"0.4.1","bloodstack-ai":"0.1.1","bloodstack-auth":"0.5.1",
- "bloodstack-authz":"0.2.1","bloodstack-crdt":"0.1.2","bloodstack-dbtools":"0.1.1",
- "bloodstack-deploy":"0.1.2","bloodstack-edge":"0.1.1","bloodstack-genui":"0.1.1",
- "bloodstack-graphql":"0.1.2","bloodstack-grpc":"0.1.2","bloodstack-i18n":"0.3.2",
- "bloodstack-image":"0.1.2","bloodstack-lint":"0.1.1","bloodstack-mail":"0.2.2",
- "bloodstack-orm":"0.3.1","bloodstack-otel":"0.1.1","bloodstack-payments":"0.1.2",
- "bloodstack-pdf":"0.1.1","bloodstack-queue":"0.4.1","bloodstack-realtime":"0.1.1",
- "bloodstack-release":"0.1.2","bloodstack-rpc":"0.2.1","bloodstack-search":"0.1.2",
- "bloodstack-ssh":"0.1.1","bloodstack-sso":"0.1.2","bloodstack-storage":"0.1.1",
- "bloodstack-sync":"0.1.2","bloodstack-template":"0.4.1","bloodstack-test":"0.1.1",
- "bloodstack-wasm":"0.1.1","bloodstack-workflow":"0.1.2","create-bloodstack":"0.1.2",
- "bloodstack-reference-app":"0.1.1"}
-TOOLCHAIN = "0.0.29"
+ "blood-security":"0.4.2","bloodstack-ai":"0.1.2","bloodstack-auth":"0.5.2",
+ "bloodstack-authz":"0.2.2","bloodstack-crdt":"0.1.3","bloodstack-dbtools":"0.1.2",
+ "bloodstack-deploy":"0.1.3","bloodstack-edge":"0.1.2","bloodstack-genui":"0.1.2",
+ "bloodstack-graphql":"0.1.3","bloodstack-grpc":"0.1.3","bloodstack-i18n":"0.3.3",
+ "bloodstack-image":"0.1.3","bloodstack-lint":"0.1.2","bloodstack-mail":"0.2.3",
+ "bloodstack-orm":"0.3.2","bloodstack-otel":"0.1.2","bloodstack-payments":"0.1.3",
+ "bloodstack-pdf":"0.1.2","bloodstack-queue":"0.4.2","bloodstack-realtime":"0.1.2",
+ "bloodstack-release":"0.1.3","bloodstack-rpc":"0.2.2","bloodstack-search":"0.1.3",
+ "bloodstack-ssh":"0.1.2","bloodstack-sso":"0.1.3","bloodstack-storage":"0.1.2",
+ "bloodstack-sync":"0.1.3","bloodstack-template":"0.4.2","bloodstack-test":"0.1.2",
+ "bloodstack-wasm":"0.1.2","bloodstack-workflow":"0.1.3","create-bloodstack":"0.1.3",
+ "bloodstack-reference-app":"0.1.2"}
+TOOLCHAIN = "0.0.30"
 STALE = ["774e05d","1b768ed","f9129f5","cc62a7f","68b55f7","ac8ad66","cdf8682"]
 fails = []
 def read(p):
@@ -175,7 +175,7 @@ for _s, _text in _published_texts.items():
 # Affirmative-claim gates (texts only; the addendum keeps its dedicated
 # gate above so its quoted negated/future claims do not false-positive).
 # Current gate state: the 33 listed packages + reference app in SHIPPED
-# are ✅ Shipped on Blood 0.0.29. A Shipped claim is honest only for a
+# are ✅ Shipped on Blood 0.0.30. A Shipped claim is honest only for a
 # package in that table, at exactly its table version; generic layers
 # and anything else must not carry the label.
 _all_pkg_names = sorted(SHIPPED)

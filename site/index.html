@@ -40,7 +40,7 @@ without leaving the language and without stitching together foreign runtimes.</p
 <h3>Status, honestly</h3>
 <table>
 <tr><th>Label</th><th>Meaning</th></tr>
-<tr><td>✅ Shipped</td><td>Public repo + green public CI on the tagged commit + tag + release + SHA256SUMS manifest — all 33 listed packages (Blood 0.0.29)</td></tr>
+<tr><td>✅ Shipped</td><td>Public repo + green public CI on the tagged commit + tag + release + SHA256SUMS manifest — all 33 listed packages (Blood 0.0.30)</td></tr>
 <tr><td>📦 Published (pre-release)</td><td>Public repository whose shipped gate is not yet fully met (no listed package is in this state)</td></tr>
 <tr><td>🔨 In progress</td><td>Shipped gate not yet met, whatever the publication state</td></tr>
 <tr><td>🗓️ Planned</td><td>On the roadmap with a phase and exit criteria; not started</td></tr>
@@ -52,14 +52,11 @@ are in the repository — losses published alongside wins.</p>
 
 <section id="packages">
 <h2>Packages</h2>
-<p class="muted"><strong>33 of 33 listed packages ✅ Shipped</strong> as of 2027-01-01 on Blood 0.0.29:
+<p class="muted"><strong>33 of 33 listed packages ✅ Shipped</strong> as of 2027-01-02 on Blood 0.0.30:
 public repository, green public CI on the tagged commit, git tag, published release, and
-<code>SHA256SUMS</code> — see STATE.md. The reference app is shipped separately at v0.1.1.
+<code>SHA256SUMS</code> — see STATE.md. The reference app is shipped separately at v0.1.2.
 Full map: <a href="https://github.com/0xLulzSec/bloodstack/blob/main/README.md">README</a> ·
 <a href="https://github.com/0xLulzSec/bloodstack/blob/main/STATE.md">STATE</a>.</p>
-<p class="muted"><strong>Blood 0.0.30 upgrade — in progress / tested, not yet tagged
-(2027-01-02):</strong> no 0.0.30 patch tags or releases have been created yet; the shipped
-table remains the Blood 0.0.29 releases and the 0.0.30 wave is pending tags.</p>
 <p class="muted"><strong>Count scope:</strong> the 33 above are the listed shipped packages. Generic layers (full-stack framework, static site generation, audio,
 crypto tooling, API tooling) are 🔨 In progress with repository identity/gate evidence not
 recorded here, so they are <strong>not counted</strong> in the thirty-three and carry no
@@ -67,45 +64,45 @@ Published or Shipped claim on this page; the reference app and internal support
 directories below are not counted either.</p>
 <p class="muted"><strong>Codec ≠ client:</strong> grpc/ssh/realtime/storage/otel/graphql/payments
 provide codecs or caller-transport cores, not network clients; mail is a real SMTP/IMAP client, and
-queue AMQP/Kafka blocking clients ship in bloodstack-queue 0.4.1.</p>
+queue AMQP/Kafka blocking clients ship in bloodstack-queue 0.4.2.</p>
 <div class="grid">
-<div class="card"><h3><a href="https://github.com/0xLulzSec/blood-security">blood-security</a> <span class="tag wip">✅ shipped 0.4.1</span></h3><p><strong>Argon2id password hashing by default</strong> (OWASP minimum parameters; RFC 9106 vectors, not an RFC 9106 profile claim; scrypt/PBKDF2 legacy verify), SHA-256/HMAC, CSRF, signed sessions, rate limiting, security headers, validation/encoding, KDF verification budgets</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-ai">bloodstack-ai</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, eval harness</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-auth">bloodstack-auth</a> <span class="tag wip">✅ shipped 0.5.1</span></h3><p>Signed session cookies, CSRF, Origin/Fetch-Metadata checks, OAuth2 + PKCE, OIDC, ID-token verification, passkeys, SAML messages (responses accepted only after XML signature verification; see package README for the supported profile)</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-authz">bloodstack-authz</a> <span class="tag wip">✅ shipped 0.2.1</span></h3><p>Authorization policy engine: RBAC + ABAC, deny-overrides, obligations, explain traces</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-crdt">bloodstack-crdt</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Conflict-free replicated data types: counters, LWW register, OR-set, RGA text</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-dbtools">bloodstack-dbtools</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Database snapshot, branch, and backup tooling: manifests, checksum-verified backup/restore, migration ledger, schema-dump diff</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-deploy">bloodstack-deploy</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Preview deploy tooling: preview environment naming, container image-config generation, healthchecks, rollback plans, manifest validation</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-edge">bloodstack-edge</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Edge isolates: per-request contexts, capability grants, resource budgets</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-genui">bloodstack-genui</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Declarative generative-UI spec, allowlist validation, safe HTML rendering</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-graphql">bloodstack-graphql</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>GraphQL parser, SDL schema, validation, execution, introspection, depth/complexity limits</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-grpc">bloodstack-grpc</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Protocol Buffers wire format, `.proto` parsing, gRPC framing/status/metadata</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-i18n">bloodstack-i18n</a> <span class="tag wip">✅ shipped 0.3.2</span></h3><p>JSON + gettext catalogs, fallback chain, plural rules, interpolation, number/date/time/currency formatting</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-image">bloodstack-image</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Image processing on one RGBA core: PNG/BMP/PPM, resize, blur, grayscale</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-lint">bloodstack-lint</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Linter and formatter for Blood source</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-mail">bloodstack-mail</a> <span class="tag wip">✅ shipped 0.2.2</span></h3><p>SMTP send + IMAP read, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN/LOGIN</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-orm">bloodstack-orm</a> <span class="tag wip">✅ shipped 0.3.1</span></h3><p>SQLite query builder + model layer, schema builder, migrations, relations, transactions; bound parameters only</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-otel">bloodstack-otel</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Traces/spans, metrics, structured logs, export payload builders, context propagation</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-payments">bloodstack-payments</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Provider-agnostic payment core: money, checkout lifecycle, webhook verification, idempotency, refund ledger</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-pdf">bloodstack-pdf</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>PDF writer and basic parser, core fonts, JPEG embed</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-queue">bloodstack-queue</a> <span class="tag wip">✅ shipped 0.4.1</span></h3><p>Persistent WAL job queue: lease/ack, backoff retry, dead-lettering, delayed jobs, worker loop, Kafka/AMQP wire codecs and blocking TCP clients</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-realtime">bloodstack-realtime</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Rooms, presence, pub/sub core, heartbeat, bounded outboxes, backpressure, frame codec; transport-agnostic</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-release">bloodstack-release</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Checksum manifests, software bills of materials, provenance attestations, semver/changelog tooling</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-rpc">bloodstack-rpc</a> <span class="tag wip">✅ shipped 0.2.1</span></h3><p>Typed server functions: procedure registry, input/output schemas, runtime validation, auth requirements, generated client stubs</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-search">bloodstack-search</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Full-text search: inverted index, BM25 ranking, prefix/fuzzy, facets</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-ssh">bloodstack-ssh</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>SSH protocol building blocks: wire codecs, KEX negotiation, known_hosts verdicts, fingerprints</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-sso">bloodstack-sso</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>SCIM 2.0 provisioning + SAML 2.0 Web Browser SSO messages, fail-closed response checks (verification always errors; responses cannot be accepted)</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-storage">bloodstack-storage</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Object storage: SigV4 signing, presigned URLs, traversal-safe local driver</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-sync">bloodstack-sync</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Local-first sync engine: op-log, vector/Lamport clocks, LWW + tombstones, offline outbox</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-template">bloodstack-template</a> <span class="tag wip">✅ shipped 0.4.1</span></h3><p>Templates with autoescape, filters, loops, inheritance, includes</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-test">bloodstack-test</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Testing framework: assertions, mocks/spies, snapshots, property tests with shrinking</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-wasm">bloodstack-wasm</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Capability-based sandbox policy for WebAssembly guests, deny-wins, audit</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-workflow">bloodstack-workflow</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Durable workflow engine: ordered steps, append-only event log with replay, backoff retries, saga compensation, timers, signals</p></div>
-<div class="card"><h3><a href="https://github.com/0xLulzSec/create-bloodstack">create-bloodstack</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Project scaffolding CLI: minimal/api/full templates, traversal guard, dry-run</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/blood-security">blood-security</a> <span class="tag wip">✅ shipped 0.4.2</span></h3><p><strong>Argon2id password hashing by default</strong> (OWASP minimum parameters; RFC 9106 vectors, not an RFC 9106 profile claim; scrypt/PBKDF2 legacy verify), SHA-256/HMAC, CSRF, signed sessions, rate limiting, security headers, validation/encoding, KDF verification budgets</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-ai">bloodstack-ai</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Tool-protocol client core, schema validation and pinning, approval gate for tool calls, provider-agnostic chat types, eval harness</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-auth">bloodstack-auth</a> <span class="tag wip">✅ shipped 0.5.2</span></h3><p>Signed session cookies, CSRF, Origin/Fetch-Metadata checks, OAuth2 + PKCE, OIDC, ID-token verification, passkeys, SAML messages (responses accepted only after XML signature verification; see package README for the supported profile)</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-authz">bloodstack-authz</a> <span class="tag wip">✅ shipped 0.2.2</span></h3><p>Authorization policy engine: RBAC + ABAC, deny-overrides, obligations, explain traces</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-crdt">bloodstack-crdt</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Conflict-free replicated data types: counters, LWW register, OR-set, RGA text</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-dbtools">bloodstack-dbtools</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Database snapshot, branch, and backup tooling: manifests, checksum-verified backup/restore, migration ledger, schema-dump diff</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-deploy">bloodstack-deploy</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Preview deploy tooling: preview environment naming, container image-config generation, healthchecks, rollback plans, manifest validation</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-edge">bloodstack-edge</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Edge isolates: per-request contexts, capability grants, resource budgets</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-genui">bloodstack-genui</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Declarative generative-UI spec, allowlist validation, safe HTML rendering</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-graphql">bloodstack-graphql</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>GraphQL parser, SDL schema, validation, execution, introspection, depth/complexity limits</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-grpc">bloodstack-grpc</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Protocol Buffers wire format, `.proto` parsing, gRPC framing/status/metadata</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-i18n">bloodstack-i18n</a> <span class="tag wip">✅ shipped 0.3.3</span></h3><p>JSON + gettext catalogs, fallback chain, plural rules, interpolation, number/date/time/currency formatting</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-image">bloodstack-image</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Image processing on one RGBA core: PNG/BMP/PPM, resize, blur, grayscale</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-lint">bloodstack-lint</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Linter and formatter for Blood source</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-mail">bloodstack-mail</a> <span class="tag wip">✅ shipped 0.2.3</span></h3><p>SMTP send + IMAP read, MIME attachments, STARTTLS / implicit TLS, AUTH PLAIN/LOGIN</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-orm">bloodstack-orm</a> <span class="tag wip">✅ shipped 0.3.2</span></h3><p>SQLite query builder + model layer, schema builder, migrations, relations, transactions; bound parameters only</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-otel">bloodstack-otel</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Traces/spans, metrics, structured logs, export payload builders, context propagation</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-payments">bloodstack-payments</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Provider-agnostic payment core: money, checkout lifecycle, webhook verification, idempotency, refund ledger</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-pdf">bloodstack-pdf</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>PDF writer and basic parser, core fonts, JPEG embed</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-queue">bloodstack-queue</a> <span class="tag wip">✅ shipped 0.4.2</span></h3><p>Persistent WAL job queue: lease/ack, backoff retry, dead-lettering, delayed jobs, worker loop, Kafka/AMQP wire codecs and blocking TCP clients</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-realtime">bloodstack-realtime</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Rooms, presence, pub/sub core, heartbeat, bounded outboxes, backpressure, frame codec; transport-agnostic</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-release">bloodstack-release</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Checksum manifests, software bills of materials, provenance attestations, semver/changelog tooling</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-rpc">bloodstack-rpc</a> <span class="tag wip">✅ shipped 0.2.2</span></h3><p>Typed server functions: procedure registry, input/output schemas, runtime validation, auth requirements, generated client stubs</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-search">bloodstack-search</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Full-text search: inverted index, BM25 ranking, prefix/fuzzy, facets</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-ssh">bloodstack-ssh</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>SSH protocol building blocks: wire codecs, KEX negotiation, known_hosts verdicts, fingerprints</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-sso">bloodstack-sso</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>SCIM 2.0 provisioning + SAML 2.0 Web Browser SSO messages, fail-closed response checks (verification always errors; responses cannot be accepted)</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-storage">bloodstack-storage</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Object storage: SigV4 signing, presigned URLs, traversal-safe local driver</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-sync">bloodstack-sync</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Local-first sync engine: op-log, vector/Lamport clocks, LWW + tombstones, offline outbox</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-template">bloodstack-template</a> <span class="tag wip">✅ shipped 0.4.2</span></h3><p>Templates with autoescape, filters, loops, inheritance, includes</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-test">bloodstack-test</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Testing framework: assertions, mocks/spies, snapshots, property tests with shrinking</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-wasm">bloodstack-wasm</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Capability-based sandbox policy for WebAssembly guests, deny-wins, audit</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-workflow">bloodstack-workflow</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Durable workflow engine: ordered steps, append-only event log with replay, backoff retries, saga compensation, timers, signals</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/create-bloodstack">create-bloodstack</a> <span class="tag wip">✅ shipped 0.1.3</span></h3><p>Project scaffolding CLI: minimal/api/full templates, traversal guard, dry-run</p></div>
 </div>
 <h3>Reference app / internal</h3>
 <div class="grid">
-<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-reference-app">bloodstack-reference-app</a> <span class="tag wip">✅ shipped 0.1.1</span></h3><p>Reference end-to-end application composed from vendored packages.</p></div>
+<div class="card"><h3><a href="https://github.com/0xLulzSec/bloodstack-reference-app">bloodstack-reference-app</a> <span class="tag wip">✅ shipped 0.1.2</span></h3><p>Reference end-to-end application composed from vendored packages.</p></div>
 <div class="card"><h3>bloodstack-ci · bloodstack-submissions · bloodstack-tuning <span class="tag wip">internal</span></h3><p>Private CI runner, registry submission drafts (not submitted), benchmark loop state — not packages.</p></div>
 </div>
 <h3>🗓️ Planned</h3>
@@ -124,7 +121,7 @@ Full detail: <a href="https://github.com/0xLulzSec/bloodstack/blob/main/ROADMAP.
 <table>
 <tr><th>Phase</th><th>Status</th><th>Scope</th></tr>
 <tr><td>Phase 0 — Umbrella foundation</td><td>🔨 in progress, not done</td><td>Umbrella repository, logo and identity, package inventory scoped against the official Blood tree. Registry submission (nothing submitted) and sponsor links still open, so Phase 0 exit criteria are not yet met.</td></tr>
-<tr><td>Phase 1 — Core packages</td><td>🔨</td><td>Generic layers (full-stack framework, SSG, crypto tooling) 🔨 In progress, not counted in the thirty-three, no Published/Shipped claim; template engine, auth + OAuth2/OIDC, ORM, security layer ✅ Shipped; coordinated releases done (33/33, Blood 0.0.29). GraphQL transport and Postgres ORM backend open.</td></tr>
+<tr><td>Phase 1 — Core packages</td><td>🔨</td><td>Generic layers (full-stack framework, SSG, crypto tooling) 🔨 In progress, not counted in the thirty-three, no Published/Shipped claim; template engine, auth + OAuth2/OIDC, ORM, security layer ✅ Shipped; coordinated releases done (33/33, Blood 0.0.30). GraphQL transport and Postgres ORM backend open.</td></tr>
 <tr><td>Phase 2 — Media + AI</td><td>🔨</td><td>Generic layers (audio, API tooling) 🔨 In progress, not counted in the thirty-three, no Published/Shipped claim. Codecs beyond image, capture, Whisper-class speech recognition, text-to-speech, inference planned.</td></tr>
 <tr><td>Phase 3 — Business integrations</td><td>🔨</td><td>Email (SMTP/IMAP client), persistent queues with Kafka/AMQP clients, i18n, payments core ✅ Shipped. Hosted payments, office documents and more open.</td></tr>
 <tr><td>Phase 4 — Developer tools + registry</td><td>🔨</td><td>Lint/test/release tooling and scaffolding CLI ✅ Shipped; registry readiness prepared, nothing submitted (awaiting maintainer go-ahead). Browser automation, debugger, editor support, signed registry publishing, discovery portal planned.</td></tr>
@@ -132,7 +129,7 @@ Full detail: <a href="https://github.com/0xLulzSec/bloodstack/blob/main/ROADMAP.
 <h3>Principles</h3>
 <ol>
 <li><strong>Pure Blood first.</strong> FFI bridges are pinned, documented, isolated, and replaceable — never silent.</li>
-<li><strong>Honest status.</strong> Shipped (gated; 33/33 on Blood 0.0.29), published (pre-release), in progress, planned, experimental — labeled, with the tested toolchain version on every release.</li>
+<li><strong>Honest status.</strong> Shipped (gated; 33/33 on Blood 0.0.30), published (pre-release), in progress, planned, experimental — labeled, with the tested toolchain version on every release.</li>
 <li><strong>Tests required.</strong> No passing <code>blood test</code> suite in public CI, no release.</li>
 <li><strong>Reproducible benchmarks.</strong> Methodology, hardware, wins and losses.</li>
 <li><strong>Safe by default.</strong> Capability grants, safe defaults, audit honesty, responsible disclosure.</li>
@@ -224,7 +221,7 @@ tracking, benchmark infrastructure, and documentation.</p>
 <footer><div class="wrap">
 Bloodstack — the application layer for Blood Lang. MIT license.
 <a href="https://github.com/0xLulzSec/bloodstack">github.com/0xLulzSec/bloodstack</a> ·
-Status as of 2027-01-01 (33/33 shipped, Blood 0.0.29); Blood is pre-alpha, pin exact versions.
+Status as of 2027-01-02 (33/33 shipped, Blood 0.0.30); Blood is pre-alpha, pin exact versions.
 </div></footer>
 </body>
 </html>

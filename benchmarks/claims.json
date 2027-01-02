@@ -1,7 +1,7 @@
 {
   "$schema": "claims.schema.json",
   "schema_version": "1.0.0",
-  "as_of": "2027-01-01T16:21:50+07:00",
+  "as_of": "2027-01-02T12:29:02+07:00",
   "ratio_def": "median per-round Blood time / reference time; <1.00 means Blood faster on that workload only",
   "headline_claims": [],
   "claims": [
