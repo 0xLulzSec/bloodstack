@@ -12,6 +12,8 @@ package in production.
 
 ## Reporting a vulnerability
 
+> Private security contact: anonymous@rebirth666.com
+
 **Do not open a public issue for a security vulnerability.**
 
 Report it privately, in this order of preference:
