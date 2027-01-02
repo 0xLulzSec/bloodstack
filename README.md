@@ -99,6 +99,8 @@ Blood is early pre-alpha: it changes a lot and offers no backward compatibility 
 
 **As of 2027-01-01, all 33 listed packages meet the full shipped gate** — public repository, green public CI on the tagged commit, git tag, published release, and `SHA256SUMS` checksums manifest, all publicly checkable from each package row below (release and Actions links). Public CI (`.github/workflows/ci.yml`, Blood 0.0.29, `blood check` + `blood test`) is landed across the public repositories, including the reference app and this umbrella (docs check). All 33 packages carry their Blood 0.0.29 patch release tag, including `bloodstack-crdt` `v0.1.2`. The dated private CI run recorded in [docs/CI-EVIDENCE.md](docs/CI-EVIDENCE.md) remains historical engineering evidence only.
 
+**Blood 0.0.30 upgrade — in progress / tested, not yet tagged (2027-01-02):** packages are being upgraded and tested on Blood 0.0.30, but no 0.0.30 patch tags or releases have been created yet. The shipped table and tags in this document remain the Blood 0.0.29 releases; the 0.0.30 wave is pending tags before any shipped claim moves to 0.0.30.
+
 No label, no claim. If a package says it is fast, the benchmark and its methodology are in the repository. If it depends on FFI or an external service, that is stated up front with the pinned version.
 
 ## Ecosystem map

@@ -2,6 +2,8 @@
 
 Shipped-gate status verified 2027-01-01: **33 of 33 listed packages ✅ Shipped** on Blood 0.0.29 (tag + release + green public CI on the tagged commit + `SHA256SUMS`); `bloodstack-queue` v0.4.1 and `bloodstack-mail` v0.2.2 closed the gate. Gate definition: [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
 
+**Blood 0.0.30 upgrade — in progress / tested, not yet tagged (2027-01-02):** packages are being upgraded and tested on Blood 0.0.30, but no 0.0.30 patch tags or releases have been created yet. The shipped table and tags in this document remain the Blood 0.0.29 releases; the 0.0.30 wave is pending tags before any shipped claim moves to 0.0.30.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">

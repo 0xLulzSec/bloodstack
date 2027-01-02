@@ -26,6 +26,10 @@ change without notice (it is not a package label);
   `blood check` + `blood test`) is landed across the public
   repositories, including the reference app and this umbrella
   (docs check).
+- **Blood 0.0.30 upgrade — in progress / tested, not yet tagged
+  (2027-01-02):** the 0.0.30 wave is being tested, but no 0.0.30
+  patch tags or releases exist yet; the shipped table below
+  remains the Blood 0.0.29 tags until the 0.0.30 tags are cut.
 
 ## Listed packages — 33 ✅ Shipped
 
